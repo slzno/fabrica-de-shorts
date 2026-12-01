@@ -1,0 +1,12 @@
+# La NVIDIA para el contenedor de la fábrica. No se usa sola: la añaden docker/arrancar.sh y docker/arrancar.cmd cuando
+# Docker puede pasar la tarjeta (en Linux, con nvidia-container-toolkit; en Windows, Docker Desktop con WSL 2 y el driver de
+# NVIDIA de Windows), y la dejan apuntada en .env (COMPOSE_FILE).
+services:
+  fabrica:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility, graphics, video]

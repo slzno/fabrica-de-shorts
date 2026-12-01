@@ -1,0 +1,10 @@
+# En Windows, git pone finales de línea CRLF al bajar el código, y los guiones que corren dentro del contenedor (Linux) se
+# rompen con ellos («bash\r: no such file»). Los de consola de Windows, al revés: CRLF.
+*.sh    text eol=lf
+*.py    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+Dockerfile text eol=lf
+*.yml   text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf

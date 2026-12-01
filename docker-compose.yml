@@ -1,0 +1,40 @@
+# La fábrica en local con Docker (docker/Dockerfile), en Linux o en Windows. Para arrancarla, desde la raíz de la fábrica:
+#
+#   ./docker/arrancar.sh   (Linux)      docker\arrancar.cmd   (Windows)
+#
+# construyen la imagen, miran si Docker puede pasar una NVIDIA al contenedor y lo arrancan con ella (añadiendo
+# docker-compose.gpu.yml) o sin ella. Lo que deciden queda en .env (COMPOSE_FILE), así que después las órdenes de siempre
+# usan lo mismo:
+#
+#   docker compose logs -f fabrica      lo que dice (la tarjeta, si el render va en local, la biblioteca de sonido)
+#   docker compose run --rm fabrica bash docker/bajar-sonidos.sh     la biblioteca de sonido, la primera vez (6,6 GB)
+#   docker compose exec fabrica python fabrica.py estado             cualquier orden de la fábrica, dentro
+#
+# El código y los vídeos son esta misma carpeta (montada en /fabrica): lo que haga la fábrica queda aquí, y lo que cambies
+# aquí lo ve el contenedor sin reconstruir. Lo del usuario del contenedor (la cuenta de Claude, el libro de gastos, la
+# llave de vast.ai, la caché de npx con HyperFrames y su navegador) vive en el volumen «fabrica-home».
+services:
+  fabrica:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: fabrica-de-youtube:local
+    container_name: fabrica-de-youtube
+    init: false            # ya lleva tini
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PUERTO:-8420}:8420"   # solo desde este ordenador
+    volumes:
+      - .:/fabrica
+      - fabrica-home:/home/fabrica
+    environment:
+      MANOS_LOCAL: ${MANOS_LOCAL:-auto}           # auto: render en local si se ve la NVIDIA; 0: siempre en vast.ai
+      MANOS_LOCAL_WORKERS: ${MANOS_LOCAL_WORKERS:-2}
+    shm_size: "2gb"        # Chrome se queda sin memoria compartida con los 64 MB de Docker
+    # la tarjeta no va aquí sino en docker-compose.gpu.yml: pedirla sin NVIDIA impide arrancar
+
+volumes:
+  fabrica-home:
