@@ -46,6 +46,8 @@ fi
 if [ "$GPU" = 1 ]; then
   pon COMPOSE_FILE "docker-compose.yml;docker-compose.gpu.yml"
   di "NVIDIA: $TARJETA → el render va en la tarjeta"
+elif [ "${1:-}" = "--sin-gpu" ]; then
+  di "sin tarjeta (--sin-gpu) → fotos con el procesador y el render en vast.ai"
 else
   di "sin NVIDIA a la vista de Docker → fotos con el procesador y el render en vast.ai"
   command -v nvidia-smi >/dev/null && nvidia-smi -L >/dev/null 2>&1 && \
