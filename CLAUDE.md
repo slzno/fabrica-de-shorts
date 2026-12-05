@@ -17,6 +17,7 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 | Los vídeos, uno por carpeta | `videos/<nombre>/` |
 | Lanzar y seguir un vídeo | `python fabrica.py` |
 | Correrla en local con Docker (render en la NVIDIA de casa: `MANOS_LOCAL=1`, sin vast.ai) | `docker/LEEME.md`, `docker-compose.yml` |
+| Correrla nativa en un Mac con Apple Silicon (render en la GPU del Mac con Metal, sin Docker) | `mac/LEEME.md`, `mac/arrancar.sh` |
 
 ## Reglas que valen siempre
 

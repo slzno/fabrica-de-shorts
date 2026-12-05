@@ -1,0 +1,14 @@
+#!/usr/bin/perl
+# `timeout SEGUNDOS orden...` para macOS, que no lo trae (las recetas de herramientas/recetas/ lo usan). Solo está en el PATH
+# de mac/arrancar.sh. Si está el de GNU (brew install coreutils → gtimeout), se usa ese.
+use strict; use warnings; use POSIX ":sys_wait_h";
+for my $g ("/opt/homebrew/bin/gtimeout", "/usr/local/bin/gtimeout") { exec $g, @ARGV if -x $g; }
+shift @ARGV while @ARGV && $ARGV[0] =~ /^-/;           # opciones de GNU (--foreground, -s...): no hacen falta aquí
+my $s = shift @ARGV or die "uso: timeout SEGUNDOS orden...\n";
+$s =~ s/s$//;
+my $pid = fork() // die "fork: $!\n";
+if ($pid == 0) { setpgrp(0, 0); exec @ARGV or exit 127; }
+local $SIG{ALRM} = sub { kill "TERM", -$pid; sleep 2; kill "KILL", -$pid; exit 124; };
+alarm $s;
+waitpid($pid, 0);
+exit($? & 127 ? 128 + ($? & 127) : $? >> 8);

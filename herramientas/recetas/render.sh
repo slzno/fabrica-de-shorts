@@ -53,8 +53,10 @@ CALIDAD=looks; [ "${HF_PREVIA:-0}" = 1 ] && CALIDAD=draft
 # el triple (370 s frente a 120 s con 4). La previa, a calidad de borrador, va bien con 8 (20-11-2026).
 [ "$CALIDAD" = looks ] && [ "${HF_WORKERS:-0}" -le 0 ] && [ "$W" -gt 4 ] && W=4
 echo "workers $W (caben $CABEN: ${MAQ_HILOS:-?} hilos, ${MAQ_RAM_GB:-?} GB) · calidad $CALIDAD" >> "$S/tiempos.txt"
+# /usr/bin/time -v es el de GNU (Linux); el de macOS (render nativo en un Mac, mac/arrancar.sh) dice lo mismo con -l
+TIEMPO=(/usr/bin/time -v); /usr/bin/time -v true >/dev/null 2>&1 || TIEMPO=(/usr/bin/time -l)
 renderiza() {
-  /usr/bin/time -v -o "$S/render.time" npx --yes "$HF" render . --quality "$CALIDAD" --fps 30 --workers "$W" --browser-gpu \
+  "${TIEMPO[@]}" -o "$S/render.time" npx --yes "$HF" render . --quality "$CALIDAD" --fps 30 --workers "$W" --browser-gpu \
     -o "$S/render.mp4" > "$S/render.log" 2>&1
 }
 if ! renderiza; then

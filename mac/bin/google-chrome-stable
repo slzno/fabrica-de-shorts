@@ -1,0 +1,9 @@
+#!/bin/sh
+# El «Chrome del sistema» que las recetas piden cuando HyperFrames no puede bajar el suyo, en macOS. Solo está en el PATH de
+# mac/arrancar.sh.
+for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+         "$HOME/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; do
+  [ -x "$c" ] && exec "$c" "$@"
+done
+echo "google-chrome-stable: no encuentro Google Chrome en /Applications" >&2
+exit 127

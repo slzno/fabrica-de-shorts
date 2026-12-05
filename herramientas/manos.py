@@ -142,6 +142,8 @@ def _local() -> bool:
     Se mira aquí y no solo en la entrada del contenedor: lo que se lanza con `docker compose exec` no hereda lo que ella decide."""
     v = os.environ.get("MANOS_LOCAL", "0").strip().lower()
     if v == "auto":
+        if sys.platform == "darwin" and platform.machine() == "arm64":     # un Mac con Apple Silicon: Chrome pinta con Metal
+            return True
         try:
             return subprocess.run(["nvidia-smi", "-L"], capture_output=True, timeout=20).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
@@ -1287,7 +1289,10 @@ def _memoria_gb() -> int:
                 return int(linea.split()[1]) // (1024 * 1024)
     except (OSError, ValueError, IndexError):
         pass
-    return 8
+    try:                                                    # macOS (mac/arrancar.sh): no hay /proc
+        return int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True, timeout=10).stdout) // 1024**3
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return 8
 
 
 def _correr_local(paquete: Path, previa: bool, workers: int, salida: Path, nombre: str, max_min: float) -> dict:
@@ -1300,7 +1305,7 @@ def _correr_local(paquete: Path, previa: bool, workers: int, salida: Path, nombr
         with tarfile.open(paquete) as t:
             t.extractall(tmp, filter="data") if hasattr(tarfile, "data_filter") else t.extractall(tmp)
         entorno = {**os.environ, "TRABAJO": tmp, "SIN_PREPARAR": "1", "HF_WORKERS": str(int(workers)),
-                   "HF_PREVIA": "1" if previa else "0", "MAQ_HILOS": str(os.cpu_count() or 4), "MAQ_RAM_GB": str(_memoria_gb()),
+                   "HF_PREVIA": "1" if previa else "0", "MAQ_HILOS": os.environ.get("MANOS_LOCAL_HILOS") or str(os.cpu_count() or 4), "MAQ_RAM_GB": str(_memoria_gb()),
                    "SIN_NAVEGADOR_F": str(CASA / "sin-navegador")}
         CASA.mkdir(parents=True, exist_ok=True)
         _di(f"render en local ({workers} workers): {nombre}")
