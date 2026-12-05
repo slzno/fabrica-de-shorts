@@ -26,6 +26,7 @@ import urllib.request
 from pathlib import Path
 
 from nucleo import AJUSTES, DATOS, PC_DUENO, RAIZ, ROTACION, SIN_VENTANA, WINDOWS, escribe_json, lee_json
+from claves import hay_sesion_claude  # noqa: E402  (herramientas/: nucleo lo pone en el path)
 
 ACCESO = DATOS / "acceso.json"
 CLAVES_ENV = RAIZ / "claves.env"
@@ -272,9 +273,9 @@ class Cuentas:
     # -- qué carpeta de Claude se usa --
     def carpeta_claude(self) -> Path | None:
         elegida = AJUSTES.get("claude", "cuenta")
-        if elegida and (Path(elegida) / ".credentials.json").is_file():
+        if elegida and hay_sesion_claude(elegida):
             return Path(elegida)
-        if (CARPETA_CLAUDE / ".credentials.json").is_file():
+        if hay_sesion_claude(CARPETA_CLAUDE):
             return CARPETA_CLAUDE
         return None
 
@@ -288,7 +289,7 @@ class Cuentas:
         salida, vistas = [], set()
         from costes import plan_detectado
         for c in candidatas:
-            if not (c / ".credentials.json").is_file() or str(c.resolve()) in vistas:
+            if not hay_sesion_claude(c) or str(c.resolve()) in vistas:
                 continue
             vistas.add(str(c.resolve()))
             ficha = lee_json(c / ".claude.json", {}) or {}
@@ -396,7 +397,7 @@ class Cuentas:
 
     def usa_carpeta(self, carpeta: str) -> dict:
         c = Path(carpeta)
-        if not (c / ".credentials.json").is_file():
+        if not hay_sesion_claude(c):
             return {"ok": False, "error": "En esa carpeta no hay una sesión de Claude"}
         AJUSTES.cambia({"claude": {"cuenta": str(c)}})
         return {"ok": True}

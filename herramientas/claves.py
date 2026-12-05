@@ -10,8 +10,11 @@ control de versiones); y, en el PC del dueño, `C:\\IA\\secrets\\.env` (Cartesia
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,6 +46,53 @@ def clave(nombre: str, obligatoria: bool = True) -> str | None:
     if not v and obligatoria:
         raise FaltaClave(f"falta {nombre}: ponla en el entorno o en {RAIZ / 'claves.env'} (una línea {nombre}=...)")
     return v or None
+
+
+# ------------------------------------------------------------------------------------------------ la sesión de Claude
+# El CLI de Claude guarda su sesión en <carpeta>/.credentials.json en Linux y en Windows; en macOS, en el Llavero, con el
+# nombre «Claude Code-credentials» (la carpeta de siempre, ~/.claude) o «Claude Code-credentials-<8 del sha256 de la
+# carpeta>» (otra, con CLAUDE_CONFIG_DIR: la del panel). Se mira primero el fichero, así que fuera de macOS nada cambia.
+
+def _llavero(carpeta: Path) -> str:
+    c = str(carpeta)
+    if Path(c).expanduser() == Path.home() / ".claude":
+        return "Claude Code-credentials"
+    return "Claude Code-credentials-" + hashlib.sha256(c.encode("utf-8")).hexdigest()[:8]
+
+
+def hay_sesion_claude(carpeta: Path | str) -> bool:
+    """¿Esa carpeta de Claude tiene sesión? Sin leerla: el fichero existe, o (macOS) su entrada del Llavero."""
+    carpeta = Path(carpeta)
+    if (carpeta / ".credentials.json").is_file():
+        return True
+    if sys.platform != "darwin":
+        return False
+    try:
+        return subprocess.run(["security", "find-generic-password", "-s", _llavero(carpeta)],
+                              capture_output=True, timeout=15).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def sesion_claude(carpeta: Path | str) -> dict:
+    """El `claudeAiOauth` de la sesión de esa carpeta (su plan, y el token que usa cupo.py), o {}. No sale de quien lo pide."""
+    carpeta = Path(carpeta)
+    texto = None
+    try:
+        texto = (carpeta / ".credentials.json").read_text(encoding="utf-8-sig")
+    except OSError:
+        if sys.platform == "darwin":
+            try:
+                r = subprocess.run(["security", "find-generic-password", "-s", _llavero(carpeta), "-w"],
+                                   capture_output=True, text=True, timeout=15)
+                texto = r.stdout if r.returncode == 0 else None
+            except (OSError, subprocess.TimeoutExpired):
+                texto = None
+    try:
+        d = json.loads(texto or "{}")
+    except ValueError:
+        return {}
+    return (d.get("claudeAiOauth") or {}) if isinstance(d, dict) else {}
 
 
 if __name__ == "__main__":

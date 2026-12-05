@@ -1,7 +1,8 @@
 # La fábrica nativa en un Mac con Apple Silicon
 
 Para correr la fábrica en un Mac M1 o más nuevo **sin Docker**, con el render y las fotos en la GPU del Mac. El panel es
-el mismo y los vídeos salen iguales; el render no cuesta nada y no hace falta vast.ai.
+el mismo y los vídeos salen iguales; el render no cuesta nada. **En macOS vast.ai no se usa nunca**: ni para el render, ni para las fotos, ni
+para la guardia; `manos.py` se niega a hablar con su API aunque haya clave.
 
 **¿Por qué no con Docker (Colima o Docker Desktop)?** En un Mac los contenedores corren en una máquina virtual de Linux que
 no ve la GPU (Metal no se puede pasar), y la imagen de `docker/` es de amd64 con CUDA: en un M1 iría emulada y pintando
@@ -43,7 +44,6 @@ carpeta, páralo antes (`docker compose stop`): dos paneles se pisarían los ví
 
 | Variable | Por defecto | Qué hace |
 |---|---|---|
-| `MANOS_LOCAL` | `1` | `1`: render en este Mac; `0`: en vast.ai |
 | `MANOS_LOCAL_WORKERS` | `0` | `0`: los que caben (hasta 4 a calidad final); un número los fija |
 | `MANOS_LOCAL_HILOS` | núcleos × 1,5 | Los «hilos» con que `render.sh` calcula cuántos caben |
 | `PUERTO` | `8420` | El puerto del panel (solo escucha en 127.0.0.1) |
@@ -55,3 +55,7 @@ antes: `render.sh` usa `time -l` si el `time -v` de GNU no está, `manos.py` lee
 `/proc/meminfo` (y con `MANOS_LOCAL=auto` da por buena la GPU de un Mac con Apple Silicon), y `bajar-sonidos.sh` mide el
 fichero con el `stat` de macOS si el de GNU no está. Las órdenes de Linux que macOS no trae (`timeout`,
 `google-chrome-stable`) las ponen `mac/bin/`, que solo entra en el PATH de `mac/arrancar.sh`.
+
+**La sesión de Claude**: en macOS el CLI no la guarda en `<carpeta>/.credentials.json` sino en el Llavero («Claude
+Code-credentials-…»). `herramientas/claves.py` (`hay_sesion_claude`, `sesion_claude`) mira el fichero y, solo en macOS,
+el Llavero; el panel (conectar la cuenta, su plan) y el cupo pasan por ahí.

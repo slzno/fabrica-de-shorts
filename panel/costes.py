@@ -55,7 +55,8 @@ def _iso(ts) -> float | None:
 # ------------------------------------------------------------------------------------------------ la cuenta de Claude
 
 def credenciales(carpeta: Path) -> dict:
-    return (lee_json(Path(carpeta) / ".credentials.json", {}) or {}).get("claudeAiOauth") or {}
+    from claves import sesion_claude              # herramientas/claves.py: el fichero, o el Llavero en macOS
+    return sesion_claude(carpeta)
 
 
 def plan_detectado(carpeta: Path | None) -> dict:
@@ -78,9 +79,10 @@ def carpeta_de_cuenta(nombre: str | None) -> Path | None:
     elegida = AJUSTES.get("claude", "cuenta")
     if elegida:
         candidatas.insert(0, Path(elegida))
+    from claves import hay_sesion_claude
     for c in candidatas:
         try:
-            if c.resolve().name == nombre and (c / ".credentials.json").is_file():
+            if c.resolve().name == nombre and hay_sesion_claude(c):
                 return c
         except OSError:
             pass

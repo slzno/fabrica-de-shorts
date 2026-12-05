@@ -68,9 +68,9 @@ def leer(cuenta: str | Path | None = None) -> dict:
     `ventanas`: cada límite de la cuenta con su hora de reinicio, [{tipo, modelo, pct, reinicio}]; `tipo` es `session` (la
     ventana de 5 horas), `weekly_all` (la semanal) o `weekly_scoped` (la semanal de un modelo, en `modelo`)."""
     carpeta = _carpeta(cuenta)
-    try:
-        o = json.loads((carpeta / ".credentials.json").read_text(encoding="utf-8-sig")).get("claudeAiOauth") or {}
-    except (OSError, ValueError, AttributeError):
+    from claves import sesion_claude                 # el fichero de la sesión, o el Llavero en macOS
+    o = sesion_claude(carpeta)
+    if not o:
         return {"disponible": False, "error": "no puedo leer la sesión de esa cuenta"}
     tok, exp = o.get("accessToken"), o.get("expiresAt")
     if not tok:

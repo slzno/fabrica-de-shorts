@@ -152,6 +152,8 @@ class _Turno:
 
 def en_gpu() -> bool:
     """¿Se intenta pintar en la máquina de guardia? Solo donde no hay tarjeta (con tarjeta, aquí mismo es más rápido)."""
+    if sys.platform == "darwin":                         # en macOS, vast.ai nunca: se pinta aquí, con la GPU del Mac
+        return False
     return os.environ.get("FOTOS_EN_GPU", "1").strip() != "0" and sin_tarjeta()
 
 

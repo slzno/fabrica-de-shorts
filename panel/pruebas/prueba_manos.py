@@ -161,6 +161,7 @@ def prepara_falso(destino, paquete, orden, salida, max_s, oferta, fila) -> int:
     return rc
 
 
+manos.EN_MAC = False                    # lo que se prueba es lo de vast.ai: también desde un Mac, que en uso de verdad no lo toca
 manos._api = lambda *a, **k: VAST.api(*a, **k)
 manos.subprocess = types.SimpleNamespace(run=run_falso, Popen=popen_falso, DEVNULL=subprocess.DEVNULL, PIPE=subprocess.PIPE,
                                          STDOUT=subprocess.STDOUT, TimeoutExpired=subprocess.TimeoutExpired)

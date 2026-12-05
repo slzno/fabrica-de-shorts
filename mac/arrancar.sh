@@ -58,7 +58,7 @@ command -v claude >/dev/null || { di "instalando el CLI de Claude..."; npm insta
 # Lo que lleva el entorno de la fábrica en este Mac
 export PATH="$RAIZ/mac/bin:$VENV/bin:$PATH"
 export PYTHONUTF8=1 LANG="${LANG:-es_ES.UTF-8}"
-export MANOS_LOCAL="${MANOS_LOCAL:-1}"                     # el render aquí, con la GPU del Mac (0: en vast.ai)
+export MANOS_LOCAL=1                                       # el render aquí, con la GPU del Mac: en macOS, vast.ai nunca
 export MANOS_LOCAL_WORKERS="${MANOS_LOCAL_WORKERS:-0}"     # 0: los que caben (render.sh: uno por cada 3 núcleos y 4 GB)
 # render.sh calcula los workers con un Chrome por cada 3 hilos (los de vast.ai, con hyperthreading). Un núcleo de Apple
 # Silicon rinde como hilo y medio: en un M1 Pro de 8 núcleos y 16 GB salen 4 (medido el 05-12-2026 con la demo del motor a
@@ -72,7 +72,7 @@ if [ $# -gt 0 ]; then
 fi
 
 NUCLEOS="$(sysctl -n hw.ncpu)"; GB=$(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 ))
-di "$(sysctl -n machdep.cpu.brand_string) · $NUCLEOS núcleos · $GB GB · render: $([ "$MANOS_LOCAL" = 1 ] && echo 'en este Mac (Metal)' || echo 'en vast.ai')"
+di "$(sysctl -n machdep.cpu.brand_string) · $NUCLEOS núcleos · $GB GB · render: en este Mac (Metal), sin vast.ai"
 [ -f "${FABRICA_SONIDOS:-$RAIZ/sonidos}/sonido.db" ] && di "biblioteca de sonido: lista" \
   || di "⚠ no hay biblioteca de sonido: ./mac/arrancar.sh bash docker/bajar-sonidos.sh"
 di "claude: $(claude --version 2>/dev/null | head -1)"

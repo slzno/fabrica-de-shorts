@@ -137,13 +137,19 @@ PERFIL = {"hilos": 8, "ram": 16000, "dph": 0.60, "disco": 24, "gpu_ram": 7500}
 CERCA = {"AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LT",
          "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK", "UK"}
 HILOS_UTILES = 24
+# En macOS (mac/arrancar.sh) vast.ai no se usa nunca: el render y las fotos van en la GPU del Mac. Todo lo que habla con
+# vast.ai pasa por _api, que aquí se niega; y lo que llevaría allí (render, fotos, guardia, barrido) ni lo intenta.
+EN_MAC = sys.platform == "darwin"
+SIN_VAST_EN_MAC = "en macOS no se usa vast.ai: el render y las fotos van en la GPU del Mac (mac/LEEME.md)"
+
+
 def _local() -> bool:
     """¿El render en esta máquina? MANOS_LOCAL=1 sí, 0 (o nada) no; «auto» (el contenedor de docker/): sí si la NVIDIA contesta.
     Se mira aquí y no solo en la entrada del contenedor: lo que se lanza con `docker compose exec` no hereda lo que ella decide."""
+    if EN_MAC:                                      # en macOS, siempre aquí (con la GPU del Mac): nunca vast.ai
+        return True
     v = os.environ.get("MANOS_LOCAL", "0").strip().lower()
     if v == "auto":
-        if sys.platform == "darwin" and platform.machine() == "arm64":     # un Mac con Apple Silicon: Chrome pinta con Metal
-            return True
         try:
             return subprocess.run(["nvidia-smi", "-L"], capture_output=True, timeout=20).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
@@ -175,6 +181,8 @@ def _ahora() -> str:
 # --- la API de vast.ai ---
 
 def _api(metodo: str, ruta: str, cuerpo: dict | None = None, timeout: int = 40) -> dict:
+    if EN_MAC:
+        raise Fallo(SIN_VAST_EN_MAC)
     datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
     txt = b""
     for intento in range(4):
@@ -611,7 +619,7 @@ def _barrer(modo: str) -> int:
     Lo de otra instalación, la fábrica de ARGOS y el oído de Baldur, nunca (_mia). Cada destrucción se comprueba releyendo la
     máquina, y la que no se confirma queda apuntada para el repaso siguiente. Lo que costó cada una va al libro. Devuelve
     cuántas destruyó."""
-    if not clave("VAST_API_KEY", obligatoria=False):     # sin cuenta de vast.ai (el render en local) no hay nada que barrer
+    if EN_MAC or not clave("VAST_API_KEY", obligatoria=False):   # sin vast.ai (macOS, o el render en local) nada que barrer
         return 0
     ahora = time.time()
     vivas: dict[int, dict] | None
@@ -986,6 +994,8 @@ def guardia_lista(video: str) -> dict | None:
 
 
 def guardia_pide(video: str) -> bool:
+    if EN_MAC:
+        return False
     """Pide la guardia de un vídeo sin esperar: si no la hay ni está arrancando, lanza el proceso suelto que la alquila.
     Devuelve si quedó pedida (no se pide otra vez hasta pasados 4 min de un intento que no encontró máquina)."""
     g = _lee(_guardia_f(video), None)
@@ -1075,6 +1085,8 @@ def _prepara_guardia(destino: list, hf: str) -> bool:
 def guardia(video: str) -> None:
     """El proceso de la guardia de un vídeo: la alquila, la prepara y la vigila hasta apagarla. Suelto: no depende de quién lo
     lanzó. Todo lo que falle aquí solo quiere decir que las fotos se siguen pintando donde siempre."""
+    if EN_MAC:
+        return
     f = _guardia_f(video)
     GUARDIAS.mkdir(parents=True, exist_ok=True)
     yo = os.getpid()
@@ -1356,6 +1368,8 @@ def render(video: Path, previa: bool = False, workers: int = 0) -> Path:
 
 
 def fotos(video: Path, instantes: str) -> Path:
+    if EN_MAC:
+        raise Fallo(SIN_VAST_EN_MAC + ": las fotos, con  python herramientas/fotos.py <vídeo> --at ...")
     escena = video / "escena"
     if not re.fullmatch(r"[0-9.,]+", instantes):
         raise Fallo("--at lleva segundos separados por comas: 1.2,8,15.5")
