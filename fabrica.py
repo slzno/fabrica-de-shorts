@@ -216,6 +216,42 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
     return env
 
 
+HISTORIAS = RAIZ / "historias.jsonl"     # las historias ya contadas en esta fábrica: no se repite ninguna
+
+
+def _historias(excepto: str = "") -> list[dict]:
+    """Las historias de todos los vídeos de la fábrica, los de `videos/` y los que ya no están (se borraron del panel): de
+    cada uno, el título de su investigación y su primera frase. Se guardan en historias.jsonl, que solo crece, para que
+    borrar un vídeo no permita contar otra vez su historia (el dueño, 05-12-2026: «no se deben repetir las historias»; dos
+    vídeos seguidos salieron con el mismo árbol sacudido)."""
+    vistas: dict[str, dict] = {}
+    if HISTORIAS.is_file():
+        for linea in HISTORIAS.read_text(encoding="utf-8").splitlines():
+            try:
+                h = json.loads(linea)
+                vistas[h["nombre"]] = h
+            except (ValueError, KeyError):
+                continue
+    cambio = False
+    for v in sorted(VIDEOS.iterdir()) if VIDEOS.is_dir() else []:
+        inv, guion = v / "investigacion.md", v / "guion.txt"
+        titulo = ""
+        if inv.is_file():
+            primera = next((x for x in inv.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()), "")
+            titulo = re.sub(r"^#+\s*(Investigaci[oó]n\s*[·:\-—]\s*)?", "", primera).strip()
+        gancho = ""
+        if guion.is_file():
+            gancho = next((x.strip() for x in guion.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()), "")
+        if not (titulo or gancho):
+            continue
+        h = {"nombre": v.name, "titulo": titulo[:160], "gancho": gancho[:200]}
+        if vistas.get(v.name) != h:
+            vistas[v.name], cambio = h, True
+    if cambio:
+        HISTORIAS.write_text("".join(json.dumps(h, ensure_ascii=False) + "\n" for h in vistas.values()), encoding="utf-8")
+    return [h for n, h in vistas.items() if n != excepto]
+
+
 def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
     e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
     rel = video.relative_to(RAIZ).as_posix()
@@ -254,6 +290,12 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                         "`motor/ENCARGO.md` (§ «Lo que tiene que saber hacer»: platós, kit de piezas, personajes, cámara, "
                         "efectos, subtítulos) y la cabecera de `motor/src/personaje.js` (expresiones, poses, sombreros y objetos "
                         "de los personajes, por su nombre)."))
+    hechas = _historias(excepto=video.name)
+    if hechas and not (video / "investigacion.md").is_file():
+        lineas += ["", "**Historias que esta fábrica ya ha contado. No se repite ninguna**: ni la historia, ni su hecho "
+                       "central o su mecanismo, ni el objeto del chiste, tampoco contada desde otro lado, con otros personajes o "
+                       "en otro idioma. Elige una que no se parezca a ninguna de estas (la puerta 1 lo comprueba):"]
+        lineas += [f"- {h['titulo'] or h['nombre']}" + (f" — «{h['gancho']}»" if h.get("gancho") else "") for h in hechas]
     if continuar:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]

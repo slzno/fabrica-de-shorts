@@ -25,6 +25,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   `INFORME.md` del vídeo.
 - **Nada de la referencia se copia**: ni frases, ni personajes, ni planos. Y su canal no se nombra en ningún vídeo.
 - **Lo que se afirma es verdad** y tiene fuente en `investigacion.md`.
+- **Ninguna historia se cuenta dos veces**: ni la misma, ni otra con el mismo hecho central, mecanismo u objeto del chiste.
+  `historias.jsonl` (lo mantiene `fabrica.py`, y guarda también las de vídeos borrados) va en la carta de cada vídeo, y la
+  puerta 1 de la skill no se pasa con una repetida.
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

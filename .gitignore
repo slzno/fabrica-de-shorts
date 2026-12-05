@@ -9,6 +9,8 @@ claves.env
 docker-compose.gpulib.yml
 claves.env.tmp
 cupo.jsonl
+# las historias ya contadas (fabrica.py): no se repite ninguna, aunque se borre su vídeo
+historias.jsonl
 panel/datos/
 
 # material de estudio del canal de referencia: privado, no se reparte

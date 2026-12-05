@@ -58,6 +58,14 @@ PARTES = [
     ("final", "revision", "Renderiza el vídeo final", 6, 20, "gpu", 8),
 ]
 MIN_SONIDO = {"opus": 8, "fable": 15}       # el sonidista, a la vez que los platós
+# El modo rápido (la skill, «El modo rápido»): por cuánto se multiplica lo que suele tardar cada parte. Menos platós y planos,
+# tres actos, una corrección por subagente, sin previa (el primer render final hace de prueba) y un solo crítico
+RAPIDO = {"investigacion": 0.75, "verificacion": 0.7, "planos": 0.8, "platos": 0.6, "actos": 0.6, "repaso": 0.6,
+          "criticas": 0.6, "arreglos": 0.5}
+NOMBRES_RAPIDO = {"previa": "Renderiza el vídeo", "criticas": "Un crítico mira el vídeo"}
+# Con la tarjeta en esta misma máquina (el contenedor de docker/, MANOS_LOCAL=1) un render son 1-2 minutos, check incluido
+# (medido el 05-12-2026 en una RTX 3060: 16 s de check y 64-95 s de render para 58 s de vídeo), no los de una alquilada
+MIN_RENDER_LOCAL = 2.0
 RITMO_SIN_TARJETA = 2.0                     # las partes con fotos en una máquina sin tarjeta, hasta que haya vídeos medidos
 RITMO_CON_GUARDIA = 1.2                     # lo mismo, con las fotos en la máquina de guardia (herramientas/manos.py)
 PROGRESO = DATOS / "progreso"               # por vídeo: cuándo acabó cada parte, lo que tardó y el máximo enseñado
@@ -693,7 +701,12 @@ class Estados:
         salida = {}
         for modelo in MODELOS:
             r, fam = self.ritmos(modelo), _familia(modelo)
-            m = lambda x: (x[4] if fam == "fable" else x[3]) * r[x[5]]
+            rapido = os.environ.get("FABRICA_MODO", "rapido") == "rapido"      # el modo con que nacen los vídeos nuevos
+            local = os.environ.get("MANOS_LOCAL") == "1"
+
+            def m(x):
+                v = (x[4] if fam == "fable" else x[3]) * r[x[5]] * (RAPIDO.get(x[0], 1.0) if rapido else 1.0)
+                return min(v, MIN_RENDER_LOCAL) if local and x[5] == "gpu" else v
             salida[modelo] = {"video": round(sum(m(x) for x in PARTES)), "guion": round(sum(m(x) for x in PARTES if x[6] <= 3))}
         return salida
 
@@ -952,6 +965,13 @@ class Estados:
             propio = sum(d for d, _ in con_fotos) / sum(b for _, b in con_fotos)
             ritmo["fotos"] = min(6.0, max(0.5, 0.7 * propio + 0.3 * ritmo["fotos"]))
         esperado = {x[0]: base(x) * ritmo[x[5]] for x in PARTES}
+        rapido = _rapido(v)
+        if rapido:
+            esperado = {c: m * RAPIDO.get(c, 1.0) for c, m in esperado.items()}
+        if os.environ.get("MANOS_LOCAL") == "1":            # el render, en la tarjeta de aquí
+            for x in PARTES:
+                if x[5] == "gpu":
+                    esperado[x[0]] = min(esperado[x[0]], MIN_RENDER_LOCAL)
         peso = {c: (d if tramos else esperado[c]) for c, d in dur.items()}
 
         hasta = 3 if estado == "revision" else int(trabajo.get("hasta") or 8)
@@ -994,7 +1014,7 @@ class Estados:
             ancho = sum(peso[x[0]] if x[0] in peso else (llevo + queda if x is actual else esperado[x[0]]) for x in mias)
             lleno = sum(peso[x[0]] if x[0] in peso else (llevo if x is actual else 0.0) for x in mias)
             todas = all(x[0] in dur for x in mias)
-            partes = [{"clave": x[0], "nombre": x[2], "estado": "hecha" if x[0] in dur else "en_curso" if (x is actual and mia) else "pendiente",
+            partes = [{"clave": x[0], "nombre": NOMBRES_RAPIDO.get(x[0], x[2]) if rapido else x[2], "estado": "hecha" if x[0] in dur else "en_curso" if (x is actual and mia) else "pendiente",
                        "min": round(dur[x[0]], 1) if x[0] in dur and tramos else None, "esperado": round(esperado[x[0]])} for x in mias]
             pasos.append({"clave": clave_p, "nombre": nombre, "desc": desc, "partes": partes,
                           "estado": "hecha" if todas else "en_curso" if mia else "pendiente",

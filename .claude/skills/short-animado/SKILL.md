@@ -92,11 +92,20 @@ Según lo que traiga el encargo:
   por un lado del nicho), puntúa cada una con los cuatro requisitos del § 3.1 de la biblia y quédate con la mejor. Las
   descartadas, en una línea cada una, también se apuntan.
 
+**Ninguna historia se cuenta dos veces.** Antes de elegir, mira las que ya ha hecho la fábrica: la lista que trae tu carta
+(sale de `historias.jsonl`, que guarda también las de vídeos ya borrados) y, por si acaso, la primera línea de
+`videos/*/investigacion.md` y de `videos/*/guion.txt`. Si tu historia comparte con alguna **el hecho central o el
+mecanismo** (el mismo fenómeno, aunque sea con otro objeto: un árbol sacudido y una tomatera cepillada son la misma
+historia), **o el objeto del chiste**, no vale: busca otra, aunque el encargo sea el mismo que el de aquellos vídeos. Si
+la idea del encargo pide justo una historia ya hecha, cuéntala desde otro hecho real distinto y dilo en el informe.
+Apunta en `investigacion.md` con cuáles la has comparado.
+
 Con la historia elegida, comprueba el hecho central, el mecanismo y cada cifra en **dos fuentes independientes** y escribe
 `V/investigacion.md`: la historia en cinco líneas; los cuatro requisitos, uno por uno (el acto absurdo, quién se ríe, el
 mecanismo y su comparación cotidiana, el remate); lo comprobado con sus enlaces; y lo que es leyenda o no está claro.
 
-**No pasa si**: falta alguno de los cuatro requisitos (se busca otra historia, aunque la idea viniera dada: se cuenta desde
+**No pasa si**: la historia, su hecho central o su mecanismo, o el objeto del chiste ya los contó otro vídeo de la fábrica;
+falta alguno de los cuatro requisitos (se busca otra historia, aunque la idea viniera dada: se cuenta desde
 otro lado o se cambia, y se dice en el informe), o el hecho central tiene una sola fuente.
 
 ## Puerta 2 · El guion (deja `V/guion.txt` y `V/guion.md`)
