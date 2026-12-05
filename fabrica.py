@@ -2,6 +2,7 @@
 
     python fabrica.py nuevo <nombre> --idioma es-ES|es-MX|en --nicho "<de qué>" [--idea "<la idea>"] [--fuente <url o fichero>]
                                      [--duracion 58] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
+                                     [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
         el vídeo entero (subagentes incluidos) se hace con él, y quien lo retome sigue con el mismo
     python fabrica.py producir <nombre> [--modelo <el del encargo>] [--esfuerzo medium] [--cuenta <carpeta>] [--max-min 300]
@@ -117,9 +118,14 @@ def nuevo() -> int:
                # Lo hacen cumplir voz.py (acelera un poco o manda recortar), mezcla.py y el control de calidad. 0: sin tope.
                "duracion_max": float(_arg("--duracion-max", "59.5") or 59.5),
                "voz": _arg("--voz") or "", "modelo": _arg("--modelo", MODELO) or MODELO,
+               # rapido (por defecto, el dueño, 05-12-2026: «esto debe ser veloz»): menos platós y planos, piezas del kit, un
+               # crítico y sin previa; completo: el procedimiento entero. Lo lee la skill (su sección «El modo rápido»)
+               "modo": _arg("--modo", os.environ.get("FABRICA_MODO", "rapido")) or "rapido",
                "creado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     if encargo["modelo"] not in MODELOS:
         sys.exit(f"--modelo: {', '.join(MODELOS)}")
+    if encargo["modo"] not in ("rapido", "completo"):
+        sys.exit("--modo: rapido o completo")
     video.mkdir(parents=True, exist_ok=True)
     (video / "encargo.json").write_text(json.dumps(encargo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not _monta_escena(video):
@@ -226,7 +232,9 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         "",
         "Carga la skill `short-animado` (`.claude/skills/short-animado/SKILL.md`), léela entera y síguela de principio a fin: "
         "investigar, guion, voz, plan de planos, platós, historia, fotos, sonido, previa, crítica, render final, mezcla y control "
-        f"de calidad, hasta dejar el máster en `{rel}/renders/{e['nombre']}.mp4` y tu `{rel}/INFORME.md`.",
+        f"de calidad, hasta dejar el máster en `{rel}/renders/{e['nombre']}.mp4` y tu `{rel}/INFORME.md`."
+        + (" **Este vídeo va en modo rápido** (`\"modo\": \"rapido\"` en su encargo): donde la skill y su sección «El modo "
+           "rápido» no coincidan, manda esa sección. La velocidad es parte del encargo." if e.get("modo") == "rapido" else ""),
         "",
         "Tienes todos los permisos: lanza los subagentes que te hagan falta (y a la vez cuando no dependan uno de otro), busca y "
         "lee en internet, ejecuta lo que necesites. Lo que cuesta dinero (la voz, las máquinas alquiladas) úsalo con cabeza y "

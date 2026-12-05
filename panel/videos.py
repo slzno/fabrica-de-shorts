@@ -97,10 +97,20 @@ ACCIONES = {
 }
 
 
+def _rapido(v: Path) -> bool:
+    """¿El vídeo va en modo rápido? (sin previa: su primer render final hace de prueba, y un solo crítico)"""
+    return (lee_json(v / "encargo.json", {}) or {}).get("modo") == "rapido"
+
+
+def _prueba(v: Path) -> str:
+    """El render que se critica: la previa, o en modo rápido el primer render final."""
+    return "renders/render.mp4" if _rapido(v) else "renders/previa.mp4"
+
+
 def _hito(v: Path, puerta: int) -> bool:
     n = v.name
     que = {1: ["investigacion.md"], 2: ["guion.txt", "guion.md"], 3: ["voz/voz.wav", "voz/palabras.json"], 4: ["planos.md"],
-           5: ["escena/historia.js", "escena/reparto.js"], 6: ["sonido.json", "audio/mezcla.wav"], 7: ["renders/previa.mp4"],
+           5: ["escena/historia.js", "escena/reparto.js"], 6: ["sonido.json", "audio/mezcla.wav"], 7: [_prueba(v)],
            8: [f"renders/{n}.mp4", "INFORME.md"]}[puerta]
     if puerta == 5 and not any((v / "escena" / "actos").glob("*.js")):
         return False
@@ -113,7 +123,7 @@ def _hito_t(v: Path, puerta: int) -> float:
     """Cuándo se pasó una puerta: el fichero más nuevo de los que la marcan."""
     n = v.name
     que = {1: ["investigacion.md"], 2: ["guion.md", "guion.txt"], 3: ["voz/palabras.json"], 4: ["planos.md"],
-           5: ["escena/reparto.js"], 6: ["audio/mezcla.wav"], 7: ["renders/previa.mp4"], 8: ["INFORME.md"]}[puerta]
+           5: ["escena/reparto.js"], 6: ["audio/mezcla.wav"], 7: [_prueba(v)], 8: ["INFORME.md"]}[puerta]
     return max((mtime(v / f) for f in que), default=0.0)
 
 
@@ -852,16 +862,22 @@ class Estados:
         t["voz"] = max(f("voz/palabras.json"), f("voz/voz.wav")) if f("voz/voz.wav") and f("voz/palabras.json") else 0.0
         planos = f("planos.md")
         t["planos"] = min(x for x in (planos, primero(cons)) if x) if planos else 0.0   # y el plan, al volver los platós
-        previa, lanzada = f("renders/previa.mp4"), prog.get("render_previa") or 0.0
+        rapido = _rapido(v)                                  # sin previa: el primer render final hace de prueba
+        previa = f("renders/previa.mp4") or (f("renders/render.mp4") if rapido else 0.0)
+        lanzada = prog.get("render_previa") or 0.0
         t["platos"] = todos(cons) or primero(mont)
         corte = lanzada or previa or 9e18                    # los montadores de después de la prueba son arreglos
         t["actos"] = todos([a for a in mont if (a["ini"] or 0) < corte])
         t["repaso"] = lanzada or previa
         t["previa"] = previa
         cr = sorted(mtime(c) for c in v.glob("critica*.json"))
-        t["criticas"] = cr[2] if len(cr) >= 3 else (todos(crit) if cr else 0.0)
+        t["criticas"] = cr[0] if rapido and cr else cr[2] if len(cr) >= 3 else (todos(crit) if cr else 0.0)
         render = f("renders/render.mp4")
-        t["arreglos"] = (prog.get("render_final") or 0.0) or (render if previa and render > previa else 0.0)
+        if rapido:                                           # los arreglos acaban con el máster (o con un segundo render)
+            # (con «sale» no hay arreglos: se dan por hechos cuando se escribe el informe, después de la crítica)
+            t["arreglos"] = max((x for x in (f(f"renders/{n}.mp4"), f("INFORME.md")) if cr and x > cr[0]), default=0.0)
+        else:
+            t["arreglos"] = (prog.get("render_final") or 0.0) or (render if previa and render > previa else 0.0)
         master = f(f"renders/{n}.mp4")              # el informe puede existir desde antes (se va escribiendo): cuenta el último
         t["final"] = max(master, f("INFORME.md")) if master and f("INFORME.md") else 0.0
         return t
@@ -875,7 +891,7 @@ class Estados:
             mios = [a for a in ag if a["tipo"] == tipo]
             return sum(1 for a in mios if a["fin"]) / len(mios) if mios else None
         if clave == "criticas":
-            return min(1.0, len(list(v.glob("critica*.json"))) / 3)
+            return min(1.0, len(list(v.glob("critica*.json"))) / (1 if _rapido(v) else 3))
         return None
 
     def _progreso(self, v: Path, ses: dict, prog: dict, corriendo: bool, modelo: str, trabajo: dict, estado: str = "") -> dict:

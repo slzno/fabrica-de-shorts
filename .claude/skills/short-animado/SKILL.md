@@ -50,6 +50,37 @@ un ejemplo entero que funciona). No sigas sin haberlos leído: lo que viene da p
   esperar a algo que lanzaste en esa misma orden (la orden se encuentra a sí misma y no acaba nunca): lo que va por detrás
   con `&` se espera con `wait`, o se lanza en primer plano.
 
+## El modo rápido (`"modo": "rapido"` en `V/encargo.json`)
+
+Lo normal desde el 05-12-2026 (el dueño: «esto debe ser veloz»). Un encargo sin `modo`, o con `"completo"`, sigue la skill
+tal cual. En modo rápido **la meta es un vídeo correcto en unos 30 minutos**, no el mejor posible: las ocho puertas y lo que
+no se negocia (la verdad con fuentes, el tope de 59,5 s, los subtítulos libres, nada copiado) siguen igual; cambia esto, y
+donde choque con el resto de la skill, manda esto:
+
+- **Puerta 1.** Con idea o fuente: una ronda de búsquedas (varias en un mismo mensaje) y a escribir; el hecho central y cada
+  cifra, con dos fuentes igual. Con solo un nicho: tres historias pensadas por ti (sin subagentes que las busquen), la mejor
+  con los cuatro requisitos y a por ella.
+- **Puerta 2.** El `verificador`, con este encargo añadido: «modo rápido: solo el hecho central, las cifras, las fechas y los
+  nombres; como mucho diez búsquedas». Mientras trabaja, adelanta la puerta 4 (lee `motor/API.md` y esboza el plan).
+- **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós** y **al menos un cambio de luz**. Los platós
+  y lo que sale en ellos, **con piezas del kit**: como mucho **una pieza nueva**, la del objeto del chiste, y la escribes tú
+  en 5.1. **Tres actos** (el gancho y la situación; la burla y la escalada; el mecanismo y el remate).
+- **Puerta 5.** A cada `constructor-plato` y `montador-acto`, en su encargo: «modo rápido: una tanda de fotos, una
+  corrección como mucho; si se reconoce y no hay fallos, está hecho». Cuando vuelvan miras **una hoja por plató y una
+  hoja de todos los planos** (`--planos --nombre todos`), no ráfagas ni fotos sueltas salvo una duda concreta, corriges tú lo
+  pequeño y pasas `--comprobar`. Un plató o un acto solo vuelve a su subagente si no se entiende.
+- **Puerta 6.** El `sonidista` igual, de **12 a 18 efectos**.
+- **Puerta 7, sin previa.** Directo al render final (`manos.py render V`, sin `--previa`), `mezcla.py V` y su hoja. **Un solo
+  `critico`, sin enfoque** (lo mira todo y deja `V/critica.json`), sobre el máster `renders/<nombre>.mp4`, `vuelta 1`:
+  - `sale`: a la puerta 8.
+  - `mejorar`: aplicas tú **los cambios baratos, cinco como mucho**, compruebas con una hoja del tramo, y otra vez
+    `manos.py render V` y `mezcla.py V`. Sin segunda crítica.
+  - `rehacer`: como en el modo completo (lo arreglas y una segunda vuelta de ese crítico), y lo apuntas en el informe.
+- **Puerta 8.** Igual (control de calidad, hojas, descripción, `limpiar`), con un `INFORME.md` corto.
+
+**No pasa si** (en lugar de los de cada puerta, donde cambian): menos de 12 planos o alguno de más de 5 s; menos de 3
+platós; ningún cambio de luz; menos de 10 efectos.
+
 ## Puerta 1 · La historia (deja `V/investigacion.md`)
 
 Según lo que traiga el encargo:

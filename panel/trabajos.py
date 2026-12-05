@@ -159,6 +159,10 @@ class Trabajos:
                 args += ["--nicho", idea["nicho"].strip()[:200]]
             if (idea.get("voz") or "").strip():
                 args += ["--voz", idea["voz"].strip()]
+            # rapido (por defecto, en fabrica.py) o completo: la idea, o si no Ajustes → producción → velocidad
+            velocidad = idea.get("velocidad") or AJUSTES.get("produccion", "velocidad")
+            if velocidad in ("rapido", "completo"):
+                args += ["--modo", velocidad]
             r = corre(args, timeout=180)
             if r.returncode != 0 or not (VIDEOS / nombre / "encargo.json").is_file():
                 raise ErrorTrabajo("No se pudo crear el vídeo: " + (r.stderr or r.stdout)[-300:])
