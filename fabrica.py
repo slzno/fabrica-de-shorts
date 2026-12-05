@@ -4,7 +4,7 @@
                                      [--duracion 58] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
         el vídeo entero (subagentes incluidos) se hace con él, y quien lo retome sigue con el mismo
-    python fabrica.py producir <nombre> [--modelo <el del encargo>] [--esfuerzo high] [--cuenta <carpeta>] [--max-min 300]
+    python fabrica.py producir <nombre> [--modelo <el del encargo>] [--esfuerzo medium] [--cuenta <carpeta>] [--max-min 300]
                                         [--hasta 3]   para después de esa puerta de la skill (3: con la voz hecha)
                                         [--max-sesiones 5]   cuántas veces se retoma si acaba sin pasar la puerta
                                         [--retomar <id>]     seguir esa conversación del CLI (su session_id, en el evento init
@@ -474,7 +474,7 @@ def producir() -> int:
     modelo = _arg("--modelo", e_modelo or MODELO) or MODELO
     if e_modelo and modelo != e_modelo:
         print(f"    ojo: el encargo es de {e_modelo} y esta sesión va con {modelo}", flush=True)
-    esfuerzo = _arg("--esfuerzo", "high")
+    esfuerzo = _arg("--esfuerzo", os.environ.get("FABRICA_ESFUERZO", "medium"))   # medium (el dueño, 05-12-2026: más rápido)
     max_s = int(float(_arg("--max-min", "300") or 300) * 60)
     hasta = int(_arg("--hasta", "8") or 8)
     if hasta >= 5 and not (video / "escena" / "index.html").is_file() and not _monta_escena(video):

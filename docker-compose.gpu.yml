@@ -3,6 +3,10 @@
 # NVIDIA de Windows), y la dejan apuntada en .env (COMPOSE_FILE).
 services:
   fabrica:
+    environment:
+      # HyperFrames (check, fotos y render) con Chrome en la tarjeta: sin esto lo decide su prueba, que dentro de un
+      # contenedor sale «software» y pinta con SwiftShader, varias veces más lento (05-12-2026)
+      PRODUCER_BROWSER_GPU_MODE: hardware
     deploy:
       resources:
         reservations:

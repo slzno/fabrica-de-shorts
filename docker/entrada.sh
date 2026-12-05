@@ -16,6 +16,16 @@ if nvidia-smi >/dev/null 2>&1; then
   else
     ldconfig -p | grep -q libEGL_nvidia || di "⚠ falta libEGL_nvidia: arranca con NVIDIA_DRIVER_CAPABILITIES=all o Chrome pintará por software"
   fi
+  # Lo que de verdad importa: qué tarjeta ve el WebGL de Chrome con las opciones de HyperFrames en modo «hardware». nvidia-smi
+  # puede contestar y Chrome pintar por software igual (05-12-2026: faltaba libnvidia-gpucomp y todo iba por llvmpipe).
+  PAG='data:text/html,<pre id=o></pre><script>var g=document.createElement("canvas").getContext("webgl2"),e=g&&g.getExtension("WEBGL_debug_renderer_info");document.getElementById("o").textContent="GL="+(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"ninguno")</script>'
+  GL="$(timeout 40 google-chrome-stable --headless=new --no-sandbox --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist \
+        --disable-software-rasterizer --virtual-time-budget=2000 --dump-dom "$PAG" 2>/dev/null | grep -o 'GL=[^<]*' | head -1)"
+  case "$GL" in
+    *NVIDIA*|*D3D12*) di "Chrome pinta en la tarjeta: ${GL#GL=}" ;;
+    *) di "⚠ Chrome NO llega a la tarjeta (${GL:-sin respuesta}): fotos y render irán por software, varias veces más lentos." \
+          "Arranca con docker/arrancar (monta lo que falte) o actualiza nvidia-container-toolkit" ;;
+  esac
 else
   TARJETA=""
   di "sin NVIDIA (no hay, o se arrancó sin docker-compose.gpu.yml: usa docker/arrancar): fotos por software"

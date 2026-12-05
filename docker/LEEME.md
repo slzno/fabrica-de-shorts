@@ -27,6 +27,12 @@ salen iguales; cambian dos cosas:
   docker run --rm --gpus all nvidia/cuda:12.6.3-base-ubuntu24.04 nvidia-smi    # tiene que salir tu tarjeta
   ```
 
+  **Que sea la 1.14 o más nueva** (`nvidia-ctk --version`). Las anteriores (Pop!_OS trae la 1.12 en sus repositorios) no
+  meten en el contenedor `libnvidia-gpucomp`, que los drivers desde la serie 550 necesitan para gráficos: `nvidia-smi`
+  contesta, pero Chrome pinta por software y todo va varias veces más lento. `arrancar.sh` lo detecta y monta la librería
+  del equipo él solo (`docker-compose.gpulib.yml`), y el registro del contenedor dice siempre qué tarjeta usa Chrome
+  («Chrome pinta en la tarjeta: … NVIDIA …»).
+
   En otras distribuciones, la guía de NVIDIA: docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 
 ### Windows

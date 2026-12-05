@@ -6,6 +6,7 @@ claves.env
 # lo que deja docker/arrancar.sh (si hay tarjeta, tu UID) y tus ajustes de Docker
 .env
 .env.tmp
+docker-compose.gpulib.yml
 claves.env.tmp
 cupo.jsonl
 panel/datos/

@@ -44,8 +44,24 @@ if [ "${1:-}" != "--sin-gpu" ]; then
 fi
 
 if [ "$GPU" = 1 ]; then
-  pon COMPOSE_FILE "docker-compose.yml;docker-compose.gpu.yml"
-  di "NVIDIA: $TARJETA → el render va en la tarjeta"
+  FICHEROS="docker-compose.yml;docker-compose.gpu.yml"
+  # Chrome pinta con la NVIDIA por EGL, y los drivers desde la serie 550 necesitan para eso libnvidia-gpucomp, que los
+  # nvidia-container-toolkit viejos (antes de la 1.14; Pop!_OS trae la 1.12) no meten en el contenedor: sin ella, CUDA y
+  # nvidia-smi van, pero Chrome cae a software sin decir nada (05-12-2026: el check tardaba 11 min en vez de segundos).
+  # Si falta, se monta la del equipo (docker-compose.gpulib.yml, que se rehace en cada arranque: vale tras cambiar de driver).
+  rm -f docker-compose.gpulib.yml
+  if ! docker run --rm --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all --entrypoint sh "$IMAGEN" -c 'ldconfig -p | grep -q libnvidia-gpucomp' 2>/dev/null; then
+    LIBS="$(ls /usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.* 2>/dev/null || true)"
+    if [ -n "$LIBS" ]; then
+      { echo "# Lo escribe docker/arrancar.sh: libnvidia-gpucomp del equipo, que este nvidia-container-toolkit no monta."
+        echo "services:"; echo "  fabrica:"; echo "    volumes:"
+        for l in $LIBS; do echo "      - $l:$l:ro"; done; } > docker-compose.gpulib.yml
+      FICHEROS="$FICHEROS;docker-compose.gpulib.yml"
+      di "el nvidia-container-toolkit de este equipo no monta libnvidia-gpucomp: la monto yo (mejor: actualízalo, docker/LEEME.md)"
+    fi
+  fi
+  pon COMPOSE_FILE "$FICHEROS"
+  di "NVIDIA: $TARJETA → fotos, comprobación y render en la tarjeta"
 elif [ "${1:-}" = "--sin-gpu" ]; then
   di "sin tarjeta (--sin-gpu) → fotos con el procesador y el render en vast.ai"
 else
