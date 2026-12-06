@@ -209,7 +209,17 @@ def main() -> None:
     renders = video / "renders"
     renders.mkdir(exist_ok=True)
     creditos = descripcion(video)
-    (renders / "descripcion.txt").write_text(creditos + ("\n" if creditos else ""), encoding="utf-8")
+    # lo de encima de los créditos (títulos, descripción y hashtags de cada plataforma, que escribe quien hace el vídeo) se
+    # conserva: solo se renuevan los créditos (antes se reescribía entero y un cambio pedido sobre un vídeo terminado
+    # borraba sus títulos y hashtags)
+    previo = renders / "descripcion.txt"
+    cabeza = ""
+    if previo.is_file():
+        lineas = previo.read_text(encoding="utf-8").splitlines()
+        corte = next((i for i, x in enumerate(lineas) if re.match(r"^(Music|Sound|Música|Sonido): ", x)), len(lineas))
+        cabeza = "\n".join(lineas[:corte]).rstrip()
+    texto = "\n\n".join(x for x in (cabeza, creditos) if x)
+    previo.write_text(texto + ("\n" if texto else ""), encoding="utf-8")
     render = Path(sys.argv[sys.argv.index("--render") + 1]).resolve() if "--render" in sys.argv else renders / "render.mp4"
     if "--solo-audio" not in sys.argv and render.is_file():
         master = renders / f"{video.name}.mp4"

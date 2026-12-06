@@ -10,6 +10,11 @@
         más de 0,4 s (una parada sin su empuje de cámara), fotogramas sueltos (el parpadeo del render repartido), el
         nivel de sonido y sus picos. Sale con 1 si algo no pasa.
 
+    python hoja.py descripcion <carpeta del vídeo>
+        lo que se comprueba de renders/descripcion.txt: tres títulos de menos de 60 caracteres, los hashtags de cada
+        plataforma (YouTube Shorts con #Shorts y de 3 a 5; TikTok de 3 a 5; Facebook Reels con #Reels y de 2 a 3), sin
+        tildes, sin canales ajenos (ni el @ que traiga el encargo) y con todos los créditos de la mezcla. Sale con 1 si no pasa.
+
 Los fotogramas sueltos: uno que no se parece a sus dos vecinos mientras los vecinos sí se parecen entre sí, y también los
 de dos fotogramas más allá (así no salta con el temblor de un personaje, que lo mueve al azar cada fotograma; una textura
 que no llegó en uno de los procesos del render: un personaje que desaparece, un mapa en negro). Se compara el 2 % de los
@@ -189,6 +194,81 @@ def qa(mp4: Path) -> int:
     return 1 if fallos else 0
 
 
+PLATAFORMAS = {"YouTube Shorts": (3, 5, "#shorts"), "TikTok": (3, 5, None), "Facebook Reels": (2, 3, "#reels")}
+
+
+def _plano(t: str) -> str:
+    """Para comparar nombres: minúsculas, sin tildes, solo letras."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower())
+    return re.sub(r"[^a-z]", "", "".join(c for c in t if not unicodedata.combining(c)))
+
+
+def comprueba_descripcion(video: Path) -> int:
+    """renders/descripcion.txt: títulos, hashtags por plataforma (la puerta 8 de la skill) y créditos."""
+    f = video / "renders" / "descripcion.txt"
+    if not f.is_file():
+        print(f"✗ no hay {f}")
+        return 1
+    texto = f.read_text(encoding="utf-8")
+    lineas = [x.rstrip() for x in texto.splitlines()]
+    fallos: list[str] = []
+    titulos = [re.sub(r"^\d+[.)]\s*", "", x).strip() for x in lineas if re.match(r"^\s*\d+[.)]\s+\S", x)]
+    if not any(x.strip().lower().startswith("títulos posibles") for x in lineas) or len(titulos) < 3:
+        fallos.append("faltan los tres «Títulos posibles:» numerados")
+    for t in titulos[:3]:
+        if len(t) >= 60:
+            fallos.append(f"el título «{t}» tiene {len(t)} caracteres (menos de 60)")
+    # lo que no puede salir: el @ de un canal que traiga el encargo (la referencia, que no se nombra nunca)
+    encargo = video / "encargo.json"
+    e = json.loads(encargo.read_text(encoding="utf-8")) if encargo.is_file() else {}
+    ajenos = {_plano(re.sub(r"\d+$", "", h)) for h in re.findall(r"@([A-Za-z0-9_.]{3,})", " ".join(str(e.get(k) or "") for k in ("idea", "nicho")))}
+    ajenos.discard("")
+    for nombre, (minimo, maximo, fijo) in PLATAFORMAS.items():
+        i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":") == nombre.lower()), None)
+        if i is None:
+            fallos.append(f"falta el apartado «{nombre}:»")
+            continue
+        etiquetas = []
+        for x in lineas[i + 1:]:
+            if not x.strip():
+                if etiquetas:
+                    break
+                continue
+            if not x.lstrip().startswith("#"):
+                break
+            etiquetas += x.split()
+        if not etiquetas:
+            fallos.append(f"«{nombre}:» no tiene hashtags debajo")
+            continue
+        malas = [h for h in etiquetas if not re.fullmatch(r"#[A-Za-z0-9_ñÑ]+", h)]
+        if malas:
+            fallos.append(f"{nombre}: hashtags con tildes, signos o sin # ({' '.join(malas)}): `#ingenieria`, no `#ingeniería`")
+        if not minimo <= len(etiquetas) <= maximo:
+            fallos.append(f"{nombre}: {len(etiquetas)} hashtags, y van de {minimo} a {maximo}")
+        if fijo and fijo not in [h.lower() for h in etiquetas]:
+            fallos.append(f"{nombre}: falta {fijo.replace('#s', '#S').replace('#r', '#R')}")
+        if len({h.lower() for h in etiquetas}) < len(etiquetas):
+            fallos.append(f"{nombre}: hay hashtags repetidos")
+    for a in ajenos:
+        if a and a in _plano(texto):
+            fallos.append(f"nombra un canal ajeno ({a}): la referencia no se nombra nunca, ni en hashtags")
+    # los créditos de la mezcla, todos (la música y los efectos piden atribución)
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import mezcla
+        faltan = [c for c in mezcla.descripcion(video).splitlines() if c.strip() and c.strip() not in texto]
+    except Exception as ex:                                  # sin sonido.json o creditos.json: nada que comprobar
+        faltan, _ = [], ex
+    if faltan:
+        fallos.append(f"faltan {len(faltan)} créditos de la mezcla (vuelve a pasar mezcla.py y escribe encima): {faltan[0]}")
+    if fallos:
+        print("✗ descripcion.txt no pasa:\n  " + "\n  ".join(fallos))
+        return 1
+    print(f"✓ descripcion.txt: {len(titulos)} títulos, hashtags de YouTube, TikTok y Facebook, y los créditos")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 2:
@@ -196,6 +276,8 @@ def main() -> int:
         return 2
     if sys.argv[1] == "qa":
         return qa(Path(sys.argv[2]).resolve())
+    if sys.argv[1] == "descripcion":
+        return comprueba_descripcion(Path(sys.argv[2]).resolve())
     hojas(Path(sys.argv[1]).resolve())
     return 0
 

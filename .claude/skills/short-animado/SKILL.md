@@ -300,8 +300,37 @@ python herramientas/hoja.py V/renders/<nombre>.mp4 --fps 2 -o V/renders/hojas
 python herramientas/manos.py limpiar                 # ninguna máquina se queda viva
 ```
 
-Mira las hojas del máster una última vez. Completa `V/renders/descripcion.txt`: arriba, tres títulos posibles (menos de 60
-caracteres, sin cebo falso) y una descripción de dos líneas en el idioma del vídeo; debajo, los créditos que puso la mezcla.
+Mira las hojas del máster una última vez. Completa `V/renders/descripcion.txt` (después de la última `mezcla.py`, que lo
+reescribe con los créditos), todo en el idioma del vídeo, con este orden y estos encabezados tal cual:
+
+```
+Títulos posibles:
+1. … (menos de 60 caracteres, sin cebo falso; tres)
+
+<la descripción: dos líneas>
+
+YouTube Shorts:
+#Shorts #… #…
+
+TikTok:
+#… #… #…
+
+Facebook Reels:
+#Reels #… #…
+
+<los créditos que puso la mezcla, sin tocar>
+```
+
+**Los hashtags**, distintos por plataforma porque cada una los usa a su manera:
+- **YouTube Shorts**: `#Shorts` y **de 2 a 4** del tema (el fenómeno, el oficio, el lugar). Los tres primeros salen encima
+  del título; con más de 15, YouTube los ignora todos.
+- **TikTok**: **de 3 a 5**: uno o dos del nicho amplio (`#curiosidades`, `#historia`, `#ciencia`…) y el resto concretos de
+  esta historia (que alguien buscaría). Sin cadenas de diez.
+- **Facebook Reels**: `#Reels` y **1 o 2** del tema.
+- Todos de verdad de esta historia, sin tildes ni espacios dentro (`#ingenieria`, no `#ingeniería`), y **nunca el nombre
+  ni el usuario del canal de referencia ni de otro canal** (aunque el encargo lo nombre), ni marcas.
+
+Y compruébala: `python herramientas/hoja.py descripcion V` (tiene que pasar).
 
 **`V/INFORME.md`**, lo único que leerá quien lo encargó, además del vídeo:
 - La historia y el gancho elegidos, y por qué. Las fuentes.
