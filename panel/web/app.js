@@ -11,7 +11,7 @@ const logo = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lo
 const S = {
   ini: null, videos: [], costes: null, vista: null, filtro: "todos", abierto: null, detalle: null, pestana: "progreso",
   pestanaPedida: null, detTimer: null, es: null, conectado: true, paso: 0, guionSucio: false, cuentasLocales: null, login: null,
-  borrador: { ideas: [""], nichos: ["sorpresa"], ids: [1], idioma: null, modelo: null, voz: "", seguido: true },
+  borrador: { ideas: [""], nichos: ["sorpresa"], ids: [1], idioma: null, modelo: null, voz: "", seguido: true, duracion: null },
   ideaSeq: 1, pensando: {}, relojIdeas: null,
   ideasHechas: [], indic: {}, lateralPrimera: true, dir: null,
 };
@@ -279,6 +279,7 @@ async function entra() {
   S.borrador.modelo = S.borrador.modelo || p.modelo;
   S.borrador.voz = S.borrador.voz || (p.voces || {})[S.borrador.idioma] || "";
   S.borrador.seguido = !p.revisar;
+  S.borrador.duracion = S.borrador.duracion || p.duracion || 58;
   if (location.search) history.replaceState(null, "", "/" + location.hash);
   pintaApp();
   conecta();
@@ -433,6 +434,8 @@ function faltan() {
   return [!o.claude && "Claude", !o.cartesia && "Cartesia", !o.vast && "Vast.ai"].filter(Boolean);
 }
 
+// la duración de los vídeos nuevos (panel/trabajos.py DURACIONES; fabrica.py les pone mínimo y tope)
+const DURACIONES = [[58, "58 s · todas las plataformas"], [62, "62 s · TikTok (más de 1 min)"], [65, "65 s · TikTok, más largo"]];
 function pintaCompositor() {
   const b = S.borrador, I = S.ini;
   // cada idea lleva un número propio que no cambia aunque se añadan o se quiten otras: por él se sabe cuál está pensando
@@ -450,6 +453,8 @@ function pintaCompositor() {
     <div class="mas-cont" id="masCont" ${S.masAbierto ? "" : "hidden"}>
       <div class="rejilla">
         <div class="campo"><label for="voz">Voz</label><select class="entrada" id="voz">${opcionesVoz(b.idioma, b.voz)}</select></div>
+        <div class="campo"><label for="duracion">Duración</label><select class="entrada" id="duracion">${DURACIONES.map(([s, t]) =>
+          `<option value="${s}" ${+b.duracion === s ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
         <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="revisar" ${b.seguido ? "" : "checked"}><span></span></span>
           <span class="txt"><b>Revisar el guion antes del vídeo</b><small>Para leerlo y cambiarlo antes</small></span></label>
       </div>
@@ -464,6 +469,7 @@ function pintaCompositor() {
   };
   comp.onchange = (e) => {
     if (e.target.id === "voz") { b.voz = e.target.value; recuerda({ voces: { [b.idioma]: b.voz } }); resumenMas(); }
+    if (e.target.id === "duracion") { b.duracion = +e.target.value; recuerda({ duracion: b.duracion }); resumenMas(); }
     if (e.target.id === "revisar") { b.seguido = !e.target.checked; recuerda({ revisar: e.target.checked }); actualizaEstimacion(); resumenMas(); }
   };
   comp.onclick = (e) => {
@@ -487,7 +493,7 @@ function pintaCompositor() {
 function resumenMas() {
   const b = S.borrador, el = $("#resumenMas"); if (!el) return;
   const voz = b.voz || (S.ini.voces?.[b.idioma] || [])[0] || "";
-  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.seguido ? "directo" : "con revisión"}`;
+  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.duracion || 58} s · ${b.seguido ? "directo" : "con revisión"}`;
 }
 // se guarda lo que se elige, para la próxima vez
 let _recuerda = null, _pendiente = {};
@@ -717,7 +723,7 @@ function actualizaEstimacion() {
 async function generar() {
   const b = S.borrador;
   const ideas = b.ideas.map((t, i) => [t.trim(), b.nichos[i]]).filter(([t]) => t).map(([texto, n]) => ({ texto, idioma: b.idioma, modelo: b.modelo,
-    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, modo: b.seguido ? "todo" : "guion" }));
+    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, modo: b.seguido ? "todo" : "guion" }));
   const g = $("#generar");
   g.disabled = true; g.innerHTML = `<span class="giro"></span>Creando…`; $("#errComp").textContent = "";
   try {
@@ -1429,22 +1435,26 @@ function htmlActividad(d) {
 }
 
 const PPS = 3.7;
-function medidor(texto, tope) {
+function medidor(texto, tope, minimo) {
   const palabras = (texto.trim().match(/\S+/g) || []).length;
   const s = palabras / PPS + 0.35;
-  const cls = s > tope + 4 ? "err" : s > tope ? "warn" : "ok";
-  const nota = s > tope + 4 ? `Sobran ≈ ${Math.ceil((s - tope) * PPS)} palabras` : s > tope ? "Se acelerará un poco" : "Cabe en 60 s";
+  // por debajo del mínimo (uno de más de un minuto, para TikTok) la voz se frena hasta un 6 %; más corto, faltan palabras
+  const corto = minimo && s < minimo, muy = minimo && s < minimo * 0.94;
+  const cls = s > tope + 4 || muy ? "err" : s > tope || corto ? "warn" : "ok";
+  const nota = s > tope + 4 ? `Sobran ≈ ${Math.ceil((s - tope) * PPS)} palabras` : s > tope ? "Se acelerará un poco"
+    : muy ? `Faltan ≈ ${Math.ceil((minimo - s) * PPS)} palabras` : corto ? "Se frenará un poco"
+    : `Cabe en ${minimo ? dec(minimo) + "–" : ""}${dec(tope)} s`;
   return `<span><b>${palabras}</b> palabras</span><span>≈ <b>${dec(s)} s</b> de vídeo</span><span class="${cls}">${nota}</span>`;
 }
 function htmlGuion(d) {
-  const tope = d.encargo?.duracion_max || 59.5, vi = d.voz_info || {};
+  const tope = d.encargo?.duracion_max || 59.5, minimo = d.encargo?.duracion_min || 0, vi = d.voz_info || {};
   const voces = S.ini.voces?.[d.idioma] || [];
   const ocupado = d.estado === "voz";
   const audio = d.archivos.voz ? `<audio class="audio" id="audioVoz" controls preload="none" src="${esc(d.archivos.voz)}?v=${encodeURIComponent(vi.duracion || "")}"></audio>` : "";
   if (!d.editable) return `<div class="guion-panel">${audio}<div class="desc guion-caja">${esc(d.guion)}</div></div>`;
   return `<div class="guion-panel guion-ed">${audio}
     <textarea class="entrada guion-caja" id="guionTxt" aria-label="Guion" ${ocupado ? "disabled" : ""}>${esc(d.guion)}</textarea>
-    <div class="guion-pie"><div class="medidor" id="medidor">${medidor(d.guion, tope)}</div>
+    <div class="guion-pie"><div class="medidor" id="medidor">${medidor(d.guion, tope, minimo)}</div>
       <div class="vbotones">
         <select class="entrada" id="vozSel" ${ocupado ? "disabled" : ""}><option value="">Voz: ${esc(nombreVoz(vi.voz || voces[0]) || "automática")}</option>${voces.filter((v) => v !== vi.voz).map((v) => `<option value="${esc(v)}">Cambiar a ${esc(nombreVoz(v))}</option>`).join("")}</select>
         <button class="btn prim" id="grabar" ${ocupado ? "disabled" : ""} title="≈ ${usd((d.guion || "").length * (S.costes?.cartesia?.precio || 5) / Math.max(1, S.costes?.cartesia?.creditos || 100000), 3)} por toma">${ocupado ? `<span class="giro"></span>Grabando…` : `${ico("mic")}Guardar y regrabar voz`}</button>
@@ -1452,8 +1462,8 @@ function htmlGuion(d) {
 }
 function enchufaGuion(d) {
   const t = $("#guionTxt"); if (!t) return;
-  const tope = d.encargo?.duracion_max || 59.5;
-  t.oninput = () => { S.guionSucio = t.value.trim() !== d.guion.trim(); $("#medidor").innerHTML = medidor(t.value, tope); };
+  const tope = d.encargo?.duracion_max || 59.5, minimo = d.encargo?.duracion_min || 0;
+  t.oninput = () => { S.guionSucio = t.value.trim() !== d.guion.trim(); $("#medidor").innerHTML = medidor(t.value, tope, minimo); };
   $("#grabar").onclick = async () => {
     const b = $("#grabar");
     b.disabled = true; b.innerHTML = `<span class="giro"></span>Grabando…`;

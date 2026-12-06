@@ -3,6 +3,8 @@
     python voz.py <carpeta del vídeo> --idioma <acento> [--voz nombre|id] [--pps 3.7] [--pausa-max 0.18] [--rehacer]
                                      (los acentos: python idiomas.py; los de fuera de la casa usan su `locale` de Cartesia)
                                       [--duracion-max 59.5]   el tope del vídeo; por defecto, el de su encargo.json (0: sin tope)
+                                      [--duracion-min 61]     el mínimo; por defecto, el de su encargo.json (si se queda corta,
+                                                              se frena hasta un 6 %, y si ni así, sale con 4: faltan palabras)
     python voz.py <carpeta del vídeo> --pps 3.8              solo volver a apretar (no gasta crédito)
     python voz.py voces [--idioma es-ES]                    las voces de la casa para cada idioma
     python voz.py catalogo es-MX [palabra]                  buscar otra en el catálogo de Cartesia (masculinas de ese acento)
@@ -50,6 +52,7 @@ ATEMPO_MAX = 1.3        # hasta dónde se aprieta para llegar al ritmo de la cas
 ACELERA_MAX = 1.12      # y cuánto más, encima, para que un vídeo que se pasa por poco quepa en su tope (un vídeo de 66 s)
 ATEMPO_TOPE = 1.46      # ATEMPO_MAX x ACELERA_MAX: de ahí no pasa nunca
 COLA = 0.35             # lo que dura el vídeo después de la última palabra (el mismo de mezcla.py)
+FRENA_MIN = 0.94        # cuánto se puede frenar la voz (atempo por debajo de 1) para llegar al mínimo del vídeo: un 6 %
 import idiomas  # noqa: E402
 # el ritmo de la casa, en los tres idiomas medidos; en los demás la voz va a su ritmo natural (con las pausas recortadas) y solo
 # se acelera para caber en el tope
@@ -226,6 +229,15 @@ def _tope(video: Path) -> float | None:
     return float(dado) if dado and float(dado) > 0 else None
 
 
+def _minimo(video: Path) -> float | None:
+    """La duración mínima del vídeo: --duracion-min o el `duracion_min` de su encargo.json. Sin ella, no hay mínimo (los
+    vídeos de antes del 05-12-2026). Para monetizar en TikTok un vídeo tiene que pasar del minuto (fabrica.py, duraciones)."""
+    dado = _arg("--duracion-min")
+    if dado is None and (video / "encargo.json").is_file():
+        dado = json.loads((video / "encargo.json").read_text(encoding="utf-8")).get("duracion_min")
+    return float(dado) if dado and float(dado) > 0 else None
+
+
 def _voz_de(idioma: str, pedida: str | None) -> tuple[str, str]:
     casa = VOCES.get(idioma) or idiomas.voces_de(idioma) or VOCES["en"]
     if not pedida:
@@ -323,11 +335,36 @@ def main() -> None:
                 break
         else:
             cabe = False
+    # El mínimo del vídeo (uno de más de un minuto, para TikTok): si la voz se queda corta, se frena lo justo (menos atempo,
+    # hasta x0,94: más no, que se nota arrastrada); si ni así llega, no se escribe y se dice cuántas palabras faltan.
+    minimo, llega = _minimo(video), True
+    if minimo and cabe and final[-1]["fin"] + COLA < minimo:
+        for _ in range(6):
+            factor = round(factor * final[-1]["fin"] / (minimo - COLA + 0.15) - 0.0005, 3)
+            if factor < FRENA_MIN:
+                factor = FRENA_MIN
+            final = aprieta(cruda, palabras, salida, factor, pausa)
+            if final[-1]["fin"] + COLA >= minimo or factor <= FRENA_MIN:
+                break
+        llega = final[-1]["fin"] + COLA >= minimo
     ficha = {"idioma": idioma, "voz": nombre, "voz_id": voz_id, "modelo": MODELO, "texto": texto, "palabras": len(final),
              "pps_natural": round(natural, 2), "pps_objetivo": objetivo, "atempo": factor, "pausa_max": pausa,
              "pps": round(_pps(final), 2), "duracion": final[-1]["fin"], "caracteres": len(texto)}
     if tope:
         ficha |= {"tope": tope, "atempo_casa": casa, "acelerada": round(factor / casa, 3), "cabe": cabe}
+    if minimo:
+        ficha |= {"minimo": minimo, "llega": llega}
+    if not llega:
+        salida.unlink(missing_ok=True)
+        (dvoz / "palabras.json").unlink(missing_ok=True)
+        ficha_ruta.write_text(json.dumps(ficha, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        dura = final[-1]["fin"] + COLA
+        faltan = max(1, int((minimo + 0.4 - dura) * max(_pps(final), 3.0)) + 1)
+        print(f"✗ {video.name}: con {len(final)} palabras el vídeo dura {dura:.1f} s, aun frenando la voz, y su mínimo es "
+              f"{minimo:g} s" + (" (más de un minuto: para monetizar en TikTok)" if minimo > 60 else "")
+              + f". Añade unas {faltan} palabras al guion (una frase en la escalada o en el mecanismo) y vuelve a lanzar. "
+              "No se han escrito voz.wav ni palabras.json.")
+        sys.exit(4)
     if not cabe:
         # No cabe ni acelerada: la voz larga se queda para oírla, pero sin voz.wav ni palabras.json no se pasa la puerta 3.
         larga = aprieta(cruda, palabras, dvoz / "voz-larga.wav", casa, pausa)
@@ -348,12 +385,15 @@ def main() -> None:
     ficha_ruta.write_text(json.dumps(ficha, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for resto in ("voz-larga.wav", "palabras-larga.json"):
         (dvoz / resto).unlink(missing_ok=True)
-    aviso = "" if ficha["pps"] >= objetivo - 0.15 else f"  ⚠ no llega a {objetivo} ni a x{ATEMPO_MAX}: acorta frases o cambia de voz"
+    aviso = "" if ficha["pps"] >= objetivo - 0.15 or (minimo and factor < casa) else f"  ⚠ no llega a {objetivo} ni a x{ATEMPO_MAX}: acorta frases o cambia de voz"
+    if minimo and factor < casa:
+        aviso += (f"\n  la voz se quedaba corta para su mínimo de {minimo:g} s: frenada un {(1 - factor / casa) * 100:.1f} %. "
+                  "Con una frase más no haría falta.")
     if factor > casa:
         aviso += (f"\n  la voz se pasaba ({dura_casa + COLA:.1f} s de vídeo, tope {tope:g}): acelerada un "
                   f"{(factor / casa - 1) * 100:.1f} % más, sin cambiar el tono. Con unas "
                   f"{len(final) - int(len(final) * (tope - COLA - 0.5) / dura_casa)} palabras menos no haría falta.")
-    en_video = f" (el vídeo, {ficha['duracion'] + COLA:.2f} s)" if tope else ""
+    en_video = f" (el vídeo, {ficha['duracion'] + COLA:.2f} s)" if tope or minimo else ""
     print(f"{video.name}: voz {nombre}{' (pedida a Cartesia)' if pedir else ''} · {len(final)} palabras · "
           f"{natural:.2f} pal/s natural → x{factor} → {ficha['pps']} pal/s · dura {ficha['duracion']:.2f} s{en_video}{aviso}")
 

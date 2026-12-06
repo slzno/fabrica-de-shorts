@@ -96,7 +96,12 @@ def mezcla(video: Path) -> dict:
     informe = {"duracion": round(dur, 3), "voz_db": round(g_voz, 2), "voz_nivelada": nivelar, "efectos": 0, "musica": None, "avisos": []}
     medidos: dict = {}
     encargo = video / "encargo.json"
-    tope = json.loads(encargo.read_text(encoding="utf-8")).get("duracion_max") if encargo.is_file() else None
+    e = json.loads(encargo.read_text(encoding="utf-8")) if encargo.is_file() else {}
+    tope, minimo = e.get("duracion_max"), e.get("duracion_min")
+    if minimo and dur < float(minimo):
+        informe["avisos"].append(f"el vídeo dura {dur:.2f} s y su mínimo es {float(minimo):g} s"
+                                 + (" (para monetizar en TikTok tiene que pasar del minuto)" if float(minimo) > 60 else "")
+                                 + ": vuelve a pasar voz.py, que lo ajusta o dice cuántas palabras faltan")
     if tope and dur > float(tope):
         informe["avisos"].append(f"el vídeo dura {dur:.2f} s y su tope es {float(tope):g} s: no se puede publicar así "
                                  "(vuelve a pasar voz.py, que lo ajusta, y no alargues `duracion` en sonido.json)")

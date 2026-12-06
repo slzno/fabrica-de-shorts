@@ -19,6 +19,8 @@ import threading
 import time
 from pathlib import Path
 
+DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
+
 from nucleo import (AJUSTES, DATOS, HERRAMIENTAS, MODELOS, PYTHON, RAIZ, VIDEOS, WINDOWS, corre, escribe_json, lee_json, lineas_json,
                     mata_arbol, slug, vivo)
 
@@ -159,6 +161,14 @@ class Trabajos:
                 args += ["--nicho", idea["nicho"].strip()[:200]]
             if (idea.get("voz") or "").strip():
                 args += ["--voz", idea["voz"].strip()]
+            # la duración: 58, 62 o 65 s (las dos últimas, de más de un minuto para TikTok); la idea, o lo último elegido
+            try:
+                duracion = int(idea.get("duracion") or AJUSTES.get("produccion", "duracion") or 58)
+            except (TypeError, ValueError):
+                duracion = 58
+            if duracion not in DURACIONES:
+                raise ErrorTrabajo("Duración no disponible: 58, 62 o 65 s")
+            args += ["--duracion", str(duracion)]
             # rapido (por defecto, en fabrica.py) o completo: la idea, o si no Ajustes → producción → velocidad
             velocidad = idea.get("velocidad") or AJUSTES.get("produccion", "velocidad")
             if velocidad in ("rapido", "completo"):
@@ -519,7 +529,8 @@ class Trabajos:
             e = lee_json(VIDEOS / n / "encargo.json", {}) or {}
             texto = " ".join(x for x in (e.get("idea"), e.get("fuente_url")) if x) or e.get("nicho") or n
             nuevos = self.crea([{"texto": texto, "idioma": e.get("idioma"), "modelo": e.get("modelo"),
-                                 "nicho": e.get("nicho"), "modo": "borrador"}])
+                                 "nicho": e.get("nicho"), "modo": "borrador",
+                                 "duracion": e.get("duracion_objetivo") if e.get("duracion_objetivo") in DURACIONES else None}])
             return {"ok": True, "nuevo": nuevos[0] if nuevos else None}
         else:
             raise ErrorTrabajo("Acción desconocida")
@@ -603,8 +614,13 @@ class Trabajos:
                 msg, tono = salida.strip().splitlines()[0][:300] if salida.strip() else "Voz grabada", "done"
             elif r.returncode == 3:
                 m = re.search(r"quita unas (\d+) palabras", salida)
-                msg = (f"El guion es largo para menos de 60 s: quita unas {m.group(1)} palabras y vuelve a grabar." if m
-                       else "El guion es demasiado largo para menos de 60 s: acórtalo.")
+                msg = (f"El guion es largo para su duración: quita unas {m.group(1)} palabras y vuelve a grabar." if m
+                       else "El guion es demasiado largo para su duración: acórtalo.")
+                tono = "warn"
+            elif r.returncode == 4:                       # no llega al mínimo (uno de más de un minuto, para TikTok)
+                m = re.search(r"Añade unas (\d+) palabras", salida)
+                msg = (f"El guion es corto para su duración: añade unas {m.group(1)} palabras y vuelve a grabar." if m
+                       else "El guion es demasiado corto para su duración: alárgalo.")
                 tono = "warn"
             else:
                 msg, tono = "No se pudo grabar la voz: " + salida.strip()[-240:], "err"

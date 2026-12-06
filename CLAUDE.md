@@ -35,8 +35,10 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   repaso` cada 5 minutos, que destruye lo que se ha quedado sin dueño).
 - **Aquí el intérprete es `python`** (en Windows `python3` no ejecuta nada), y las órdenes se lanzan desde la raíz de la fábrica.
 - La música y los efectos piden atribución: va en la descripción (`renders/descripcion.txt`), nunca en el vídeo.
-- **Ningún vídeo llega a 60 s** (tope de 59,5 s en su `encargo.json`), para poder publicarse en todas las plataformas. Lo
-  hacen cumplir la voz (`voz.py`), la mezcla y el control de calidad.
+- **La duración la elige quien encarga** (`fabrica.py nuevo --duracion`, y el selector del panel): **58 s** por defecto
+  (de 55 a 59,5: nunca 60, corto en todas las plataformas), o **62 / 65 s para TikTok** (de 61 en adelante: solo paga
+  los vídeos de más de un minuto). El mínimo y el tope van en el `encargo.json` (`duracion_min`, `duracion_max`) y los
+  hacen cumplir la voz (`voz.py`), la mezcla y el control de calidad; las palabras del guion salen de ahí (la carta).
 - **Dos velocidades** (`"modo"` en el `encargo.json`, `fabrica.py nuevo --modo`): `rapido` por defecto (unos 30 min: 3-4
   platós con piezas del kit, 12-18 planos, un crítico y sin previa; la sección «El modo rápido» de la skill) y `completo`
   (el procedimiento entero). `FABRICA_MODO` cambia el de por defecto. El esfuerzo del agente, `medium` (`--esfuerzo`).

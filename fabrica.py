@@ -1,7 +1,7 @@
 """La fábrica de shorts: del encargo al vídeo, con un agente de Claude que lo hace todo.
 
     python fabrica.py nuevo <nombre> --idioma es-ES|es-MX|en --nicho "<de qué>" [--idea "<la idea>"] [--fuente <url o fichero>]
-                                     [--duracion 58] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
+                                     [--duracion 58|62|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
                                      [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
         el vídeo entero (subagentes incluidos) se hace con él, y quien lo retome sigue con el mismo
@@ -111,12 +111,16 @@ def nuevo() -> int:
         video.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ruta, video / f"fuente{ruta.suffix or '.txt'}")
         texto_fuente = f"fuente{ruta.suffix or '.txt'}"
+    objetivo = float(_arg("--duracion", "58") or 58)
+    d_min, d_max = duraciones(objetivo)
     encargo = {"nombre": nombre, "idioma": idioma, "idioma_nombre": IDIOMAS[idioma], "nicho": _arg("--nicho") or "",
                "idea": _arg("--idea") or "", "fuente_url": fuente if fuente and not texto_fuente else "",
-               "fuente_fichero": texto_fuente or "", "duracion_objetivo": int(_arg("--duracion", "58") or 58),
-               # el tope: ningún vídeo llega a 60 s (el dueño, 19-11-2026), para poder publicarse en todas las plataformas.
-               # Lo hacen cumplir voz.py (acelera un poco o manda recortar), mezcla.py y el control de calidad. 0: sin tope.
-               "duracion_max": float(_arg("--duracion-max", "59.5") or 59.5),
+               "fuente_fichero": texto_fuente or "", "duracion_objetivo": int(objetivo) if objetivo == int(objetivo) else objetivo,
+               # el mínimo y el tope (duraciones()): con 58, de 55 a 59,5, corto en todas partes; con más de 59, de 61 en
+               # adelante, para TikTok. Los hacen cumplir voz.py (acelera, o manda recortar o alargar), mezcla.py y el
+               # control de calidad. --duracion-min y --duracion-max los cambian a mano (0: sin tope)
+               "duracion_min": float(_arg("--duracion-min", str(d_min)) or d_min),
+               "duracion_max": float(_arg("--duracion-max", str(d_max)) or d_max),
                "voz": _arg("--voz") or "", "modelo": _arg("--modelo", MODELO) or MODELO,
                # rapido (por defecto, el dueño, 05-12-2026: «esto debe ser veloz»): menos platós y planos, piezas del kit, un
                # crítico y sin previa; completo: el procedimiento entero. Lo lee la skill (su sección «El modo rápido»)
@@ -126,6 +130,9 @@ def nuevo() -> int:
         sys.exit(f"--modelo: {', '.join(MODELOS)}")
     if encargo["modo"] not in ("rapido", "completo"):
         sys.exit("--modo: rapido o completo")
+    if encargo["duracion_max"] and not 30 <= encargo["duracion_min"] < encargo["duracion_max"] <= 180:
+        sys.exit(f"--duracion: el mínimo ({encargo['duracion_min']:g} s) tiene que quedar por debajo del tope "
+                 f"({encargo['duracion_max']:g} s), y los dos entre 30 y 180 s")
     video.mkdir(parents=True, exist_ok=True)
     (video / "encargo.json").write_text(json.dumps(encargo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not _monta_escena(video):
@@ -219,6 +226,27 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
 HISTORIAS = RAIZ / "historias.jsonl"     # las historias ya contadas en esta fábrica: no se repite ninguna
 
 
+def duraciones(objetivo: float) -> tuple[float, float]:
+    """(mínimo, tope) de un vídeo según la duración pedida. Hasta 59 s, de 55 a 59,5: corto en todas las plataformas (el
+    dueño, 19-11-2026). Más de 59, para monetizar en TikTok (su programa de creadores solo paga los vídeos de más de un
+    minuto; el dueño, 05-12-2026): de 61 s (un segundo de margen sobre el minuto) a la duración pedida más 1,5."""
+    if objetivo <= 59:
+        return 55.0, 59.5
+    return 61.0, round(max(objetivo, 61.5) + 1.5, 1)
+
+
+def palabras_para(e: dict) -> tuple[int, int, int]:
+    """(mínimo, máximo, objetivo) de palabras del guion para la duración de su encargo, al ritmo de la casa: de 3,45 a 3,7
+    palabras por segundo (55-59,5 s dan las 190-220 de siempre); el español de Latinoamérica va un 3,5 % más despacio."""
+    lento = 0.965 if e.get("idioma") == "es-MX" else 1.0
+    dmin = float(e.get("duracion_min") or 55)
+    dmax = float(e.get("duracion_max") or 59.5)
+    obj = float(e.get("duracion_objetivo") or (dmin + dmax) / 2)
+    if dmin > 60:          # de más de un minuto (TikTok): el mínimo es lo que importa, y la voz va a unas 3,7 palabras/s
+        return round(dmin * 3.65 * lento), round(dmax * 3.75 * lento), round(min(max(obj, dmin + 0.6), dmax - 0.5) * 3.7 * lento)
+    return round(dmin * 3.45 * lento), round(dmax * 3.7 * lento), round(min(obj, dmax - 0.5) * 3.6 * lento)
+
+
 def _historias(excepto: str = "") -> list[dict]:
     """Las historias de todos los vídeos de la fábrica, los de `videos/` y los que ya no están (se borraron del panel): de
     cada uno, el título de su investigación y su primera frase. Se guardan en historias.jsonl, que solo crece, para que
@@ -260,8 +288,12 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         "",
         f"Tu encargo es el vídeo `{rel}/` (su `encargo.json`): un short de unos {e['duracion_objetivo']} s en {e['idioma_nombre']}"
         f" (`{e['idioma']}`), del nicho «{e['nicho'] or 'libre'}»."
-        + (f" **Nunca pasa de {e['duracion_max']:g} s**: se escribe para que quepa (unas {int((e['duracion_max'] - 2) * 3.7)} "
-           "palabras como mucho), y `voz.py` lo comprueba." if e.get("duracion_max") else "")
+        + ((lambda p: f" **Dura entre {float(e.get('duracion_min') or 55):g} y {e['duracion_max']:g} s**"
+                     + (" (más de un minuto: es para monetizar en TikTok, y un segundo menos lo deja fuera)"
+                        if float(e.get("duracion_min") or 55) > 60 else "")
+                     + f": el guion, **de {p[0]} a {p[1]} palabras** (apunta a unas {p[2]}; esto manda sobre las cifras "
+                     "de la skill y la biblia, que son para 58 s), y `voz.py` lo comprueba.")(palabras_para(e))
+           if e.get("duracion_max") else "")
         + (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho.")
         + (f" La fuente de partida: {e['fuente_url']}." if e["fuente_url"] else "")
         + (f" La fuente de partida está en `{rel}/{e['fuente_fichero']}`." if e["fuente_fichero"] else ""),
@@ -332,8 +364,8 @@ def _carta_cambio(video: Path, cambio: str) -> str:
         "sonido, planos que no cambian).",
         "",
         "No rehagas nada que no haga falta: ni la investigación, ni los platós que no cambian, ni previas, ni las tres críticas. "
-        f"Lo que el vídeo afirma tiene que seguir siendo verdad (`{rel}/investigacion.md`), y el vídeo sigue sin llegar a "
-        f"{e.get('duracion_max') or 59.5:g} s. Si el cambio que piden no se puede hacer o estropearía el vídeo, haz lo más "
+        f"Lo que el vídeo afirma tiene que seguir siendo verdad (`{rel}/investigacion.md`), y el vídeo sigue durando entre "
+        f"{float(e.get('duracion_min') or 55):g} y {e.get('duracion_max') or 59.5:g} s. Si el cambio que piden no se puede hacer o estropearía el vídeo, haz lo más "
         "parecido que sí funcione y dilo en el informe.",
         "",
         f"Al acabar: el control de calidad (`herramientas/hoja.py qa`) sobre el máster nuevo, que queda en el mismo sitio "

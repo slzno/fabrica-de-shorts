@@ -54,7 +54,7 @@ un ejemplo entero que funciona). No sigas sin haberlos leído: lo que viene da p
 
 Lo normal desde el 05-12-2026 (el dueño: «esto debe ser veloz»). Un encargo sin `modo`, o con `"completo"`, sigue la skill
 tal cual. En modo rápido **la meta es un vídeo correcto en unos 30 minutos**, no el mejor posible: las ocho puertas y lo que
-no se negocia (la verdad con fuentes, el tope de 59,5 s, los subtítulos libres, nada copiado) siguen igual; cambia esto, y
+no se negocia (la verdad con fuentes, la duración del encargo, los subtítulos libres, nada copiado) siguen igual; cambia esto, y
 donde choque con el resto de la skill, manda esto:
 
 - **Puerta 1.** Con idea o fuente: una ronda de búsquedas (varias en un mismo mensaje) y a escribir; el hecho central y cada
@@ -122,7 +122,8 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
    escalada, pregunta, mecanismo, remate) y la cuenta de palabras (`wc -w V/guion.txt`: se cuenta con la orden, no a ojo).
 6. Llama al **`verificador`** con el nombre del vídeo y aplica sus correcciones (`V/verificacion.md`).
 
-**No pasa si**: tiene menos de 190 o más de 220 palabras (en español de Latinoamérica, de 185 a 212); la primera frase no
+**No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 190 a 220;
+en español de Latinoamérica, de 185 a 212); la primera frase no
 se entiende sola o no es un hecho paradójico; falta la burla en boca de un personaje, la pregunta, el mecanismo con su
 comparación o el remate; la última frase no es el remate; o el verificador dice «no se sostiene».
 
@@ -138,16 +139,21 @@ Dice cuántas palabras, a qué ritmo y cuánto dura. `V/voz/palabras.json` es la
 
 - Lee `palabras.json` de arriba abajo: si una cifra o un nombre salió partido o raro, corrige el guion (escríbelo como
   suena) y vuelve a locutar.
-- **El vídeo nunca llega a 60 s** (su tope, `duracion_max` en `V/encargo.json`, es 59,5). `voz.py` lo hace cumplir: si la
+- **La duración la manda el encargo**: entre `duracion_min` y `duracion_max` de `V/encargo.json`. Lo normal, de 55 a 59,5 s
+  (nunca 60: corto en todas las plataformas); un encargo de 62 o 65 s va de 61 en adelante, porque es para TikTok, que
+  solo paga los vídeos de más de un minuto, y uno de 59 s ahí no cobra. Si la voz se queda corta, `voz.py` la frena lo
+  justo (hasta un 6 %) y, si ni así llega, **sale con error (4), sin `voz.wav` ni `palabras.json`, y dice cuántas
+  palabras añadir**: se añaden (una frase en la escalada o en el mecanismo) y se locuta otra vez. Por arriba, si la
   voz se pasa por poco, la acelera lo justo sin cambiar el tono y lo dice; si se pasa más, **sale con error, no escribe
   `voz.wav` ni `palabras.json`**, y dice cuántas palabras quitar: se quitan del guion (una frase de la escalada, casi
-  siempre) y se locuta otra vez. Si dura menos de 55 s, se añade una frase. No se toca la velocidad a mano.
+  siempre) y se locuta otra vez. No se toca la velocidad a mano.
 - Si la herramienta tuvo que apretar más de x1,2 (lo dice), la voz va a sonar atropellada: quita una frase o prueba otra voz
   de la casa.
 - Volver a apretar (`--pps`, `--pausa-max`) no gasta crédito y **cambia todos los segundos, pero no los índices**; cambiar
   una letra de `guion.txt` vuelve a llamar a la voz. Por eso nada se ata a segundos escritos a mano.
 
-**No pasa si**: la duración no está entre 55 y 67 s, o el ritmo queda por debajo de 3,5 palabras por segundo.
+**No pasa si**: el vídeo (la voz más 0,35 s) no queda entre `duracion_min` y `duracion_max` del encargo (sin ellos, entre 55 y
+67 s), o el ritmo queda por debajo de 3,5 palabras por segundo.
 
 ## Puerta 4 · El plan de planos (deja `V/planos.md`)
 

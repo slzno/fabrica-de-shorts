@@ -75,7 +75,10 @@ AJUSTES_DEFECTO = {
     "cartesia": {"plan": "pro"},
     "vast": {"aviso_saldo": 1.0},
     "produccion": {"paralelo": 3, "tope_cupo": 92, "modelo": "claude-opus-5-5", "idioma": "es-ES", "voces": {}, "revisar": False,
-                   "reanudar_solo": True, "max_min": 300},
+                   "reanudar_solo": True, "max_min": 300,
+                   # la duración de los vídeos nuevos: 58 (de 55 a 59,5 s, todas las plataformas) o 62 / 65 (más de un
+                   # minuto, para monetizar en TikTok); fabrica.py duraciones() saca de ahí el mínimo y el tope
+                   "duracion": 58},
     "onboarding": {"hecho": False},
 }
 

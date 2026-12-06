@@ -7,7 +7,8 @@ repositorio).
 
 ## 1. El formato en cuatro líneas
 
-- Un short vertical de **55 a 59,5 s** (nunca 60: así se publica en todas las plataformas) que cuenta **una historia con un
+- Un short vertical de **55 a 59,5 s** (nunca 60: así se publica en todas las plataformas; o, si el encargo lo pide para
+  monetizar en TikTok, de **61 s en adelante**, § 2) que cuenta **una historia con un
   mecanismo real escondido**: alguien hace algo que parece
   una tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
@@ -31,6 +32,10 @@ repositorio).
 - **Aquí, por debajo de 60 s siempre**: a 64 s no hay garantía en todas las plataformas (Snapchat Spotlight, y YouTube con
   una reclamación de Content ID de la música). No cuesta nada: la mitad de los de la referencia duran 60 s o menos y van
   igual de bien.
+- **Salvo para TikTok** (el dueño, 05-12-2026): su programa de creadores solo paga los vídeos de **más de un minuto**, así
+  que un encargo de 62 o 65 s (`duracion_min` y `duracion_max` en `encargo.json`) va de 61 s en adelante, y uno que se
+  queda en 59 ahí no cobra. Lo que dice esta biblia de palabras y planos es para 58 s: con más tiempo, más palabras (las
+  que dice la carta del vídeo) y algún plano más; lo demás, igual.
 - El vídeo **acaba en la última palabra**. La última frase es el remate; después no hay nada.
 - Cortes en seco, casi ninguno (0 o 1 por vídeo): la cámara viaja de una cosa a la siguiente.
 
@@ -116,7 +121,7 @@ corto; con más de 220 la voz se pasa de 59,5 s. Ninguna pausa de más de 0,2 s.
 despacio (2,6 a 2,9 al natural) y hay que apretarla más (hasta x1,2): mejor quedarse en **195 a 210 palabras** y evitar las
 frases cargadas de cifras largas.
 
-**El tope es de 59,5 s y lo hace cumplir la herramienta de voz.** Si la voz se pasa por poco, la acelera lo justo (hasta un
+**El tope (59,5 s, o el del encargo) y el mínimo del encargo los hace cumplir la herramienta de voz.** Si la voz se pasa por poco, la acelera lo justo (hasta un
 12 % más, sin cambiar el tono: unos 4,1 palabras por segundo, lo más rápido de la referencia); si se pasa más, no escribe la
 voz y dice cuántas palabras quitar. La aceleración es la red, no el plan: el guion se escribe para que quepa.
 
@@ -206,7 +211,8 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
-- [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica); el vídeo dura de 55 a 59,5 s y acaba en la última palabra.
+- [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica), o las de la carta si el encargo es más largo; el vídeo dura
+  lo que dice su encargo (de 55 a 59,5 s, o de 61 en adelante para TikTok) y acaba en la última palabra.
 - [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate.
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] Cada frase tiene su imagen, y cada cosa que pasa, su efecto de sonido.
