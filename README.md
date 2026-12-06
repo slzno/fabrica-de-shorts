@@ -1,15 +1,21 @@
 # Fábrica de YouTube
 
 Shorts animados con IA mientras duermes. Escribes una idea (o eliges un nicho y te la propone), y la fábrica investiga la
-historia, escribe el guion, pone la voz, monta las escenas 3D, elige música y efectos y te deja el vídeo vertical de menos
-de 60 s listo para Shorts, TikTok y Reels, con su descripción y sus créditos.
+historia, escribe el guion, pone la voz, monta las escenas 3D, elige música y efectos y te deja el vídeo vertical listo
+para Shorts, TikTok y Reels, con sus títulos, sus hashtags para cada plataforma y sus créditos.
+
+- **La duración la eliges al crearlo**: 58 s (corto en todas las plataformas) o 62 / 65 s, de más de un minuto, para
+  monetizar en TikTok.
+- **Ninguna historia se repite**: la fábrica recuerda las que ya contó, aunque borres el vídeo.
+- **Modo rápido por defecto** (unos 30 min por vídeo con la GPU en casa), o el completo si lo pides.
 
 ## Qué necesitas
 
 - Una **VPS con Ubuntu 24.04**: una KVM 2 de Hostinger va sobrada (2 núcleos, 8 GB).
 - Una suscripción de **Claude** (Pro o superior): es el director de cada vídeo.
 - Una clave de **Cartesia** (la voz; el plan de 5 $ al mes da para unos 70 vídeos).
-- Una cuenta de **Vast.ai** con saldo (el render en GPU por minutos: unos céntimos por vídeo).
+- Una cuenta de **Vast.ai** con saldo (el render en GPU por minutos: unos céntimos por vídeo). **Solo en la VPS**: en tu
+  ordenador con una NVIDIA (Docker) o en un Mac con Apple Silicon el render va en tu propia GPU y no hace falta.
 
 La música y los efectos no piden nada: la fábrica trae su propia biblioteca de sonido (unos mil temas instrumentales y
 unos ocho mil efectos, con licencias Creative Commons que permiten monetizar) y Claude elige de ahí en cada vídeo. La
@@ -58,6 +64,18 @@ docker compose run --rm fabrica bash docker/bajar-sonidos.sh  # la biblioteca de
 
 Lo que decide queda en `.env`, así que después valen las órdenes de siempre (`docker compose logs -f fabrica`,
 `docker compose exec fabrica ...`, `docker compose stop`). Lo demás, en `docker/LEEME.md`.
+
+## En un Mac con Apple Silicon (sin Docker)
+
+En un Mac los contenedores no ven la GPU, así que ahí la fábrica corre nativa, con el render en la GPU del Mac (Metal) y
+sin vast.ai. Hace falta Homebrew, Node 24 y Google Chrome; lo demás lo pone el script la primera vez:
+
+```bash
+./mac/arrancar.sh                                  # el panel, en http://127.0.0.1:8420
+./mac/arrancar.sh bash docker/bajar-sonidos.sh     # la biblioteca de sonido, una vez (6,6 GB)
+```
+
+Lo demás, en `mac/LEEME.md`.
 
 ## Después
 
