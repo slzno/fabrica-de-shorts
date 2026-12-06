@@ -50,6 +50,12 @@ fi
 
 mkdir -p "$HOME/.fabrica-shorts" "$HOME/.ssh" /fabrica/videos 2>/dev/null || true
 chmod 700 "$HOME/.ssh" 2>/dev/null || true
+# la llave SSH con la que manos.py entra en las máquinas de vast.ai (en la VPS la crea el instalador): sin tarjeta, el
+# render y las fotos van allí, y el panel la da de alta en la cuenta de vast.ai al guardar su clave. Vive en el volumen.
+LLAVE="${MANOS_SSH_KEY:-$HOME/.ssh/vast_ed25519}"
+if [ ! -f "$LLAVE" ]; then
+  ssh-keygen -q -t ed25519 -N "" -C "fabrica-de-youtube" -f "$LLAVE" && di "llave SSH para vast.ai creada ($LLAVE)"
+fi
 di "claude: $(claude --version 2>/dev/null | head -1 || echo 'no está')"
 
 exec "$@"
