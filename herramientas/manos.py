@@ -1301,10 +1301,42 @@ def _memoria_gb() -> int:
                 return int(linea.split()[1]) // (1024 * 1024)
     except (OSError, ValueError, IndexError):
         pass
+    if os.name == "nt":                                     # Windows (windows/arrancar.ps1)
+        try:
+            import ctypes
+
+            class _Mem(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + \
+                           [(n, ctypes.c_ulonglong) for n in ("total", "libre", "pf_t", "pf_l", "v_t", "v_l", "v_x")]
+            m = _Mem(dwLength=ctypes.sizeof(_Mem))
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return int(m.total // 1024 ** 3) or 8
+        except Exception:
+            return 8
     try:                                                    # macOS (mac/arrancar.sh): no hay /proc
         return int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True, timeout=10).stdout) // 1024**3
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return 8
+
+
+def _bash() -> str:
+    """El bash con que corre la receta del render en local. En Windows, el de Git (Git for Windows, el mismo que usa el CLI
+    de Claude): nunca C:\\Windows\\System32\\bash.exe, que es el de WSL y no ve ni Node ni Chrome de Windows."""
+    if os.name != "nt":
+        return "bash"
+    candidatos = [os.environ.get("FABRICA_BASH"), os.environ.get("CLAUDE_CODE_GIT_BASH_PATH")]
+    git = shutil.which("git")
+    if git:                                                 # ...\Git\cmd\git.exe → ...\Git\bin\bash.exe
+        candidatos.append(str(Path(git).resolve().parent.parent / "bin" / "bash.exe"))
+    for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
+                 os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs")):
+        if base:
+            candidatos.append(os.path.join(base, "Git", "bin", "bash.exe"))
+    for c in candidatos:
+        if c and Path(c).is_file():
+            return c
+    raise Fallo("no encuentro el bash de Git for Windows (hace falta para el render en local): instala Git, o pon su "
+                "bin\\bash.exe en FABRICA_BASH")
 
 
 def _correr_local(paquete: Path, previa: bool, workers: int, salida: Path, nombre: str, max_min: float) -> dict:
@@ -1316,14 +1348,14 @@ def _correr_local(paquete: Path, previa: bool, workers: int, salida: Path, nombr
     with tempfile.TemporaryDirectory(prefix="manos-local-") as tmp:
         with tarfile.open(paquete) as t:
             t.extractall(tmp, filter="data") if hasattr(tarfile, "data_filter") else t.extractall(tmp)
-        entorno = {**os.environ, "TRABAJO": tmp, "SIN_PREPARAR": "1", "HF_WORKERS": str(int(workers)),
+        entorno = {**os.environ, "TRABAJO": Path(tmp).as_posix(), "SIN_PREPARAR": "1", "HF_WORKERS": str(int(workers)),
                    "HF_PREVIA": "1" if previa else "0", "MAQ_HILOS": os.environ.get("MANOS_LOCAL_HILOS") or str(os.cpu_count() or 4), "MAQ_RAM_GB": str(_memoria_gb()),
-                   "SIN_NAVEGADOR_F": str(CASA / "sin-navegador")}
+                   "SIN_NAVEGADOR_F": (CASA / "sin-navegador").as_posix()}
         CASA.mkdir(parents=True, exist_ok=True)
         _di(f"render en local ({workers} workers): {nombre}")
         with (salida / "manos.log").open("ab") as f:
             try:
-                rc = subprocess.run(["bash", str(Path(tmp) / "receta.sh")], cwd=tmp, env=entorno, stdin=subprocess.DEVNULL,
+                rc = subprocess.run([_bash(), (Path(tmp) / "receta.sh").as_posix()], cwd=tmp, env=entorno, stdin=subprocess.DEVNULL,
                                     stdout=f, stderr=subprocess.STDOUT, timeout=max_min * 60).returncode
             except subprocess.TimeoutExpired:
                 rc = 124

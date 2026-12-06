@@ -15,7 +15,8 @@ para Shorts, TikTok y Reels, con sus títulos, sus hashtags para cada plataforma
 - Una suscripción de **Claude** (Pro o superior): es el director de cada vídeo.
 - Una clave de **Cartesia** (la voz; el plan de 5 $ al mes da para unos 70 vídeos).
 - Una cuenta de **Vast.ai** con saldo (el render en GPU por minutos: unos céntimos por vídeo). **Solo en la VPS**: en tu
-  ordenador con una NVIDIA (Docker) o en un Mac con Apple Silicon el render va en tu propia GPU y no hace falta.
+  ordenador (Linux o Windows con Docker y una NVIDIA, Windows nativo con cualquier tarjeta, o un Mac con Apple Silicon) el
+  render va en tu propia GPU y no hace falta.
 
 La música y los efectos no piden nada: la fábrica trae su propia biblioteca de sonido (unos mil temas instrumentales y
 unos ocho mil efectos, con licencias Creative Commons que permiten monetizar) y Claude elige de ahí en cada vídeo. La
@@ -64,6 +65,18 @@ docker compose run --rm fabrica bash docker/bajar-sonidos.sh  # la biblioteca de
 
 Lo que decide queda en `.env`, así que después valen las órdenes de siempre (`docker compose logs -f fabrica`,
 `docker compose exec fabrica ...`, `docker compose stop`). Lo demás, en `docker/LEEME.md`.
+
+## En Windows, nativo (sin Docker): cualquier tarjeta, también AMD
+
+Docker Desktop solo pasa al contenedor las NVIDIA. Con una AMD (también una Radeon integrada) o una Intel, la fábrica corre
+nativa, con el render en la tarjeta del PC por DirectX y sin vast.ai. Instala sola lo que falte (con winget):
+
+```
+windows\arrancar.cmd                                 # el panel, en http://127.0.0.1:8420
+windows\arrancar.cmd bash docker/bajar-sonidos.sh    # la biblioteca de sonido, una vez (6,6 GB)
+```
+
+Lo demás, en `windows/LEEME.md`.
 
 ## En un Mac con Apple Silicon (sin Docker)
 

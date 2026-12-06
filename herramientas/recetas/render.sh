@@ -36,7 +36,14 @@ fi
 SIN_NAVEGADOR="${SIN_NAVEGADOR_F:-/root/.fabrica-sin-navegador}"
 if [ -f "$SIN_NAVEGADOR" ] || ! timeout 60 npx --yes "$HF" browser ensure > "$S/navegador.log" 2>&1; then
   touch "$SIN_NAVEGADOR"
-  export HYPERFRAMES_BROWSER_PATH="$(command -v google-chrome-stable)"
+  CHROME="$(command -v google-chrome-stable || true)"
+  if [ -z "$CHROME" ] && command -v cygpath >/dev/null; then     # Windows (el bash de Git, windows/arrancar.ps1)
+    for c in "${PROGRAMFILES:-C:/Program Files}/Google/Chrome/Application/chrome.exe" \
+             "${LOCALAPPDATA:-C:/nada}/Google/Chrome/Application/chrome.exe"; do
+      [ -f "$c" ] && { CHROME="$(cygpath -w "$c")"; break; }        # Node quiere la ruta de Windows
+    done
+  fi
+  export HYPERFRAMES_BROWSER_PATH="$CHROME"
   echo "navegador: el Chrome del sistema ($HYPERFRAMES_BROWSER_PATH); el fijado no se pudo bajar" >> "$S/navegador.log"
   echo "navegador del sistema (el fijado no bajó)" >> "$S/tiempos.txt"
 fi
@@ -53,10 +60,13 @@ CALIDAD=looks; [ "${HF_PREVIA:-0}" = 1 ] && CALIDAD=draft
 # el triple (370 s frente a 120 s con 4). La previa, a calidad de borrador, va bien con 8 (20-11-2026).
 [ "$CALIDAD" = looks ] && [ "${HF_WORKERS:-0}" -le 0 ] && [ "$W" -gt 4 ] && W=4
 echo "workers $W (caben $CABEN: ${MAQ_HILOS:-?} hilos, ${MAQ_RAM_GB:-?} GB) · calidad $CALIDAD" >> "$S/tiempos.txt"
-# /usr/bin/time -v es el de GNU (Linux); el de macOS (render nativo en un Mac, mac/arrancar.sh) dice lo mismo con -l
-TIEMPO=(/usr/bin/time -v); /usr/bin/time -v true >/dev/null 2>&1 || TIEMPO=(/usr/bin/time -l)
+# /usr/bin/time -v es el de GNU (Linux); el de macOS (render nativo en un Mac, mac/arrancar.sh) dice lo mismo con -l; el bash
+# de Git en Windows (windows/arrancar.ps1) no lo trae: ahí se renderiza sin medir la memoria
+if /usr/bin/time -v true >/dev/null 2>&1; then TIEMPO=(/usr/bin/time -v -o "$S/render.time")
+elif /usr/bin/time -l true >/dev/null 2>&1; then TIEMPO=(/usr/bin/time -l -o "$S/render.time")
+else TIEMPO=(); fi
 renderiza() {
-  "${TIEMPO[@]}" -o "$S/render.time" npx --yes "$HF" render . --quality "$CALIDAD" --fps 30 --workers "$W" --browser-gpu \
+  ${TIEMPO[@]+"${TIEMPO[@]}"} npx --yes "$HF" render . --quality "$CALIDAD" --fps 30 --workers "$W" --browser-gpu \
     -o "$S/render.mp4" > "$S/render.log" 2>&1
 }
 if ! renderiza; then
@@ -71,5 +81,5 @@ fi
 paso render
 # la segunda línea del resumen dice si capturó con la tarjeta o por software: se guarda a la vista
 grep -i -E "gpu|beginframe|screenshot" "$S/render.log" | tail -3 >> "$S/tiempos.txt" || true
-grep -E "Maximum resident|Elapsed" "$S/render.time" || true
+grep -E "Maximum resident|Elapsed" "$S/render.time" 2>/dev/null || true
 ls -la "$S/render.mp4"

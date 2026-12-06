@@ -46,3 +46,6 @@ motor/demo/fotos-sin-gpu/
 
 # el entorno de Python de la fábrica nativa en un Mac (mac/arrancar.sh)
 .venv-mac/
+
+# el entorno de Python de windows/arrancar.ps1
+.venv-win/

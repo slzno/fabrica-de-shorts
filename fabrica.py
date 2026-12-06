@@ -809,7 +809,14 @@ def lanzar() -> int:
     if os.name == "nt":
         # Por WMI: el proceso nace de su servicio, fuera del árbol y del «job» de quien lo lanza, que al cerrarse mata a sus
         # hijos (también a los lanzados con DETACHED_PROCESS). Hereda el entorno del usuario del registro, no el de aquí.
-        linea = f'cmd.exe /c "set PYTHONUTF8=1&& {subprocess.list2cmdline(args)} >> "{log}" 2>&1"'
+        # Por eso lo que pone windows/arrancar.ps1 (el render en esta máquina, la GPU de Chrome, el bash de Git, el Python del
+        # entorno) viaja escrito en la propia línea: sin ello la producción renderizaría por software o pediría vast.ai.
+        propias = "".join(f'set "{k}={v}"&& ' for k, v in sorted(os.environ.items())
+                          if k.startswith(("MANOS_", "PRODUCER_", "FABRICA_", "NOCTURNO_", "HYPERFRAMES_"))
+                          or k == "CLAUDE_CODE_GIT_BASH_PATH")
+        if os.environ.get("FABRICA_PATH_EXTRA"):
+            propias += f'set "PATH={os.environ["FABRICA_PATH_EXTRA"]};%PATH%"&& '
+        linea = f'cmd.exe /c "set PYTHONUTF8=1&& {propias}{subprocess.list2cmdline(args)} >> "{log}" 2>&1"'
         env = {**os.environ, "FABRICA_LINEA": linea, "FABRICA_DIR": str(RAIZ)}
         r = subprocess.run(["powershell", "-NoProfile", "-Command",
                             "$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments "
