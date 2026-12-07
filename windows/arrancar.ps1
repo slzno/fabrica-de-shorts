@@ -77,6 +77,11 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
   RecargaPath
 }
 
+# A partir de aquí, lo que los programas escriben en su salida de errores no para el script: PowerShell 5 lo convierte en
+# error al redirigirlo (2>$null) y, con «Stop», cortaba el arranque por un aviso de Chrome sin importancia (06-12-2026:
+# «external_registry_loader_win.cc: Missing value path for key ...\Extensions\...»)
+$ErrorActionPreference = "Continue"
+
 # --- el entorno de la fábrica en este PC ---
 # fabrica.py lanzar pasa a cada producción las variables MANOS_*, PRODUCER_*, FABRICA_*, NOCTURNO_* y FABRICA_PATH_EXTRA:
 # en Windows nace por WMI, fuera de esta ventana, y no heredaría nada de lo que se pone aquí
