@@ -81,6 +81,7 @@ la tarjeta, la de Vast.ai sale como opcional.
 | `docker compose exec fabrica python fabrica.py lanzar <vídeo>` | Producir un vídeo desde la consola (sigue aunque la cierres) |
 | `docker compose exec fabrica bash` | Una consola dentro |
 | `./docker/arrancar.sh --build` | Reconstruir: solo si cambias `docker/Dockerfile` o `docker/entrada.sh` |
+| `./docker/arrancar.sh` (otra vez) | Reiniciar el panel para que cargue código nuevo (tras un `git pull`). Con vídeos en marcha se niega, porque los cortaría; `--forzar` reinicia igual |
 
 ## Dónde queda cada cosa
 

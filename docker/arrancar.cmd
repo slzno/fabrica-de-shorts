@@ -15,6 +15,17 @@ set "IMAGEN=fabrica-de-youtube:local"
 where docker >nul 2>&1 || (echo [arrancar] no encuentro docker: instala Docker Desktop & exit /b 1)
 docker info >nul 2>&1 || (echo [arrancar] Docker no contesta: abre Docker Desktop y espera a que arranque & exit /b 1)
 
+rem Si el panel ya esta en marcha se REINICIA (para que cargue el codigo nuevo), salvo con videos produciendose: los
+rem cortaria. --forzar reinicia igual.
+set "FORZAR=0"
+for %%A in (%*) do if /i "%%~A"=="--forzar" set "FORZAR=1"
+set "VIVOS=0"
+for /f "usebackq delims=" %%N in (`docker exec fabrica-de-youtube sh -c "ps -eo args | grep -c '[f]abrica.py producir'" 2^>nul`) do set "VIVOS=%%N"
+if not "%VIVOS%"=="0" if "%FORZAR%"=="0" (
+  echo [arrancar] hay %VIVOS% video^(s^) en marcha: reiniciar los cortaria. Espera a que acaben, o usa --forzar.
+  exit /b 1
+)
+
 rem .env: cambia solo las lineas de este script y deja las demas (PUERTO, MANOS_LOCAL_WORKERS...)
 call :pon COMPOSE_PATH_SEPARATOR ";"
 call :pon COMPOSE_FILE "docker-compose.yml"
@@ -41,7 +52,7 @@ if defined TARJETA (
   echo [arrancar] sin NVIDIA a la vista de Docker -^> fotos con el procesador y el render en vast.ai
 )
 
-docker compose up -d || exit /b 1
+docker compose up -d --force-recreate || exit /b 1
 set "PUERTO=8420"
 if exist .env for /f "usebackq tokens=1,* delims==" %%A in (".env") do if /i "%%A"=="PUERTO" set "PUERTO=%%B"
 echo [arrancar] panel: http://127.0.0.1:%PUERTO%
