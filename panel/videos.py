@@ -105,6 +105,12 @@ ACCIONES = {
 }
 
 
+def _DONDE_GPU() -> str:
+    """Dónde se renderiza, para lo que enseña el panel: con MANOS_LOCAL=1 (Docker con NVIDIA, Mac, Windows nativo) en la
+    tarjeta de este ordenador; si no, en una máquina alquilada de vast.ai (la VPS sin tarjeta)."""
+    return "en tu GPU" if os.environ.get("MANOS_LOCAL") == "1" else "en una GPU alquilada"
+
+
 def _rapido(v: Path) -> bool:
     """¿El vídeo va en modo rápido? (sin previa: su primer render final hace de prueba, y un solo crítico)"""
     return (lee_json(v / "encargo.json", {}) or {}).get("modo") == "rapido"
@@ -278,7 +284,7 @@ def traduce(herramienta: str, arg: str) -> str | None:
         return f"Lee {d}" if d else "Lee una página"
     if h in ("Bash", "PowerShell"):
         if "manos.py render" in a:
-            return "Renderiza la prueba en una GPU alquilada" if "--previa" in a else "Renderiza el vídeo final en una GPU alquilada"
+            return f"Renderiza la prueba {_DONDE_GPU()}" if "--previa" in a else f"Renderiza el vídeo final {_DONDE_GPU()}"
         if "fotos.py" in a and "--comprobar" in a:
             return "Comprueba que la escena está lista para renderizar"
         reglas = [("manos.py fotos", "Saca fotos de la escena en la GPU alquilada"), ("fotos.py", "Saca fotos de la escena para mirarla"),
@@ -799,8 +805,8 @@ class Estados:
             viva = self.costes.vivas().get(n) if corriendo else None
             if viva:
                 # (la de guardia, la que pinta las fotos, está alquilada todo el rato: esa no dice qué hace ahora)
-                info["ahora"] = {"previa": "Renderiza la prueba en una GPU alquilada",
-                                 "render": "Renderiza el vídeo final en una GPU alquilada"}.get(viva.get("tipo"), info["ahora"])
+                info["ahora"] = {"previa": f"Renderiza la prueba {_DONDE_GPU()}",
+                                 "render": f"Renderiza el vídeo final {_DONDE_GPU()}"}.get(viva.get("tipo"), info["ahora"])
         return info
 
     @staticmethod
