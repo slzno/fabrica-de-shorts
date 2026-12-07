@@ -60,15 +60,33 @@ de la tarjeta y vuelve a lanzarlo.
 Los vídeos que estén en marcha siguen aunque cierres la ventana del panel (cada uno corre suelto); para seguirlos, vuelve
 a abrir el panel.
 
-### Que arranque solo al encender
+### Que arranque solo y no se apague
+
+Dos maneras, según quieras que arranque al iniciar sesión o al encender el PC:
 
 ```
 windows\arrancar.cmd instalar-inicio
+windows\arrancar.cmd instalar-inicio --al-encender
 ```
 
-Crea una tarea programada de tu usuario («Fabrica de YouTube») que lanza el panel **sin ventana** cada vez que entras en
-Windows, también con batería, sin límite de tiempo y, si se cae, vuelve a los 2 minutos. No pide ser administrador. Su
-salida va a `panel\datos\panel-windows.log`.
+- **`instalar-inicio`**: arranca el panel **sin ventana** cada vez que entras en Windows. No pide nada.
+- **`instalar-inicio --al-encender`**: arranca **al encender el PC, aunque nadie inicie sesión** (también tras un reinicio de
+  Windows Update). Pide permisos de administrador y **tu contraseña de Windows**, que escribes en una ventana de Windows
+  y que guarda Windows en la tarea (el script no la guarda en ningún sitio). Si cambias la contraseña de Windows, vuelve
+  a lanzarlo.
+
+Las dos: también con batería, sin límite de tiempo, el equipo no se duerme mientras el panel corre, y **si se cae, se
+levanta solo al minuto, sin límite de veces**. Es una tarea programada de tu usuario («Fabrica de YouTube»); su salida y lo
+que dice al arrancar van a `panel\datos\panel-windows.log`.
+
+**Con `--al-encender`, mira la tarjeta**: sin sesión iniciada Windows no siempre deja a Chrome usar la tarjeta gráfica.
+`windows\arrancar.cmd estado` enseña el registro: tiene que decir «Chrome pinta en la tarjeta». Si dice que no llega, los
+vídeos salen igual pero mucho más lentos; entonces mejor el inicio de sesión automático de Windows (`netplwiz`, quitar
+«Los usuarios deben escribir su nombre y contraseña») con el `instalar-inicio` normal.
+
+Lo que lo para de todos modos: **suspender** el equipo (también cerrar la tapa, si no cambias en Opciones de energía
+«Al cerrar la tapa» a «No hacer nada»), apagarlo, o cerrar sesión con el `instalar-inicio` normal. Bloquear la pantalla
+(Win+L) no lo para.
 
 | Orden | Qué hace |
 |---|---|

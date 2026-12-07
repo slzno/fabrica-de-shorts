@@ -16,8 +16,15 @@ param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $Orden)
 $ErrorActionPreference = "Stop"
 $Raiz = Split-Path -Parent $PSScriptRoot
 Set-Location $Raiz
-function Di([string] $t) { Write-Host "[windows] $t" }
-function Falla([string] $t) { Write-Host "[windows] X $t" -ForegroundColor Red; exit 1 }
+$Oculto = ($Orden -and $Orden[0] -eq "oculto")          # lanzado por la tarea programada: lo que diga, al registro
+$RegistroDi = Join-Path $Raiz "panel\datos\panel-windows.log"
+function Di([string] $t) {
+  if ($Oculto) {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $RegistroDi) | Out-Null
+    "[windows] $(Get-Date -Format 'HH:mm:ss') $t" | Out-File -Append -Encoding utf8 $RegistroDi
+  } else { Write-Host "[windows] $t" }
+}
+function Falla([string] $t) { if ($Oculto) { Di "X $t" } else { Write-Host "[windows] X $t" -ForegroundColor Red }; exit 1 }
 function RecargaPath {
   # lo que winget acaba de instalar no está en el PATH de esta ventana: se vuelve a leer del registro
   $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
@@ -112,17 +119,47 @@ function PanelPid {
 $que = if ($Orden -and $Orden.Count -gt 0) { $Orden[0] } else { "" }
 switch ($que) {
   "instalar-inicio" {
+    # windows\arrancar.cmd instalar-inicio                al iniciar sesión (sin pedir nada)
+    # windows\arrancar.cmd instalar-inicio --al-encender  al encender el PC, aunque nadie inicie sesión (pide permisos de
+    #                                                     administrador y tu contraseña de Windows, que guarda Windows en
+    #                                                     la tarea: este script no la guarda ni la escribe en ningún sitio)
+    $alEncender = $Orden -contains "--al-encender"
+    if ($alEncender) {
+      $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+      if (-not $admin) {
+        Di "hacen falta permisos de administrador: Windows te los pedirá en una ventana nueva"
+        Start-Process powershell.exe -Verb RunAs -Wait -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" instalar-inicio --al-encender"
+        exit 0
+      }
+    }
     $ps = Join-Path $PSScriptRoot "arrancar.ps1"
     $accion = New-ScheduledTaskAction -Execute "powershell.exe" -WorkingDirectory $Raiz `
       -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ps`" oculto"
-    $cuando = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-    # sin límite de tiempo, también con batería (es un portátil), y si se cae, que vuelva a los 2 minutos (hasta 3 veces)
+    $usuario = "$env:USERDOMAIN\$env:USERNAME"
+    # sin límite de tiempo, también con batería (es un portátil), sin dormir el equipo mientras corre, y si se cae, que
+    # vuelva al minuto, sin límite de veces (999, lo máximo que admite Windows). Una sola instancia: si ya corre, la nueva
+    # no se lanza.
     $ajustes = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries `
-      -DontStopIfGoingOnBatteries -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 2) -StartWhenAvailable
-    $quien = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
-    Register-ScheduledTask -TaskName $Tarea -Action $accion -Trigger $cuando -Settings $ajustes -Principal $quien `
-      -Description "El panel de la fábrica de shorts (windows\arrancar.ps1), oculto, al iniciar sesión" -Force | Out-Null
-    Di "listo: el panel arrancará solo (sin ventana) cada vez que entres en Windows"
+      -DontStopIfGoingOnBatteries -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -StartWhenAvailable `
+      -MultipleInstances IgnoreNew
+    if ($alEncender) {
+      $cuando = @((New-ScheduledTaskTrigger -AtStartup), (New-ScheduledTaskTrigger -AtLogOn -User $usuario))
+      $cred = Get-Credential -UserName $usuario -Message "Tu contraseña de Windows, para que la fábrica arranque al encender el PC aunque no inicies sesión (la guarda Windows en la tarea programada)"
+      if (-not $cred) { Falla "sin contraseña no se puede arrancar sin iniciar sesión" }
+      Register-ScheduledTask -TaskName $Tarea -Action $accion -Trigger $cuando -Settings $ajustes -User $usuario `
+        -Password $cred.GetNetworkCredential().Password -RunLevel Limited `
+        -Description "El panel de la fábrica de shorts (windows\arrancar.ps1), oculto, al encender el PC" -Force | Out-Null
+      $cred = $null
+      Di "listo: el panel arrancará solo al encender el PC, aunque nadie inicie sesión, y se levanta solo si se cae"
+    } else {
+      $cuando = New-ScheduledTaskTrigger -AtLogOn -User $usuario
+      $quien = New-ScheduledTaskPrincipal -UserId $usuario -LogonType Interactive -RunLevel Limited
+      Register-ScheduledTask -TaskName $Tarea -Action $accion -Trigger $cuando -Settings $ajustes -Principal $quien `
+        -Description "El panel de la fábrica de shorts (windows\arrancar.ps1), oculto, al iniciar sesión" -Force | Out-Null
+      Di "listo: el panel arrancará solo (sin ventana) cada vez que entres en Windows, y se levanta solo si se cae"
+      Di "(para que arranque al encender el PC sin iniciar sesión: windows\arrancar.cmd instalar-inicio --al-encender)"
+    }
     if (-not (PanelPid)) { Start-ScheduledTask -TaskName $Tarea; Di "y lo arranco ya: http://127.0.0.1:$env:NOCTURNO_PUERTO (en unos segundos)" }
     Di "su registro: $Registro"
     exit 0
