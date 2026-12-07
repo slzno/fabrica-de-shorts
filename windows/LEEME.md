@@ -60,6 +60,24 @@ de la tarjeta y vuelve a lanzarlo.
 Los vídeos que estén en marcha siguen aunque cierres la ventana del panel (cada uno corre suelto); para seguirlos, vuelve
 a abrir el panel.
 
+### Que arranque solo al encender
+
+```
+windows\arrancar.cmd instalar-inicio
+```
+
+Crea una tarea programada de tu usuario («Fabrica de YouTube») que lanza el panel **sin ventana** cada vez que entras en
+Windows, también con batería, sin límite de tiempo y, si se cae, vuelve a los 2 minutos. No pide ser administrador. Su
+salida va a `panel\datos\panel-windows.log`.
+
+| Orden | Qué hace |
+|---|---|
+| `windows\arrancar.cmd estado` | Si el panel está corriendo, si arranca solo, y lo último del registro |
+| `windows\arrancar.cmd parar` | Para el panel oculto (los vídeos en marcha siguen) |
+| `windows\arrancar.cmd quitar-inicio` | Que deje de arrancar solo |
+
+Con el panel oculto corriendo, `windows\arrancar.cmd` (con ventana) no arranca otro: dice que el puerto está ocupado.
+
 ## Ajustes (variables de entorno, antes de lanzarlo)
 
 | Variable | Por defecto | Qué hace |

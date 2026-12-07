@@ -5,6 +5,10 @@
 #   windows\arrancar.cmd                                 instala lo que falte (la primera vez) y arranca el panel (http://127.0.0.1:8420)
 #   windows\arrancar.cmd python fabrica.py estado        cualquier orden de la fábrica, con el mismo entorno
 #   windows\arrancar.cmd bash docker/bajar-sonidos.sh    la biblioteca de sonido, una vez (6,6 GB)
+#   windows\arrancar.cmd instalar-inicio                 que el panel arranque solo (oculto) al entrar en Windows
+#   windows\arrancar.cmd quitar-inicio                   que deje de arrancar solo
+#   windows\arrancar.cmd parar                           para el panel que corre oculto
+#   windows\arrancar.cmd estado                          si está corriendo, y dónde está su registro
 #
 # No toca nada de docker/ ni de mac/: pone con winget lo que falte (Python 3.12, Node, Git, ffmpeg y Chrome), un entorno de
 # Python propio (.venv-win\, con `python` dentro, como piden las órdenes de la fábrica) y el CLI de Claude. Ver windows/LEEME.md.
@@ -97,7 +101,55 @@ $env:CLAUDE_CODE_GIT_BASH_PATH = $Bash
 $env:NOCTURNO_HOST = "127.0.0.1"
 if (-not $env:NOCTURNO_PUERTO) { $env:NOCTURNO_PUERTO = "8420" }
 
-if ($Orden -and $Orden.Count -gt 0) {
+# --- el arranque automático: una tarea programada de este usuario, al iniciar sesión, sin ventana ---
+$Tarea = "Fabrica de YouTube"
+$Registro = Join-Path $Raiz "panel\datos\panel-windows.log"
+function PanelPid {
+  $c = Get-NetTCPConnection -LocalPort ([int]$env:NOCTURNO_PUERTO) -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($c) { return $c.OwningProcess }
+  return $null
+}
+$que = if ($Orden -and $Orden.Count -gt 0) { $Orden[0] } else { "" }
+switch ($que) {
+  "instalar-inicio" {
+    $ps = Join-Path $PSScriptRoot "arrancar.ps1"
+    $accion = New-ScheduledTaskAction -Execute "powershell.exe" -WorkingDirectory $Raiz `
+      -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ps`" oculto"
+    $cuando = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+    # sin límite de tiempo, también con batería (es un portátil), y si se cae, que vuelva a los 2 minutos (hasta 3 veces)
+    $ajustes = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries `
+      -DontStopIfGoingOnBatteries -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 2) -StartWhenAvailable
+    $quien = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+    Register-ScheduledTask -TaskName $Tarea -Action $accion -Trigger $cuando -Settings $ajustes -Principal $quien `
+      -Description "El panel de la fábrica de shorts (windows\arrancar.ps1), oculto, al iniciar sesión" -Force | Out-Null
+    Di "listo: el panel arrancará solo (sin ventana) cada vez que entres en Windows"
+    if (-not (PanelPid)) { Start-ScheduledTask -TaskName $Tarea; Di "y lo arranco ya: http://127.0.0.1:$env:NOCTURNO_PUERTO (en unos segundos)" }
+    Di "su registro: $Registro"
+    exit 0
+  }
+  "quitar-inicio" {
+    Unregister-ScheduledTask -TaskName $Tarea -Confirm:$false -ErrorAction SilentlyContinue
+    Di "ya no arranca solo (el que esté corriendo sigue: windows\arrancar.cmd parar)"
+    exit 0
+  }
+  "parar" {
+    Stop-ScheduledTask -TaskName $Tarea -ErrorAction SilentlyContinue
+    $p = PanelPid
+    if ($p) { Stop-Process -Id $p -Force; Di "panel parado (los vídeos en marcha siguen: cada uno corre suelto)" }
+    else { Di "no había ningún panel corriendo" }
+    exit 0
+  }
+  "estado" {
+    $p = PanelPid
+    $t = Get-ScheduledTask -TaskName $Tarea -ErrorAction SilentlyContinue
+    Di ("panel: " + $(if ($p) { "corriendo (proceso $p) en http://127.0.0.1:$env:NOCTURNO_PUERTO" } else { "parado" }))
+    Di ("arranque automático: " + $(if ($t) { "sí (tarea «$Tarea»)" } else { "no (windows\arrancar.cmd instalar-inicio)" }))
+    if (Test-Path $Registro) { Di "lo último del registro ($Registro):"; Get-Content $Registro -Tail 8 }
+    exit 0
+  }
+}
+
+if ($que -and $que -ne "oculto") {
   $exe = $Orden[0]
   $resto = @($Orden | Select-Object -Skip 1)
   if ($exe -eq "bash") { $exe = $Bash }                   # el de Git, no el de WSL (C:\Windows\System32\bash.exe)
@@ -134,5 +186,13 @@ if (Get-NetTCPConnection -LocalPort ([int]$env:NOCTURNO_PUERTO) -State Listen -E
 Add-Type -Namespace Fabrica -Name Energia -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
 [Fabrica.Energia]::SetThreadExecutionState([uint32]"0x80000001") | Out-Null   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 
+if ($que -eq "oculto") {
+  # lanzado por la tarea programada: sin ventana, todo al registro
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Registro) | Out-Null
+  "[windows] $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') arranca el panel (tarea «$Tarea»)" | Out-File -Append -Encoding utf8 $Registro
+  $env:PYTHONUNBUFFERED = "1"                             # que el registro se escriba al momento
+  & (Join-Path $Scripts "python.exe") panel\servidor.py 2>&1 | ForEach-Object { "$_" } | Out-File -Append -Encoding utf8 $Registro
+  exit $LASTEXITCODE
+}
 Di "panel: http://127.0.0.1:$env:NOCTURNO_PUERTO  (Ctrl+C para pararlo; el PC no se duerme mientras corre)"
 & (Join-Path $Scripts "python.exe") panel\servidor.py
