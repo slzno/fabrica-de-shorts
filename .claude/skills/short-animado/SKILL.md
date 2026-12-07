@@ -62,7 +62,9 @@ donde choque con el resto de la skill, manda esto:
   con los cuatro requisitos y a por ella.
 - **Puerta 2.** El `verificador`, con este encargo añadido: «modo rápido: solo el hecho central, las cifras, las fechas y los
   nombres; como mucho diez búsquedas». Mientras trabaja, adelanta la puerta 4 (lee `motor/API.md` y esboza el plan).
-- **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós** y **al menos un cambio de luz**. Los platós
+- **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós** y **al menos un cambio de luz**. **La
+  cámara no se recorta**: con menos planos, más movimientos dentro de cada uno (biblia § 5.3; es barato: son claves de
+  cámara, no platós). Los platós
   y lo que sale en ellos, **con piezas del kit**: como mucho **una pieza nueva**, la del objeto del chiste, y la escribes tú
   en 5.1. **Tres actos** (el gancho y la situación; la burla y la escalada; el mecanismo y el remate).
 - **Puerta 5.** A cada `constructor-plato` y `montador-acto`, en su encargo: «modo rápido: una tanda de fotos, una
@@ -170,8 +172,13 @@ Reglas (biblia § 5):
 - Cada plano enseña **lo que dice su frase**, con el objeto del chiste en el centro. Si una frase no se puede dibujar, se
   cambia la frase.
 - En cada plano se mueve algo, y la cara de quien sale dice lo que siente. Quién habla cuando hay una frase de personaje.
-- Cómo se pasa de un plano al siguiente (corte, seguir un objeto, barrido, fundido, destello) y dónde va cada efecto de
-  sonido (en qué palabra).
+- **La cámara de cada plano** (biblia § 5.3: nunca quieta, un encuadre nuevo cada 1-2 s): qué técnica lleva (conectar
+  sitios, detalle, seguir, cara, primer término, paso del tiempo, transición por objeto, revelar) y **cada cuánto cambia**,
+  con sus palabras («p12 general bajo → p14 ráfaga a la cara del juez en contrapicado → p16 detalle de la grieta»). Al
+  menos **un movimiento que conecta dos sitios**, **2 o 3 planos detalle** del objeto del chiste y, en el giro, la cámara
+  que **revela el mecanismo** y acaba en el desastre.
+- Cómo se pasa de un plano al siguiente (corte, seguir un objeto, barrido, fundido, destello, entrar por un hueco) y dónde
+  va cada efecto de sonido (en qué palabra).
 - Deja libre la franja de los subtítulos (del 62 al 78 % de la altura): ninguna cara ni objeto clave ahí.
 - Lo que pidas al motor, con sus nombres (expresiones, poses, piezas del kit, efectos, encuadres). Lo que no tenga, se
   marca como pieza nueva: cuantas menos, mejor, y solo las que la historia necesita para entenderse.
@@ -186,8 +193,9 @@ Al final de `planos.md`:
 - **Los actos**: los planos, repartidos en **cuatro o cinco bloques seguidos** de tamaño parecido (el gancho y la situación;
   la burla; la escalada; el mecanismo; el remate), cada uno con su nombre (`acto1`…) y sus números de plano.
 
-**No pasa si**: hay menos de 15 planos, alguna palabra sin plano, un tramo de más de 5 s sin cambio de imagen o un solo ánimo
-de luz en todo el vídeo.
+**No pasa si**: hay menos de 15 planos, alguna palabra sin plano, un tramo de más de 5 s sin cambio de imagen, un solo ánimo
+de luz en todo el vídeo, o un plano sin su cámara (técnica y cambios) o un vídeo sin movimiento que conecte, sin planos
+detalle o con un giro que no revela nada.
 
 ## Puerta 5 · La escena (deja `V/escena/` montada, con sus fotos)
 
@@ -225,7 +233,8 @@ vistazo o que se ve vacío vuelve a su constructor con lo que falla, dicho en co
 los `id` que de verdad han quedado (si alguno cambió de nombre).
 
 **5.3 · Los actos, a la vez** (un solo mensaje): un **`montador-acto`** por acto, con el vídeo, el nombre del acto y sus
-números de plano. Cada uno deja `V/escena/actos/<acto>.js` y las fotos de sus planos.
+números de plano. Cada uno deja `V/escena/actos/<acto>.js` y las fotos de sus planos. La cámara de cada plano, la del plan
+(su agente sabe cómo se pide al motor cada técnica de la biblia § 5.3).
 
 **5.4 · Juntar y mirar** (tú):
 
@@ -236,7 +245,9 @@ python herramientas/fotos.py V --de 0 --a 3.5 --fps 8 --nombre gancho     # el g
 python herramientas/fotos.py V --comprobar                # la puerta del motor: tiene que pasar
 ```
 
-Mira la hoja de todos los planos y cada plano dudoso a tamaño completo, con la lista de abajo. Y lo que solo se ve con
+Mira la hoja de todos los planos y cada plano dudoso a tamaño completo, con la lista de abajo. Y una hoja del vídeo
+entero a 2 fps (`fotos.py V --de 0 --a <fin> --fps 2 --nombre camara`): de una foto a la siguiente el encuadre tiene que
+cambiar casi siempre; dos fotos seguidas iguales son un tramo de cámara quieta, y se arregla en su acto. Y lo que solo se ve con
 todo junto: que el paso de un acto al siguiente no salte (un personaje que cambia de sitio o de ropa, una luz que no
 toca), que el protagonista sea el mismo de principio a fin, que la luz cuente la historia. Lo pequeño lo corriges tú en el
 fichero del acto; un acto entero que no funciona vuelve a su montador con lo que falla.

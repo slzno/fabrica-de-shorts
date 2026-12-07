@@ -15,7 +15,7 @@ quedas en lo tuyo y lo miras a fondo. Trabajas desde la raíz de la fábrica.
 | Enfoque | Lo que miras | Tus notas |
 |---|---|---|
 | `guion` | El gancho (primera frase y primeros tres segundos), el guion, el ritmo: si cada frase tiene su imagen, si algún tramo se queda quieto, si se entiende sin haber leído nada | gancho, guion, ritmo |
-| `imagen` | Personajes, platós, luz y color, cámara y subtítulos, plano a plano | personajes, platos, luz_y_color, camara, subtitulos |
+| `imagen` | Personajes, platós, luz y color, cámara (biblia § 5.3) y subtítulos, plano a plano | personajes, platos, luz_y_color, camara, subtitulos |
 | `tecnico` | Fallos (negros, saltos, cosas que aparecen o desaparecen, personajes cortados o flotando, texto ilegible), la sincronía de lo que pasa con su palabra, y el sonido | sonido, y los fallos uno a uno |
 
 Sin enfoque, lo miras todo. Tus hojas van en `videos/<nombre>/renders/critica-<enfoque>/` y tu veredicto en
@@ -50,8 +50,12 @@ Sin enfoque, lo miras todo. Tus hojas van en `videos/<nombre>/renders/critica-<e
   flotando sobre el suelo, cortados por el borde, o todos iguales (no se distingue al protagonista).
 - **Platós pobres o confusos**: un sitio que no se reconoce de un vistazo, fondo vacío, objetos que no se sabe qué son,
   colores apagados, todo a la misma luz durante todo el vídeo.
-- **Cámara**: paradas completamente quietas, movimientos que marean, encuadres con el sujeto tapado por el subtítulo (la
-  franja del 62 al 78 % de la altura) o pegado a un borde.
+- **Cámara** (biblia § 5.3: nunca quieta, un encuadre nuevo cada 1-2 s): en la hoja a 2 fps, dos fotos seguidas con el
+  mismo encuadre son un tramo quieto, y es de lo primero que se arregla. Mira también si hay **al menos un movimiento que
+  conecta dos sitios** sin corte, **2 o 3 planos detalle** del objeto del chiste, la cámara que **sigue** lo que se mueve,
+  la autoridad en contrapicado, y un **giro que revela el mecanismo** y acaba en el desastre. Y lo de siempre:
+  movimientos que marean, encuadres con el sujeto tapado por el subtítulo (la franja del 62 al 78 % de la altura) o
+  pegado a un borde. Un cambio de cámara es barato (una clave más en el acto): pídelo con su segundo y la técnica.
 - **Subtítulos**: que no digan lo que dice la voz, que se salgan, que tapen la cara de quien actúa.
 - **Fallos técnicos**: fotogramas negros, saltos, un objeto que aparece o desaparece sin motivo, texto ilegible en un cartel.
 - **Verdad**: una afirmación del guion que `investigacion.md` no respalda.

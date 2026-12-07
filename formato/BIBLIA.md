@@ -184,13 +184,30 @@ Por nicho, dónde suele estar la historia:
 
 ### 5.3 La cámara
 
-- Aguanta quieta el 80 % del tiempo (con un empuje lento hacia delante) y se mueve en **ráfagas**: arranca a toda velocidad y
-  frena en 8 a 10 fotogramas.
-- Pasa de un sitio a otro **siguiendo algo** (una bala, una chispa por una mecha, una moneda), con un barrido, atravesando
-  una ventana, o con un fundido de 6 a 8 fotogramas. Un destello blanco de 4 fotogramas vale como golpe.
-- Baja, a la altura de los personajes; inclinada cuando algo se cae o se tuerce; primeros planos de cara para las reacciones
-  y planos muy abiertos para enseñar el tamaño de algo (un ejército, una ciudad, un cañón).
-- Fondo desenfocado en los planos cortos y medios; los generales, nítidos.
+**Nunca quieta, y un encuadre nuevo cada 1 o 2 segundos** (el dueño, 05-12-2026: la cámara es lo que más hace que un short
+de este formato se sienta vivo). Hasta esa fecha esta biblia pedía lo contrario («quieta el 80 % del tiempo, con ráfagas»),
+y los vídeos salían correctos pero planos. Las ocho técnicas, que se aplican a lo que tenga cada historia (no a un sitio
+ni a un objeto concreto):
+
+1. **Conectar, no cortar.** Entre dos sitios de la historia, un solo movimiento continuo en vez de un corte: subir hasta el
+   cielo y bajar en el sitio siguiente, sobrevolar, bajar por una ladera, atravesar algo. Al menos una vez por vídeo.
+2. **Planos detalle del objeto del chiste**: de 2 a 3 por vídeo, muy cerca (su textura, su grieta, su mecanismo), con el
+   fondo desenfocado.
+3. **Seguir lo que se mueve**: si en la historia algo viaja (cae, vuela, rueda, navega, avanza), la cámara va con ello.
+4. **Caras**: acercamiento lento en cada frase de personaje; la autoridad, en contrapicado; el protagonista humillado, en
+   picado; primeros planos para las reacciones.
+5. **Profundidad**: cuando la cámara se mueve, algo del propio sitio pasa en primer término (una valla, una rama, una
+   piedra, una cuerda).
+6. **El paso del tiempo**: el mismo encuadre que cambia (la luz, la estación, el tamaño de algo), o un giro alrededor del
+   objeto.
+7. **Transiciones por un objeto de la escena**: entrar por un hueco, una ventana, un visor o un reflejo y salir en la
+   siguiente; un barrido o un fundido corto donde no lo hay. Sacudida en los golpes, destello blanco de 4 fotogramas como
+   golpe tras el gancho.
+8. **El giro**: la cámara revela el mecanismo (se acerca, rodea o entra en el objeto) y acaba en la imagen del desastre.
+
+Y siempre: baja, a la altura de los personajes; inclinada cuando algo se cae o se tuerce; planos muy abiertos para enseñar
+el tamaño de algo. Fondo desenfocado en los planos cortos y medios; los generales, nítidos. Un movimiento rápido
+(«ráfaga») arranca a toda velocidad y frena en 8 a 10 fotogramas; uno que conecta sitios va suave, de 1,5 a 3 s.
 
 ### 5.4 Los subtítulos
 
@@ -215,6 +232,8 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
   lo que dice su encargo (de 55 a 59,5 s, o de 61 en adelante para TikTok) y acaba en la última palabra.
 - [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate.
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
+- [ ] La cámara nunca quieta y con un encuadre nuevo cada 1-2 s: al menos un movimiento que conecta dos sitios,
+  2 o 3 planos detalle del objeto del chiste, y un giro que revela el mecanismo (§ 5.3).
 - [ ] Cada frase tiene su imagen, y cada cosa que pasa, su efecto de sonido.
 - [ ] Los subtítulos dicen lo que dice la voz, palabra por palabra.
 - [ ] Nada copiado de la referencia, y los créditos de música y efectos, en la descripción.
