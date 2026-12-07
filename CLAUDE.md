@@ -12,6 +12,7 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 | El procedimiento de un vídeo, de la idea al máster, con sus puertas | `.claude/skills/short-animado/SKILL.md` |
 | El motor de render (three.js sobre HyperFrames) y todo lo que una historia puede usar | `motor/API.md` |
 | Las herramientas: voz (Cartesia), sonido (la biblioteca de la fábrica, `sonidos/`), fotos, manos (vast.ai), mezcla, hoja | `herramientas/*.py`, cada una con su ayuda arriba |
+| Los títulos y el SEO de la descripción (puerta 8): las skills `yt-package` y `yt-seo` (de youtube-agent-skill, MIT) | `.claude/skills/yt-package`, `.claude/skills/yt-seo` |
 | Los cinco subagentes de la casa: el verificador de hechos, el constructor de platós, el montador de actos, el sonidista y el crítico | `.claude/agents/` |
 | Los idiomas y acentos (57, con su narrador nativo de Cartesia y su `locale`) | `herramientas/idiomas.py` |
 | Los vídeos, uno por carpeta | `videos/<nombre>/` |

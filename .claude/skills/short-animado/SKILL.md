@@ -329,8 +329,25 @@ TikTok:
 Facebook Reels:
 #Reels #… #…
 
+Etiquetas (YouTube):
+…, …, … (hasta 15, separadas por comas)
+
 <los créditos que puso la mezcla, sin tocar>
 ```
+
+**Los títulos y el SEO, con las skills `yt-package` y `yt-seo`** (`.claude/skills/`, de youtube-agent-skill, MIT). Úsalas
+así, que aquí nadie contesta:
+- **Títulos** (`yt-package`): escribe diez en `V/tmp/titulos.txt` (uno por línea), pásalos por
+  `python .claude/skills/yt-package/title.py V/tmp/titulos.txt` (con `python`, no `python3`) y quédate con los tres
+  mejores para «Títulos posibles»: menos de 60 caracteres, y lo esencial (el sujeto y lo raro) dentro de los primeros
+  40, que es lo que se ve en el móvil. Sus listas de palabras vagas están en inglés: en otro idioma, aplica la idea (un
+  número, un nombre o una fecha antes que un adjetivo). **Miniatura, no**: los Shorts no la usan.
+- **Descripción** (`yt-seo`): las dos líneas dicen lo que el vídeo da con las palabras que alguien buscaría. Escribe las
+  **tres búsquedas** que este vídeo debería ganar y comprueba que el título elegido y esas dos líneas llevan sus
+  palabras; apúntalas en `V/INFORME.md`. Las **etiquetas**, hasta 15: variantes, nombres reales y lo que la gente
+  teclea; nada que no sea de esta historia ni ningún canal.
+- Lo que esas skills piden de **leer `voice.md` o pedir vídeos al usuario**, y de **acabar preguntando «ship it?»**,
+  aquí no vale: la voz es la de la biblia, y lo que se publica lo decide esta puerta.
 
 **Los hashtags**, distintos por plataforma porque cada una los usa a su manera:
 - **YouTube Shorts**: `#Shorts` y **de 2 a 4** del tema (el fenómeno, el oficio, el lugar). Los tres primeros salen encima

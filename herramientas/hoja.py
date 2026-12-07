@@ -250,6 +250,14 @@ def comprueba_descripcion(video: Path) -> int:
             fallos.append(f"{nombre}: falta {fijo.replace('#s', '#S').replace('#r', '#R')}")
         if len({h.lower() for h in etiquetas}) < len(etiquetas):
             fallos.append(f"{nombre}: hay hashtags repetidos")
+    # las etiquetas de YouTube (yt-seo), si las hay: hasta 15, separadas por comas
+    i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":").startswith("etiquetas")), None)
+    if i is not None:
+        etq = [x.strip() for x in " ".join(l for l in lineas[i + 1:i + 4] if l.strip() and not re.match(r"^(Music|Sound|Música|Sonido): ", l)).split(",") if x.strip()]
+        if not etq:
+            fallos.append("«Etiquetas (YouTube):» está vacío")
+        elif len(etq) > 15:
+            fallos.append(f"{len(etq)} etiquetas de YouTube: hasta 15")
     for a in ajenos:
         if a and a in _plano(texto):
             fallos.append(f"nombra un canal ajeno ({a}): la referencia no se nombra nunca, ni en hashtags")
