@@ -101,7 +101,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["duplicar", "borrar"],
+    "terminado": ["camara", "duplicar", "borrar"],
 }
 
 

@@ -19,6 +19,12 @@ import threading
 import time
 from pathlib import Path
 
+# «Cámara nueva» sobre un vídeo terminado: el cambio pedido que rehace solo la cámara de sus actos con la biblia § 5.3
+# (05-12-2026), reutilizando guion, voz, platós y sonido; el máster de antes queda como <nombre>.anterior.mp4
+TEXTO_CAMARA = ("Rehaz la cámara de todos los actos con la biblia § 5.3: nunca quieta, un encuadre nuevo cada 1-2 s, al "
+                "menos un movimiento que conecte dos sitios sin cortar, 2-3 planos detalle del objeto del chiste, la cámara "
+                "que sigue lo que se mueve, la autoridad en contrapicado y un giro que revele el mecanismo y acabe en el "
+                "desastre. No toques el guion, la voz, los platós ni el sonido.")
 DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
 
 from nucleo import (AJUSTES, DATOS, HERRAMIENTAS, MODELOS, PYTHON, RAIZ, VIDEOS, WINDOWS, corre, escribe_json, lee_json, lineas_json,
@@ -525,6 +531,8 @@ class Trabajos:
                 self.d.pop(n, None)
                 self._guarda()
             return {"ok": True, "borrado": True}
+        elif que == "camara":
+            self.feedback(n, TEXTO_CAMARA)
         elif que == "duplicar":
             e = lee_json(VIDEOS / n / "encargo.json", {}) or {}
             texto = " ".join(x for x in (e.get("idea"), e.get("fuente_url")) if x) or e.get("nicho") or n
