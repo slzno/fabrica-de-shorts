@@ -20,6 +20,9 @@ formato/referencias/
 # herramientas/biblioteca.py y el instalador baja aparte, en datos/): pesan gigas y no van en el paquete del código
 biblioteca/
 sonidos/
+# la descarga a medias de docker/bajar-sonidos.sh (sigue desde ahí si se corta)
+sonidos.tar.parte
+sonidos.nueva/
 
 # pruebas y restos de trabajo
 pruebas/
