@@ -103,7 +103,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["version", "horizontal", "camara", "duplicar", "borrar"],
+    "terminado": ["miniatura", "version", "horizontal", "camara", "duplicar", "borrar"],
 }
 
 
@@ -121,11 +121,21 @@ def _version_de(v: Path, e: dict) -> tuple[str, str | None]:
     return corto.upper(), (nombre if (v.parent / nombre / "encargo.json").is_file() else None)
 
 
+def _es_largo(e: dict) -> bool:
+    """Como herramientas/miniatura.py es_largo: una recopilación o un horizontal de 2 minutos o más."""
+    if e.get("tipo") == "recopilacion":
+        return True
+    return (e.get("formato") == "horizontal" and not e.get("horizontal_de")
+            and float(e.get("duracion_max") or e.get("duracion_objetivo") or 0) >= 120)
+
+
 def _accion_vale(a: str, v: Path, e: dict) -> bool:
     """Las acciones que no valen en todos los vídeos terminados: «Versión en otro idioma» solo en un original sin ella;
     «Pasar a 16:9» solo en un vertical (original o versión) sin su copia; «Renderizar de nuevo» y las demás, no en una
     recopilación (que se monta de sus historias)."""
     recop = e.get("tipo") == "recopilacion"
+    if a == "miniatura":                     # «Crear miniatura»: solo en un largo que aún no la tiene
+        return _es_largo(e) and not (v / "renders" / "miniatura-A.jpg").is_file()
     if a == "version":
         return not recop and not e.get("version_de") and not e.get("horizontal_de") and not _version_de(v, e)[1]
     if a == "horizontal":
@@ -816,7 +826,9 @@ class Estados:
             # qué es: un short original, su versión, su copia en 16:9 o una recopilación (y si ya entró en una)
             "clase": ("recopilacion" if e.get("tipo") == "recopilacion" else "horizontal" if e.get("horizontal_de")
                       else "version" if e.get("version_de") else "original"),
-            "formato": e.get("formato") or "vertical", "partes": e.get("partes") or [],
+            "formato": e.get("formato") or "vertical", "partes": e.get("partes") or [], "largo": _es_largo(e),
+            "miniaturas": [f"/api/videos/{v.name}/archivo/miniatura-{x.lower()}?t={int(mtime(v / 'renders' / f'miniatura-{x}.jpg'))}"
+                           for x in "ABC" if (v / "renders" / f"miniatura-{x}.jpg").is_file()],
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],

@@ -370,6 +370,10 @@ class Panel(BaseHTTPRequestHandler):
             return self.fichero(hojas[i] if i < len(hojas) else None, "image/jpeg")
         if tipo == "miniatura":
             return self.fichero(miniatura(v), "image/jpeg")
+        m = re.fullmatch(r"miniatura-([abc])", tipo)                # las tres variantes de un largo
+        if m:
+            return self.fichero(v / "renders" / f"miniatura-{m.group(1).upper()}.jpg", "image/jpeg",
+                                f"{n}-miniatura-{m.group(1).upper()}.jpg" if descargar else None)
         return self.error("no existe", 404)
 
     def eventos(self):
@@ -537,6 +541,8 @@ _CERROJO_MINI = threading.Lock()
 
 
 def miniatura(v: Path) -> Path | None:
+    if (v / "renders" / "miniatura-A.jpg").is_file():         # un largo con su miniatura hecha: esa
+        return v / "renders" / "miniatura-A.jpg"
     origen = v / "renders" / f"{v.name}.mp4"
     if not origen.is_file():
         origen = v / "renders" / "previa.mp4"

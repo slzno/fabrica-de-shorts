@@ -47,6 +47,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   monta la presentación, los intermedios y el cierre, y los capítulos). El panel avisa cada 4 shorts sin recopilar y encarga
   solo lo que les falte. En `publicar/`, la copia lleva el número de su original con « (16x9)» y las recopilaciones su serie
   (`R001 - …`). Ni las copias ni las recopilaciones cuentan como historias nuevas.
+- **Miniatura, solo en los largos** (el dueño, 09-12-2026): los horizontales de 3-4 minutos y las recopilaciones llevan tres
+  variantes (A, B, C) de 1280×720 para «Probar y comparar» de YouTube (`herramientas/miniatura.py`, la sección «La miniatura
+  de un largo» de la skill); los shorts y sus copias en 16:9, no. A un largo terminado sin ella, el botón «Crear miniatura».
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

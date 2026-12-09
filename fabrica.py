@@ -434,9 +434,13 @@ def _carta_recopilacion(video: Path) -> str:
         f"4. Mírala: `python herramientas/hoja.py {rel}/renders/{e['nombre']}.mp4 --fps 0.5 -o {rel}/renders/hojas` (los "
         f"intermedios se leen, nada en negro), `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` y "
         f"`python herramientas/hoja.py descripcion {rel}` (tienen que pasar). Si cambias un texto, vuelve a `montar`.",
-        "5. Un `INFORME.md` corto.",
+        "5. **La miniatura**, tres variantes (la sección «La miniatura de un largo» de la skill): fotos limpias de las "
+        f"historias con `python herramientas/miniatura.py foto {e['nombre']} --de <historia> --at …`, `{rel}/miniatura.json` y "
+        f"`python herramientas/miniatura.py montar {e['nombre']}`; mira `renders/miniaturas-hoja.jpg` (a 168 px se tiene que leer).",
+        "6. Un `INFORME.md` corto.",
         "",
-        "**Todo en primer plano** (`run_in_background: false`). Acabas cuando el máster y la descripción pasan sus comprobaciones.",
+        "**Todo en primer plano** (`run_in_background: false`). Acabas cuando el máster y la descripción pasan sus "
+        "comprobaciones y están las tres miniaturas.",
     ])
 
 

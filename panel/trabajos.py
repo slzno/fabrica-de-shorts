@@ -26,6 +26,10 @@ TEXTO_CAMARA = ("Rehaz la cámara de todos los actos con la biblia § 5.3: nunca
                 "menos un movimiento que conecte dos sitios sin cortar, 2-3 planos detalle del objeto del chiste, la cámara "
                 "que sigue lo que se mueve, la autoridad en contrapicado y un giro que revele el mecanismo y acabe en el "
                 "desastre. No toques el guion, la voz, los platós ni el sonido.")
+TEXTO_MINIATURA = ("Haz la miniatura de este vídeo largo: tres variantes (A, B y C) para «Probar y comparar» de YouTube, con la "
+                   "sección «La miniatura de un largo» de la skill short-animado: fotos limpias con `herramientas/miniatura.py "
+                   "foto`, `miniatura.json`, `herramientas/miniatura.py montar` y mirar `renders/miniaturas-hoja.jpg` hasta que a "
+                   "168 px se lea el texto y se entienda la cara. No toques el máster, la voz, el sonido ni la descripción.")
 DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
 DURACIONES_H = (180, 240)          # en horizontal (16:9, YouTube normal): 3 y 4 minutos
 
@@ -591,6 +595,8 @@ class Trabajos:
             return {"ok": True, "borrado": True}
         elif que == "camara":
             self.feedback(n, TEXTO_CAMARA)
+        elif que == "miniatura":
+            self.feedback(n, TEXTO_MINIATURA)
         elif que == "horizontal":                       # la copia en 16:9, con repaso de encuadres (herramientas/version.py)
             r = corre([PYTHON, RAIZ / "fabrica.py", "horizontal", n], timeout=180)
             primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()

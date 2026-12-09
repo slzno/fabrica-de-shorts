@@ -150,6 +150,11 @@ def publica(nombre: str) -> str:
     shutil.copy2(master, PUBLICAR / fichero)
     d["ficheros"][nombre] = fichero
     _guarda(d)
+    serie = f"R{n:03d}" if e.get("tipo") == "recopilacion" else f"{n:03d}"
+    for x in "ABC":                                       # las miniaturas de un largo, para «Probar y comparar»
+        m = v / "renders" / f"miniatura-{x}.jpg"
+        if m.is_file():
+            shutil.copy2(m, PUBLICAR / f"{serie} - miniatura {x}.jpg")
     if e.get("tipo") == "recopilacion":
         shutil.copy2(v / "renders" / "descripcion.txt", PUBLICAR / f"R{n:03d} - descripcion.txt")
     else:

@@ -1181,6 +1181,7 @@ async function accion(n, a, boton) {
       `La misma imagen, cámara, música y efectos, con la voz y los subtítulos en ${en ? "inglés (para YouTube)" : "español (para TikTok y Facebook)"}. Sale como un vídeo aparte con el mismo número. Unos 10 minutos, algo de cupo de Claude y los caracteres de la voz.`,
       en ? "Hacer la versión en inglés" : "Hacer la versión en español"))) return;
   }
+  if (a === "miniatura" && !(await pregunta("¿Crear la miniatura?", "Claude saca fotos limpias de la escena y monta tres variantes (A, B y C) de 1280×720, con 1-3 palabras grandes, comprobadas al tamaño del móvil. Súbelas a «Probar y comparar» de YouTube y él se queda con la que más se ve. Unos 5-10 minutos y algo de cupo de Claude.", "Crear miniatura"))) return;
   if (a === "horizontal" && !(await pregunta("¿Pasar a 16:9?", "Se hace una copia en horizontal (1920×1080) con la misma historia, voz y sonido; Claude repasa los encuadres para aprovechar el ancho y se vuelve a renderizar. Sale como vídeo aparte con el mismo número. Unos 10 minutos y algo de cupo de Claude.", "Pasar a 16:9"))) return;
   if (a === "camara" && !(await pregunta("¿Rehacer la cámara?", "Se rehace solo la cámara de cada acto con el estilo nuevo (nunca quieta, grúas, planos detalle) y se vuelve a renderizar. Guion, voz, platós y sonido se quedan. Unos 10-20 minutos y algo de cupo de Claude; el vídeo de ahora se guarda como «anterior».", "Rehacer la cámara"))) return;
   const antes = boton?.innerHTML;
@@ -1188,7 +1189,7 @@ async function accion(n, a, boton) {
   try {
     const r = await api(`/api/videos/${n}/accion`, { accion: a });
     const textos = { generar_guion: "En cola", generar_todo: "En cola", generar_video: "¡A por el vídeo!",
-      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola" };
+      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola", miniatura: "En cola: la miniatura" };
     tostada(textos[a] || "Hecho", a === "detener" || a === "borrar" ? "idle" : "run");
     if (a === "borrar") cierraDetalle();
     if ((a === "duplicar" || a === "version" || a === "horizontal") && r.nuevo) location.hash = "#/v/" + r.nuevo;
@@ -1450,13 +1451,18 @@ function pintaEstadoGrande(d) {
     <div class="linea">${linea}</div>`);
   pon($("#detAhora"), (corr || d.estado === "en_cola" || d.estado === "sin_cupo" || d.estado === "detenido" ? `<div class="vahora">${lineaAhora({ ...d, eta_min: null })}</div>` : "")
     + (d.ayudantes?.length ? `<div class="ayudantes una">${htmlAyudantes(d)}</div>` : ""));
-  pon($("#detAvisos"), d.motivo && !corr && d.estado !== "en_cola" ? `<div class="aviso ${d.tono === "err" ? "rojo" : "amar"}">${ico("alerta")}<div>${esc(d.motivo)}</div></div>` : "");
+  pon($("#detAvisos"), (d.motivo && !corr && d.estado !== "en_cola" ? `<div class="aviso ${d.tono === "err" ? "rojo" : "amar"}">${ico("alerta")}<div>${esc(d.motivo)}</div></div>` : "")
+    // las miniaturas de un largo: las tres variantes, para «Probar y comparar» de YouTube
+    + (d.miniaturas?.length ? `<div class="minis"><div class="minis-cab"><b>Miniaturas</b><span class="muted">Súbelas a «Probar y comparar» de YouTube</span></div>
+        <div class="minis-fila">${d.miniaturas.map((u, i) => `<a class="mini-v" href="${esc(u)}&descargar=1" download title="Descargar la ${"ABC"[i]}">
+          <img src="${esc(u)}" alt="Miniatura ${"ABC"[i]}" loading="lazy"><span>${"ABC"[i]}</span></a>`).join("")}</div></div>` : ""));
   pon($("#detBotones"), (d.acciones || []).map((a) => {
     const m = { generar_guion: ["Generar guion y voz", "chispa", "prim"], generar_todo: ["Todo seguido", "rayo", ""], generar_video: ["Generar vídeo", "film", "prim"],
       reanudar: [d.estado === "sin_cupo" ? "Reintentar ahora" : "Reanudar", "play", "prim"], detener: ["Detener", "stop", "peligro"], quitar_cola: ["Sacar de la cola", "x", ""],
       borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""],
       version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""],
-      horizontal: ["Pasar a 16:9", "film", ""] }[a];
+      horizontal: ["Pasar a 16:9", "film", ""],
+      miniatura: ["Crear miniatura", "chispa", "prim"] }[a];
     return m ? `<button class="btn peq ${m[2]}" data-a="${a}" title="${m[0]}">${ico(m[1])}<span>${m[0]}</span></button>` : "";
   }).join(""));
 }

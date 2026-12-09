@@ -353,7 +353,7 @@ así, que aquí nadie contesta:
   `python .claude/skills/yt-package/title.py V/tmp/titulos.txt` (con `python`, no `python3`) y quédate con los tres
   mejores para «Títulos posibles»: menos de 60 caracteres, y lo esencial (el sujeto y lo raro) dentro de los primeros
   40, que es lo que se ve en el móvil. Sus listas de palabras vagas están en inglés: en otro idioma, aplica la idea (un
-  número, un nombre o una fecha antes que un adjetivo). **Miniatura, no**: los Shorts no la usan.
+  número, un nombre o una fecha antes que un adjetivo). **Miniatura, no**: los Shorts no la usan (los largos, sí: «La miniatura de un largo»).
 - **Descripción** (`yt-seo`): las dos líneas dicen lo que el vídeo da con las palabras que alguien buscaría. Escribe las
   **tres búsquedas** que este vídeo debería ganar y comprueba que el título elegido y esas dos líneas llevan sus
   palabras; apúntalas en `V/INFORME.md`. Las **etiquetas**, hasta 15: variantes, nombres reales y lo que la gente
@@ -430,6 +430,33 @@ el resto de la skill, manda esto:
   <los créditos que puso la mezcla, sin tocar>
   ```
 
+- **La miniatura** (puerta 8 de un largo): la sección «La miniatura de un largo».
+
+## La miniatura de un largo (horizontales de 3-4 minutos y recopilaciones; los shorts y sus copias en 16:9, no)
+
+En un vídeo largo la miniatura y el título deciden el clic. Se hacen **tres variantes** (A, B y C) para subirlas a
+«Probar y comparar» de YouTube, que se queda con la que más se ve. La meta es un CTR del 6 al 10 %; no se puede asegurar,
+pero esto es lo que suele llegar:
+
+1. **El fondo, una foto limpia de la escena** (el máster lleva los subtítulos quemados):
+   `python herramientas/miniatura.py foto <nombre> --at 12.4,31.2,40` (en una recopilación, `--de <historia>-h` por cada
+   historia de la que saques foto). Busca antes los segundos en la hoja del máster: el momento de más emoción (la cara de
+   sorpresa, de miedo, de risa), el objeto del chiste bien a la vista, o el desastre a punto de pasar.
+2. **`V/miniatura.json`** (la forma, en `herramientas/miniatura.py`), una variante por idea distinta, no tres casi iguales:
+   - **Una cara grande**: `encuadre` con `zoom` de 1.4 a 2 sobre el personaje; que ocupe un tercio del alto como poco.
+   - **El sujeto en el tercio contrario al texto** (texto a la derecha → el personaje entre el 25 y el 40 % del ancho).
+   - **De 1 a 3 palabras** que no repitan el título y abran la pregunta («¿Y ESE RUIDO?», «NADIE LE CREYÓ», una cifra).
+     Con «|» eliges el corte de línea. La última línea va en `color`: amarillo `#FFE600`, rojo `#FF3B3B` o verde
+     `#7CFF4F`, el que más contraste con el fondo.
+   - **Nunca abajo a la derecha** (ahí YouTube pone la duración) ni texto sobre la cara.
+   - En una recopilación: el personaje más fuerte de las historias, o dos de historias distintas, y una promesa común
+     («4 LOCOS GENIALES»).
+   - Que encaje con el primero de los títulos (la skill `yt-package`: título y miniatura, una sola idea, distintas palabras).
+3. `python herramientas/miniatura.py montar <nombre>` y **mira `renders/miniaturas-hoja.jpg`**: cada variante a 360 px y a
+   168 px (como sale en el móvil). Si a 168 px no se lee el texto o no se entiende la cara, cambia el encuadre o el texto
+   y vuelve a montar.
+4. En la descripción no hace falta nada: `publicar.py` deja las tres en `publicar/` con su número (`R001 - miniatura A.jpg`).
+
 ## Una copia en 16:9 (encargo con `horizontal_de`)
 
 Un short terminado pasado a horizontal (el panel: «Pasar a 16:9»): la misma escena, la misma voz y el mismo sonido,
@@ -470,6 +497,7 @@ montarla con `python herramientas/recopilar.py montar <nombre>`, que graba las v
 - **Los puentes no destripan** la historia que viene: la anuncian («Pero lo de este ingeniero fue todavía más raro»).
 - `montar` pone **los capítulos solo** (uno por historia, con su segundo) y los créditos de música y efectos de todas.
 - Mírala en su hoja (los títulos de los intermedios se leen, nada en negro) y pasa `hoja.py qa` y `hoja.py descripcion`.
+- Y **su miniatura**: la sección «La miniatura de un largo».
 
 ## Una versión en otro idioma (encargo con `version_de`)
 
