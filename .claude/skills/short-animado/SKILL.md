@@ -372,6 +372,25 @@ Y compruébala: `python herramientas/hoja.py descripcion V` (tiene que pasar).
   estaba equivocada.
 - Lo que, mirándolo ahora, sigue sin estar al nivel de la referencia.
 
+## Una versión en otro idioma (encargo con `version_de`)
+
+El dueño publica cada historia en dos idiomas: **el inglés en YouTube, el español en TikTok y Facebook** (09-12-2026). La
+versión es **el mismo vídeo** con otra voz y otros subtítulos: la imagen, la cámara, la música y los efectos no cambian, y
+no cuenta como historia nueva (no pasa por la puerta 1 ni por `historias.jsonl`). Su carta trae los pasos; lo que importa:
+
+- **Una línea de `guion.txt` por cada línea de `original/guion.txt`, en el mismo orden.** Todo lo que va atado a una
+  palabra (los planos, la cámara, las acciones, la boca de quien habla, los efectos de sonido, los subtítulos) se
+  recoloca solo (`herramientas/version.py tiempos`) en la misma frase y en la misma posición dentro de ella. Si cambias
+  el número de líneas, no se puede.
+- **Adaptada, no literal**: como la diría un narrador nativo, pero diciendo lo mismo, con el mismo objeto del chiste, las
+  mismas cifras (en letra), las dos líneas de la autoridad entre comillas y nada que no esté en `investigacion.md`. Las
+  palabras, las de la carta para la duración del encargo; si la voz no cabe, se cambian palabras dentro de las líneas.
+- `tiempos` parte siempre del original guardado en `original/`: se puede repetir tras cada toma de voz. Lo que
+  corrijas después a mano en un acto, hazlo después de la última vez que lo pases.
+- Mírala en una hoja de todos los planos: cada plano tiene que seguir enseñando lo que dice su frase.
+- Su descripción es la de la puerta 8, en su idioma. Al acabar, `fabrica.py` le da **el número de su original** y la
+  copia en `publicar/` (`herramientas/publicar.py`).
+
 ## Si algo falla
 
 - **Una herramienta da un error**: léelo entero, casi siempre dice qué hacer. Si es de la red o de la máquina alquilada,

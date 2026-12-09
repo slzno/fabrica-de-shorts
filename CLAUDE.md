@@ -17,6 +17,7 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 | Los idiomas y acentos (57, con su narrador nativo de Cartesia y su `locale`) | `herramientas/idiomas.py` |
 | Los vídeos, uno por carpeta | `videos/<nombre>/` |
 | Lanzar y seguir un vídeo | `python fabrica.py` |
+| Lo listo para subir, numerado: `001 - <título>.mp4` por idioma y su descripción | `publicar/` (`herramientas/publicar.py`) |
 | Correrla en local con Docker (render en la NVIDIA de casa: `MANOS_LOCAL=1`, sin vast.ai) | `docker/LEEME.md`, `docker-compose.yml` |
 | Correrla nativa en un Mac con Apple Silicon (render en la GPU del Mac con Metal, sin Docker) | `mac/LEEME.md`, `mac/arrancar.sh` |
 | Correrla nativa en Windows con cualquier tarjeta, también AMD (render con DirectX, sin Docker ni vast.ai) | `windows/LEEME.md`, `windows/arrancar.cmd` |
@@ -31,6 +32,11 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 - **Ninguna historia se cuenta dos veces**: ni la misma, ni otra con el mismo hecho central, mecanismo u objeto del chiste.
   `historias.jsonl` (lo mantiene `fabrica.py`, y guarda también las de vídeos borrados) va en la carta de cada vídeo, y la
   puerta 1 de la skill no se pasa con una repetida.
+- **Cada historia, en dos idiomas, con su número** (el dueño, 09-12-2026): el inglés para YouTube, el español para TikTok y
+  Facebook. La versión en el otro idioma (`fabrica.py version <vídeo>`, el botón del panel; `herramientas/version.py`) es
+  el mismo vídeo con otra voz y otros subtítulos, y lleva el número de su original. Al terminar, `herramientas/publicar.py`
+  deja la copia en `publicar/` como `001 - <el mejor título>.mp4`, con un `001 - descripcion.txt` de los dos idiomas y las
+  etiquetas de YouTube en EN y ES. El número se da al terminar el máster y nunca se repite (`numeros.json`).
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

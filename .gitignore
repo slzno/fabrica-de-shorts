@@ -11,6 +11,10 @@ claves.env.tmp
 cupo.jsonl
 # las historias ya contadas (fabrica.py): no se repite ninguna, aunque se borre su vídeo
 historias.jsonl
+# lo listo para subir (herramientas/publicar.py) y su numeración, que nunca se repite
+publicar/
+numeros.json
+numeros.tmp
 panel/datos/
 
 # material de estudio del canal de referencia: privado, no se reparte

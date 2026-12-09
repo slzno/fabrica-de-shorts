@@ -1061,16 +1061,22 @@ async function accion(n, a, boton) {
   if (a.startsWith("abrir:")) { S.pestanaPedida = a.split(":")[1]; location.hash = "#/v/" + n; return; }
   if (a === "detener" && !(await pregunta("¿Detener este vídeo?", "Se para al momento y lo hecho queda guardado: al reanudar sigue donde iba.", "Detener", true))) return;
   if (a === "borrar" && !(await pregunta("¿Borrar este vídeo?", "Va a la papelera del panel.", "Borrar", true))) return;
+  if (a === "version") {
+    const d = S.detalle || {}, en = (d.version_idioma || "EN") === "EN";
+    if (!(await pregunta(en ? "¿Hacer la versión en inglés?" : "¿Hacer la versión en español?",
+      `La misma imagen, cámara, música y efectos, con la voz y los subtítulos en ${en ? "inglés (para YouTube)" : "español (para TikTok y Facebook)"}. Sale como un vídeo aparte con el mismo número. Unos 10 minutos, algo de cupo de Claude y los caracteres de la voz.`,
+      en ? "Hacer la versión en inglés" : "Hacer la versión en español"))) return;
+  }
   if (a === "camara" && !(await pregunta("¿Rehacer la cámara?", "Se rehace solo la cámara de cada acto con el estilo nuevo (nunca quieta, grúas, planos detalle) y se vuelve a renderizar. Guion, voz, platós y sonido se quedan. Unos 10-20 minutos y algo de cupo de Claude; el vídeo de ahora se guarda como «anterior».", "Rehacer la cámara"))) return;
   const antes = boton?.innerHTML;
   if (boton) { boton.disabled = true; boton.innerHTML = `<span class="giro"></span>`; }
   try {
     const r = await api(`/api/videos/${n}/accion`, { accion: a });
     const textos = { generar_guion: "En cola", generar_todo: "En cola", generar_video: "¡A por el vídeo!",
-      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo" };
+      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola" };
     tostada(textos[a] || "Hecho", a === "detener" || a === "borrar" ? "idle" : "run");
     if (a === "borrar") cierraDetalle();
-    if (a === "duplicar" && r.nuevo) location.hash = "#/v/" + r.nuevo;
+    if ((a === "duplicar" || a === "version") && r.nuevo) location.hash = "#/v/" + r.nuevo;
     await refresca();
     if (S.abierto === n) cargaDetalle(false);
   } catch (e) {
@@ -1333,7 +1339,8 @@ function pintaEstadoGrande(d) {
   pon($("#detBotones"), (d.acciones || []).map((a) => {
     const m = { generar_guion: ["Generar guion y voz", "chispa", "prim"], generar_todo: ["Todo seguido", "rayo", ""], generar_video: ["Generar vídeo", "film", "prim"],
       reanudar: [d.estado === "sin_cupo" ? "Reintentar ahora" : "Reanudar", "play", "prim"], detener: ["Detener", "stop", "peligro"], quitar_cola: ["Sacar de la cola", "x", ""],
-      borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""] }[a];
+      borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""],
+      version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""] }[a];
     return m ? `<button class="btn peq ${m[2]}" data-a="${a}" title="${m[0]}">${ico(m[1])}<span>${m[0]}</span></button>` : "";
   }).join(""));
 }

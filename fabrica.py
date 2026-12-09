@@ -16,6 +16,9 @@
                                                              empieza una sesión por encima, y la corta si llega (se mira cada 5 min)
         lanza al agente (el CLI de Claude, con todos los permisos: subagentes, web, consola) y espera a que acabe; si ya había
         trabajo hecho, sigue por donde iba (ESTADO.md). Al acabar destruye las máquinas alquiladas que quedaran
+    python fabrica.py version <nombre> [--idioma en]
+        crea videos/<nombre>-<idioma>/, la versión en otro idioma de un vídeo terminado (inglés si es español; español
+        latino si no): misma imagen y sonido, otra voz y otros subtítulos. Se produce con `producir`/`lanzar` como cualquiera
     python fabrica.py estado
         los vídeos y en qué punto está cada uno
     python fabrica.py seguir <nombre>
@@ -262,6 +265,11 @@ def _historias(excepto: str = "") -> list[dict]:
                 continue
     cambio = False
     for v in sorted(VIDEOS.iterdir()) if VIDEOS.is_dir() else []:
+        try:                                   # una versión en otro idioma es la misma historia que su original
+            if json.loads((v / "encargo.json").read_text(encoding="utf-8")).get("version_de"):
+                continue
+        except (OSError, ValueError):
+            pass
         inv, guion = v / "investigacion.md", v / "guion.txt"
         titulo = ""
         if inv.is_file():
@@ -332,6 +340,50 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]
     return "\n".join(lineas)
+
+
+def _carta_version(video: Path) -> str:
+    """La carta de una versión en otro idioma (herramientas/version.py, el panel: «Versión en inglés/español»): traducir el
+    guion frase por frase, la voz, recolocar los tiempos y renderizar. Nada de investigar, ni platós, ni cámaras nuevas."""
+    e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
+    rel = video.relative_to(RAIZ).as_posix()
+    o = e["version_de"]
+    p = palabras_para(e)
+    n_lineas = len([x for x in (video / "original" / "guion.txt").read_text(encoding="utf-8").splitlines() if x.strip()])
+    return "\n".join([
+        "Eres la fábrica de shorts animados. Nadie va a contestarte: decides tú.",
+        "",
+        f"Tu encargo es la **versión en {e['idioma_nombre']}** (`{e['idioma']}`) del vídeo terminado `videos/{o}/`, en "
+        f"`{rel}/`: la misma imagen, la misma cámara, la misma música y los mismos efectos, con otra voz y otros subtítulos. "
+        "Ya están copiados la escena, el sonido, la investigación y el plan de planos; en `original/` tienes el guion, las "
+        "palabras de la voz y la descripción del original. No investigues, no cambies la historia y no rehagas platós, "
+        "cámaras ni sonido: solo lo que hace falta para el otro idioma. Carga la skill `short-animado` y lee su sección "
+        "«Una versión en otro idioma».",
+        "",
+        "1. **El guion** (`" + rel + "/guion.txt`): la traducción adaptada de `original/guion.txt` a " + e["idioma_nombre"] + ", "
+        f"**con exactamente {n_lineas} líneas, una por cada línea del original y en el mismo orden**: cada línea es la frase de "
+        "sus planos, y los tiempos se recolocan por línea. Adaptada, no literal (escrita como la diría un narrador nativo), "
+        "pero diciendo lo mismo, con el mismo objeto del chiste, las mismas cifras (en letra) y las dos líneas de la "
+        f"autoridad entre comillas. Entre **{p[0]} y {p[1]} palabras** (apunta a unas {p[2]}); el vídeo dura entre "
+        f"{float(e.get('duracion_min') or 55):g} y {float(e.get('duracion_max') or 59.5):g} s. Nada que no esté en "
+        "`investigacion.md`.",
+        f"2. **La voz**: `python herramientas/voz.py {rel} --idioma {e['idioma']}`. Si sale con 3 (sobran palabras) o con 4 "
+        "(faltan), cambia palabras dentro de las líneas, nunca el número de líneas, y otra vez.",
+        f"3. **Los tiempos**: `python herramientas/version.py tiempos {e['nombre']}` y "
+        f"`python herramientas/fotos.py {rel} --tiempos`.",
+        f"4. **Mirarla**: `python herramientas/fotos.py {rel} --planos --nombre todos` y su hoja: cada plano tiene que seguir "
+        "enseñando lo que dice su frase. Si uno se ha quedado corto o una acción cae en mal sitio, lo corriges tú en su acto, "
+        f"con un `'pN'` de la voz nueva. Después `python herramientas/fotos.py {rel} --comprobar`.",
+        f"5. **Render, mezcla y control de calidad**: `python herramientas/manos.py render {rel}`, "
+        f"`python herramientas/mezcla.py {rel}` y `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` (tiene que "
+        "pasar). Sin crítico.",
+        "6. **La descripción**, como en la puerta 8 de la skill, en " + e["idioma_nombre"] + " (títulos con `yt-package`, "
+        "SEO y etiquetas con `yt-seo`, hashtags de cada plataforma), y `python herramientas/hoja.py descripcion " + rel + "`.",
+        "7. Un `INFORME.md` corto: cuántas tomas de voz, qué tuviste que reajustar y por qué.",
+        "",
+        "**Todo en primer plano** (`run_in_background: false`, las órdenes largas con su `timeout`). No termines tu turno «a "
+        "la espera» de nada: acabas cuando el máster pasa el control de calidad y la descripción está comprobada.",
+    ])
 
 
 def _carta_cambio(video: Path, cambio: str) -> str:
@@ -653,6 +705,9 @@ def producir() -> int:
                               "en primer plano (`run_in_background: false`), y no termines hasta pasarla.")
             elif cambio:
                 p.stdin.write(_carta_cambio(video, cambio))
+            elif json.loads((video / "encargo.json").read_text(encoding="utf-8")).get("version_de") \
+                    and not (video / "renders" / f"{nombre}.mp4").exists():
+                p.stdin.write(_carta_version(video))
             else:
                 p.stdin.write(_carta(video, continuar, hasta))
             p.stdin.close()
@@ -762,6 +817,10 @@ def producir() -> int:
         retomar = sesion_id if not fila["error"] else None
     (video / ESPERA).unlink(missing_ok=True)
     _apaga_maquinas(nombre)
+    if rc == 0 and master.exists():                      # el número y la copia en publicar/ (herramientas/publicar.py)
+        r = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "publicar.py"), nombre], cwd=RAIZ,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(f"    publicar: {(r.stdout or r.stderr).strip()[-300:]}", flush=True)
     return rc
 
 
@@ -834,10 +893,23 @@ def lanzar() -> int:
     return 0
 
 
+def version() -> int:
+    """Crea la versión en otro idioma de un vídeo terminado (herramientas/version.py crear); se produce con
+    `fabrica.py producir <nombre>-<idioma>` (o lanzar), que le da su carta de versión."""
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import version as ver
+    try:
+        v = ver.crear(_slug(sys.argv[2]), _arg("--idioma"))
+    except ver.Falla as e:
+        sys.exit(f"✗ {e}")
+    print(f"{v.name}\n  lo siguiente: python fabrica.py producir {v.name}")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    ordenes = {"nuevo": nuevo, "producir": producir, "estado": estado, "seguir": seguir, "lanzar": lanzar}
-    if len(sys.argv) < 2 or sys.argv[1] not in ordenes or (sys.argv[1] in ("nuevo", "producir", "seguir", "lanzar") and len(sys.argv) < 3):
+    ordenes = {"nuevo": nuevo, "producir": producir, "estado": estado, "seguir": seguir, "lanzar": lanzar, "version": version}
+    if len(sys.argv) < 2 or sys.argv[1] not in ordenes or (sys.argv[1] in ("nuevo", "producir", "seguir", "lanzar", "version") and len(sys.argv) < 3):
         print(__doc__)
         return 2
     return ordenes[sys.argv[1]]()

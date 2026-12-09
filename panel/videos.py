@@ -101,7 +101,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["camara", "duplicar", "borrar"],
+    "terminado": ["version", "camara", "duplicar", "borrar"],
 }
 
 
@@ -109,6 +109,14 @@ def _DONDE_GPU() -> str:
     """Dónde se renderiza, para lo que enseña el panel: con MANOS_LOCAL=1 (Docker con NVIDIA, Mac, Windows nativo) en la
     tarjeta de este ordenador; si no, en una máquina alquilada de vast.ai (la VPS sin tarjeta)."""
     return "en tu GPU" if os.environ.get("MANOS_LOCAL") == "1" else "en una GPU alquilada"
+
+
+def _version_de(v: Path, e: dict) -> tuple[str, str | None]:
+    """(el idioma corto de la versión que le tocaría: EN o ES; el nombre de esa versión si ya existe). Como
+    herramientas/version.py: inglés si el original es español; español latino si no; nombre de 48 como mucho."""
+    corto = "en" if (e.get("idioma") or "").split("-")[0] == "es" else "es"
+    nombre = f"{v.name[:47 - len(corto)].rstrip('-')}-{corto}"
+    return corto.upper(), (nombre if (v.parent / nombre / "encargo.json").is_file() else None)
 
 
 def _rapido(v: Path) -> bool:
@@ -780,7 +788,11 @@ class Estados:
             "nicho": e.get("nicho") or "", "idioma": e.get("idioma") or "", "idioma_txt": (IDIOMAS.get(e.get("idioma")) or {}).get("corto", ""),
             "bandera": (IDIOMAS.get(e.get("idioma")) or {}).get("bandera", ""),
             "modelo": modelo, "modelo_txt": (MODELOS.get(modelo) or {}).get("nombre", modelo),
-            "creado": _creado(e, v), "estado": estado, "estado_txt": texto, "tono": tono, "acciones": ACCIONES.get(estado, []),
+            "creado": _creado(e, v), "estado": estado, "estado_txt": texto, "tono": tono,
+            # «Versión en inglés/español»: solo en un original terminado que aún no la tiene (una versión no se versiona)
+            "acciones": [a for a in ACCIONES.get(estado, []) if a != "version" or (not e.get("version_de")
+                                                                                   and not _version_de(v, e)[1])],
+            "version_idioma": _version_de(v, e)[0], "version_de": e.get("version_de") or "",
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],

@@ -533,6 +533,14 @@ class Trabajos:
             return {"ok": True, "borrado": True}
         elif que == "camara":
             self.feedback(n, TEXTO_CAMARA)
+        elif que == "version":                          # la versión en el otro idioma (herramientas/version.py)
+            r = corre([PYTHON, RAIZ / "fabrica.py", "version", n], timeout=180)
+            primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()
+            if r.returncode != 0 or not (VIDEOS / primera / "encargo.json").is_file():
+                raise ErrorTrabajo("No se pudo crear la versión: " + ((r.stderr or "") + (r.stdout or "")).strip()[-300:])
+            self.encola(primera, 8)
+            self._aviso(primera, "Versión en otro idioma en cola", "run")
+            return {"ok": True, "nuevo": primera}
         elif que == "duplicar":
             e = lee_json(VIDEOS / n / "encargo.json", {}) or {}
             texto = " ".join(x for x in (e.get("idea"), e.get("fuente_url")) if x) or e.get("nicho") or n
