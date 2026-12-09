@@ -12,7 +12,7 @@
 
     python hoja.py descripcion <carpeta del vídeo>
         lo que se comprueba de renders/descripcion.txt: tres títulos de menos de 60 caracteres, los hashtags de cada
-        plataforma (YouTube Shorts con #Shorts y de 3 a 5; TikTok de 3 a 5; Facebook Reels con #Reels y de 2 a 3), sin
+        plataforma (de 5 a 8 en cada una: YouTube Shorts con #Shorts, TikTok, Facebook Reels con #Reels), sin
         tildes, sin canales ajenos (ni el @ que traiga el encargo) y con todos los créditos de la mezcla. Sale con 1 si no pasa.
 
 Los fotogramas sueltos: uno que no se parece a sus dos vecinos mientras los vecinos sí se parecen entre sí, y también los
@@ -194,7 +194,8 @@ def qa(mp4: Path) -> int:
     return 1 if fallos else 0
 
 
-PLATAFORMAS = {"YouTube Shorts": (3, 5, "#shorts"), "TikTok": (3, 5, None), "Facebook Reels": (2, 3, "#reels")}
+# de 5 a 8 en cada una (el dueño, 09-12-2026: «al menos 5»), con #Shorts y #Reels donde tocan
+PLATAFORMAS = {"YouTube Shorts": (5, 8, "#shorts"), "TikTok": (5, 8, None), "Facebook Reels": (5, 8, "#reels")}
 
 
 def _plano(t: str) -> str:

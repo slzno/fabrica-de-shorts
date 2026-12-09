@@ -350,11 +350,12 @@ así, que aquí nadie contesta:
   aquí no vale: la voz es la de la biblia, y lo que se publica lo decide esta puerta.
 
 **Los hashtags**, distintos por plataforma porque cada una los usa a su manera:
-- **YouTube Shorts**: `#Shorts` y **de 2 a 4** del tema (el fenómeno, el oficio, el lugar). Los tres primeros salen encima
+- **De 5 a 8 en cada plataforma** (el dueño, 09-12-2026: «al menos 5»).
+- **YouTube Shorts**: `#Shorts` y **de 4 a 7** del tema (el fenómeno, el oficio, el lugar). Los tres primeros salen encima
   del título; con más de 15, YouTube los ignora todos.
-- **TikTok**: **de 3 a 5**: uno o dos del nicho amplio (`#curiosidades`, `#historia`, `#ciencia`…) y el resto concretos de
+- **TikTok**: **de 5 a 8**: uno o dos del nicho amplio (`#curiosidades`, `#historia`, `#ciencia`…) y el resto concretos de
   esta historia (que alguien buscaría). Sin cadenas de diez.
-- **Facebook Reels**: `#Reels` y **1 o 2** del tema.
+- **Facebook Reels**: `#Reels` y **de 4 a 7** del tema.
 - Todos de verdad de esta historia, sin tildes ni espacios dentro (`#ingenieria`, no `#ingeniería`), y **nunca el nombre
   ni el usuario del canal de referencia ni de otro canal** (aunque el encargo lo nombre), ni marcas.
 
