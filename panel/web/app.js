@@ -786,42 +786,90 @@ function recopilables() {
 function abreRecopilacion() {
   const lista = recopilables();
   const elegidos = [];
+  let ocultar = false;
+  const porNombre = Object.fromEntries(lista.map((x) => [x.nombre, x]));
   const c = document.createElement("div");
-  c.className = "bienvenida pregunta";
-  const fila = (x) => `<label class="ajuste-rev" style="display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer">
-      <input type="checkbox" data-n="${esc(x.nombre)}"><span class="chip peq">${esc(x.idioma_txt || "")}</span>
-      <span style="flex:1">${esc(x.titulo)}</span>${x.recopilado ? `<span class="chip peq">ya en una</span>` : ""}<b class="num" data-orden="${esc(x.nombre)}"></b></label>`;
-  c.innerHTML = `<div class="tarjeta pad" role="dialog" aria-modal="true" style="max-width:640px;width:100%">
-      <h3 style="margin:0 0 6px;font:900 19px var(--display)">Nueva recopilación</h3>
-      <p class="muted" style="margin:0 0 12px">Marca 3 o 4 shorts, en el orden en que quieres que salgan. Se pasan a 16:9 (y, si hace falta, al idioma), y se encadenan con una presentación, un intermedio antes de cada historia y un cierre.</p>
-      <div style="max-height:46vh;overflow:auto;margin:0 0 12px">${lista.length ? lista.map(fila).join("") : `<p class="muted">Todavía no hay shorts terminados.</p>`}</div>
-      <div class="campo" style="margin:0 0 14px"><label for="recIdioma">Idioma</label><select class="entrada" id="recIdioma">
-        <option value="en">Inglés · YouTube</option><option value="es">Español</option></select></div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center"><span class="muted" id="recCuenta">0 elegidos</span>
-      <button class="btn fant" data-r="0">Cancelar</button><button class="btn prim" data-r="1" disabled>Crear recopilación</button></div></div>`;
+  c.className = "bienvenida pregunta recop";
+  const tarjeta = (x) => `<button type="button" class="rc-card${x.recopilado ? " usado" : ""}" data-n="${esc(x.nombre)}" aria-pressed="false">
+      <div class="rc-mini">${x.miniatura ? `<img src="${esc(x.miniatura)}" alt="" loading="lazy" decoding="async">` : `<div class="rc-vacia">${ico("film")}</div>`}
+        <video muted playsinline loop preload="none" data-src="/api/videos/${esc(x.nombre)}/archivo/master"></video>
+        <span class="rc-orden num"></span>
+        <div class="rc-pie">${x.idioma_txt ? `<span class="rc-tag">${esc(x.idioma_txt)}</span>` : "<span></span>"}${x.duracion ? `<span class="rc-tag">${Math.round(x.duracion)} s</span>` : ""}</div>
+        ${x.recopilado ? `<span class="rc-usado">Ya en una</span>` : ""}
+      </div>
+      <span class="rc-titulo">${esc(x.titulo)}</span></button>`;
+  const usados = lista.filter((x) => x.recopilado).length;
+  c.innerHTML = `<div class="tarjeta rc-caja" role="dialog" aria-modal="true" aria-labelledby="rcTit">
+      <header class="rc-cab"><div><h3 id="rcTit">Nueva recopilación</h3>
+        <p class="muted">Elige 3 o 4 shorts en el orden en que saldrán. Se pasan a 16:9 y se encadenan con presentación, intermedios y cierre.</p></div>
+        <button type="button" class="btn fant peq" data-r="0" aria-label="Cerrar">${ico("x")}</button></header>
+      ${usados ? `<label class="rc-filtro"><input type="checkbox" id="rcOcultar"> Ocultar los que ya están en una recopilación (${usados})</label>` : ""}
+      <div class="rc-grid">${lista.length ? lista.map(tarjeta).join("") : `<p class="muted rc-nada">Todavía no hay shorts terminados en vertical.</p>`}</div>
+      <footer class="rc-pie-caja">
+        <div class="rc-tira" id="rcTira"></div>
+        <div class="rc-acc"><div class="rc-idioma" role="radiogroup" aria-label="Idioma">
+          <button type="button" class="on" data-idioma="en" role="radio" aria-checked="true">Inglés · YouTube</button>
+          <button type="button" data-idioma="es" role="radio" aria-checked="false">Español</button></div>
+        <button class="btn prim" data-r="1" disabled>Crear recopilación</button></div>
+      </footer></div>`;
   document.body.append(c);
+  let idioma = "en";
   const pinta = () => {
-    $$("[data-orden]", c).forEach((x) => { const i = elegidos.indexOf(x.dataset.orden); x.textContent = i >= 0 ? i + 1 : ""; });
-    $("#recCuenta", c).textContent = `${elegidos.length} elegidos`;
-    $('[data-r="1"]', c).disabled = elegidos.length < 3 || elegidos.length > 4;
+    $$(".rc-card", c).forEach((k) => {
+      const i = elegidos.indexOf(k.dataset.n);
+      k.classList.toggle("sel", i >= 0); k.setAttribute("aria-pressed", i >= 0);
+      $(".rc-orden", k).textContent = i >= 0 ? i + 1 : "";
+      k.hidden = ocultar && porNombre[k.dataset.n]?.recopilado && i < 0;
+    });
+    const huecos = Math.max(3, Math.min(4, elegidos.length + 1));
+    $("#rcTira", c).innerHTML = Array.from({ length: huecos }, (_, i) => {
+      const x = porNombre[elegidos[i]];
+      return x ? `<div class="rc-hueco lleno" title="${esc(x.titulo)}">${x.miniatura ? `<img src="${esc(x.miniatura)}" alt="">` : ""}<b class="num">${i + 1}</b></div>`
+               : `<div class="rc-hueco${i === 3 ? " opc" : ""}"><b class="num">${i + 1}</b></div>`;
+    }).join(`<span class="rc-flecha">${ico("flecha")}</span>`)
+      + `<span class="rc-cuenta muted">${elegidos.length < 3 ? `Faltan ${3 - elegidos.length}` : elegidos.length === 3 ? "Listo · puedes añadir 1 más" : "Listo"}</span>`;
+    $('[data-r="1"]', c).disabled = elegidos.length < 3;
   };
-  c.onchange = (e) => {
-    const n = e.target.dataset?.n; if (!n) return;
-    if (e.target.checked) { if (elegidos.length >= 4) { e.target.checked = false; return tostada("Como mucho 4", "warn"); } elegidos.push(n); }
-    else elegidos.splice(elegidos.indexOf(n), 1);
-    pinta();
-  };
+  // al pasar el ratón, el short se reproduce sin sonido (se carga solo entonces)
+  c.addEventListener("pointerover", (e) => {
+    const k = e.target.closest(".rc-card"); if (!k || k.contains(e.relatedTarget)) return;
+    const v = $("video", k); if (!v.src) v.src = v.dataset.src;
+    v.currentTime = 0; v.play().then(() => k.classList.add("juega")).catch(() => {});
+  });
+  c.addEventListener("pointerout", (e) => {
+    const k = e.target.closest(".rc-card"); if (!k || k.contains(e.relatedTarget)) return;
+    const v = $("video", k); v.pause(); k.classList.remove("juega");
+  });
+  c.onchange = (e) => { if (e.target.id === "rcOcultar") { ocultar = e.target.checked; pinta(); } };
+  const cierra = () => { $$("video", c).forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); }); c.remove(); document.removeEventListener("keydown", tecla); };
+  const tecla = (e) => { if (e.key === "Escape") cierra(); };
+  document.addEventListener("keydown", tecla);
   c.onclick = async (e) => {
+    const k = e.target.closest(".rc-card");
+    if (k) {
+      const i = elegidos.indexOf(k.dataset.n);
+      if (i >= 0) elegidos.splice(i, 1);
+      else if (elegidos.length >= 4) return tostada("Como mucho 4", "warn");
+      else elegidos.push(k.dataset.n);
+      return pinta();
+    }
+    const id = e.target.closest("[data-idioma]");
+    if (id) {
+      idioma = id.dataset.idioma;
+      $$("[data-idioma]", c).forEach((x) => { x.classList.toggle("on", x === id); x.setAttribute("aria-checked", x === id); });
+      return;
+    }
     const b = e.target.closest("[data-r]");
     if (!b && e.target !== c) return;
-    if (!b || b.dataset.r === "0") return c.remove();
+    if (!b || b.dataset.r === "0") return cierra();
     b.disabled = true; b.innerHTML = `<span class="giro"></span>Creando…`;
     try {
-      const r = await api("/api/recopilacion", { partes: elegidos, idioma: $("#recIdioma", c).value });
-      c.remove(); tostada("Recopilación creada: preparando sus historias", "run");
+      const r = await api("/api/recopilacion", { partes: elegidos, idioma });
+      cierra(); tostada("Recopilación creada: preparando sus historias", "run");
       await refresca(); if (r.nuevo) location.hash = "#/v/" + r.nuevo;
     } catch (err) { tostada(err.message, "err"); b.disabled = false; b.textContent = "Crear recopilación"; }
   };
+  pinta();
 }
 
 /* filtros y lista */
