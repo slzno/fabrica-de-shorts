@@ -85,6 +85,41 @@ normal, o la gente que propone el arreglo equivocado), y en los cuatro el narrad
 sube una sola vez. La señal llega y no pasa nada, y todos se ríen más; luego llega entera. La policía se ríe; cierran con
 llave y aun así sigue pasando; él mismo se pone a vigilar y le pasa a él. Cada aprieto, con su burla o su golpe nuevo.
 
+### 3.1 ter La fórmula del puente (lo que explotó en Facebook)
+
+Medido en los reels de la fábrica (el dueño, 09-12-2026). «Él colgó su puente flojo a propósito: ocho metros de panza»
+hizo **407.000 visualizaciones** en Facebook (541 seguidores nuevos); los otros tres, de 300 a 9.000. Ganó en todo, por
+poco en cada número, y eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que no te sigue):
+
+| | Puente | Muro de hielo | Árbol |
+|---|---|---|---|
+| % medio visto | **62 %** | 57 % | 48 % |
+| Llegan al segundo 20 | **51 %** | 48 % | 40 % |
+| % de me gusta | **2,36 %** | 1,60 % | 1,60 % |
+| Compartido | **20** | 4 | 0 |
+
+Lo que tenía, y lo que se busca primero (sobre todo en el tipo `raro`; sin repetir su mecanismo ni su objeto):
+
+1. **Va contra una intuición que tiene todo el mundo** («un cable tenso es más fuerte»): lo absurdo se entiende sin saber
+   nada del tema. Si para ver que es raro hace falta contexto (qué es el aserrín en el hielo, por qué sacudir árboles), peor.
+2. **Una estructura o una cosa grande, «mal hecha» a propósito, frente a la «perfecta»**, y **la naturaleza de juez**: el
+   frío, el viento, el agua, el peso, el tiempo. Nadie tiene que tener razón: lo decide el mundo.
+3. **Peligro que se siente**: si falla, alguien se cae, se ahoga, se queda sin casa. Con lo que está en juego un premio o
+   un encargo (el árbol), mucho menos.
+4. **Se ve en un segundo y lleva una cifra**: un puente que cuelga sobre un barranco, «ocho metros de panza».
+5. **Dos aprietos con el clima** (el verano lo afloja, el invierno lo tensa y «zumba») antes del golpe.
+6. **El final es destrucción a la vista**, con un detalle irónico (la medalla clavada en la entrada mientras el puente se
+   va al río tabla por tabla).
+
+Ideas con ese esqueleto (cada una con su mecanismo propio, comprobado): la valla llena de agujeros frente al muro macizo
+en un huracán; la presa curvada hacia el agua frente a la recta; el tejado empinado frente al plano en la gran nevada; la
+chapa ondulada frente a la plancha gruesa; la casa sobre pilotes frente a la de cimientos hondos en la riada.
+
+**Los primeros 6 segundos.** En los cuatro reels, la mayor parte de la gente se va en el **segundo 6**: es la segunda
+frase, la del contexto («Verás, el alcalde paga…»). El peligro y lo que se juega tienen que estar **en la primera frase o
+pegados a ella**, y la segunda ya tiene que traer conflicto (el rival, la burla), no explicación. El contexto, en media
+frase y después.
+
 ### 3.2 El gancho: la primera frase
 
 Una sola frase, de 8 a 16 palabras, que es un **hecho paradójico dicho sin preparación**. Empieza en el fotograma 1 y ya se
@@ -110,7 +145,7 @@ que conocer, ninguna fecha delante. Y lo que promete se cumple antes de que acab
 | Tramo | Segundos | Qué pasa | Marcas habituales |
 |---|---|---|---|
 | Gancho | 0 a 4 | El acto absurdo | — |
-| Situación | 4 a 12 | Quién, dónde, qué se juega; presente, detalles concretos | **«Verás,»** («You see,») abre aquí en 14 de 31 |
+| Situación | 4 a 12 | Quién, dónde, qué se juega; presente, detalles concretos. **Corta**: en el segundo 6 se va la mayoría (§ 3.1 ter); que ya haya conflicto | **«Verás,»** («You see,») abre aquí en 14 de 31 |
 | La burla | 12 a 20 | Alguien se ríe o le grita, **con una frase dicha en personaje** | Una pregunta con chiste: «¿Estamos luchando o rallando queso?» |
 | Escalada | 20 a 40 | De 3 a 5 golpes, cada uno un poco más grande, con **al menos dos aprietos** (§ 3.1 bis); el rival hace lo sensato y va ganando; pasa el tiempo | «Pero se pone más raro», «Entonces», «Mientras tanto» |
 | La pregunta | 38 a 44 | Un hueco abierto, una sola vez | «Espera, ¿qué?», «¿Y qué hay ahí dentro?», «¿Cómo es posible?» |

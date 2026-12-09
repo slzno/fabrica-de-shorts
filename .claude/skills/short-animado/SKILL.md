@@ -105,7 +105,9 @@ Apunta en `investigacion.md` con cuáles la has comparado.
 
 **El tipo de historia se turna** (biblia § 3.1 bis: `raro`, `tu`, `engaño`, `porque`): tu carta dice los tipos de los
 últimos vídeos. **Nunca el del último**, y si uno ya ocupa la mitad de los recientes, otro. Si la idea pide algo que solo
-cabe en un tipo, ese, aunque se repita (y lo dices en el informe).
+cabe en un tipo, ese, aunque se repita (y lo dices en el informe). **En el tipo `raro`, primero la fórmula del puente**
+(biblia § 3.1 ter: lo «mal hecho» contra una intuición de todos, frente a lo «perfecto», la naturaleza de juez, peligro y
+destrucción a la vista): es lo que hizo 407.000 visualizaciones en Facebook.
 
 **Es una fábula, no un documental** (biblia § 3.1): el mecanismo es el real; la historia, los personajes y las escenas,
 inventados y sin nombres. Un caso histórico o un mito (Troya, una batalla, un invento con nombre y fecha) se cuenta como
@@ -137,7 +139,8 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
 **No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 190 a 220;
 en español de Latinoamérica, de 185 a 212); la primera frase no
 se entiende sola o no es un hecho paradójico; falta la burla en boca de un personaje, la pregunta, el mecanismo con su
-comparación o el remate; hay menos de **dos aprietos** antes del giro (biblia § 3.1 bis); la voz dice un nombre propio o un
+comparación o el remate; hay menos de **dos aprietos** antes del giro (biblia § 3.1 bis); el peligro o lo que se juega no está en las dos
+primeras frases, o la segunda es contexto sin conflicto (en el segundo 6 se va la mayoría, biblia § 3.1 ter); la voz dice un nombre propio o un
 año que no es el chiste (es una fábula); la última frase no es el remate; o el verificador dice «no se sostiene».
 
 ## Puerta 3 · La voz (deja `V/voz/voz.wav` y `V/voz/palabras.json`)

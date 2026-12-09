@@ -1,4 +1,5 @@
-// troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).
+ v1 (python herramientas/libreria.py ver troya-f0f6)
+// campo (de troya-f0f6): el ejército del imperio acampado delante de la ciudad, al atardecer. // troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).
 // Troya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.
 // Marcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.
 
@@ -20,7 +21,7 @@ const LIBRE = [
 const PIEDRA = '#d8ccb4';
 
 export default {
-  luz: 'dia',
+  luz: 'atardecer',
   cielo: { nubes: 7 },
   suelo: { textura: { tipo: 'tierra', color: '#d9c38c' } },
   fondos: [
@@ -97,13 +98,13 @@ export default {
     ['hierba', { dispersa: { n: 40, zona: [-18, -22, 18, 7], semilla: 2, libre: LIBRE, separa: 1.2, escala: [0.7, 1.4], y: 0.01 }, color: '#8fb03c' }],
   ],
   multitudes: {
-    marines: {
-      tipo: 'formacion', en: 'tropa', filas: 3, columnas: 4, separa: [1.15, 1.2], accion: 'marcha', variantes: 4, semilla: 5,
+    ejercito: {
+      tipo: 'formacion', en: 'tropa', filas: 5, columnas: 8, separa: [1.1, 1.2], accion: 'quieto', variantes: 5, semilla: 5,
       base: {
-        ropa: { color: '#c08a45', patron: 'escamas' }, sombrero: 'casco',
-        variantes: { sombreros: ['casco', 'yelmo'], colores: ['#c08a45', '#b48040', '#c99552'] },
+        ropa: { color: '#6b3fa0', patron: 'escamas' }, sombrero: 'casco',
+        variantes: { sombreros: ['casco', 'yelmo'], colores: ['#6b3fa0', '#7d4bb5', '#5c3590'] },
       },
-      estado: { objeto: 'lanza', pose: 'sostener', expresion: 'serio' },
+      estado: { objeto: 'lanza', pose: 'sostener', expresion: 'aburrido' },
     },
   },
   banco: {

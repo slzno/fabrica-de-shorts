@@ -339,7 +339,7 @@ def _prompt(nicho: str, idioma: str, hist: list[dict], tema: str, angulo: str, n
     if repetida:
         otra_vez = (f"\nLa que acabas de proponer ({repetida.get('protagonista') or 'esa'}: {repetida.get('suceso') or ''}) "
                     "ya está hecha: tiene que ser otra historia, con otro protagonista.\n")
-    return f"""Propón UNA idea para un short animado narrado de unos 55 segundos para un canal de «{nombre}» ({deque}).
+    return f"""Propón UNA idea para un short animado narrado de unos 62 segundos para un canal de «{nombre}» ({deque}).
 
 Lo que manda es el canal: quien lo vea tiene que llevarse {se_lleva}. La historia es el vehículo, no el tema: si solo roza
 el nicho (pasa por allí, pero al acabar no se ha aprendido nada de «{nombre}»), no vale; busca otra. El mecanismo que
@@ -362,6 +362,9 @@ Cómo se elige, para que no salga siempre la primera que viene a la cabeza:
 1. Apunta {CANDIDATAS} candidatas distintas entre sí (otro protagonista y, si puede ser, otro país u otra época; no variantes de
    la misma), una por línea y en menos de 15 palabras: quién, qué hizo, dónde y cuándo. Las {CANDIDATAS} tienen que cumplir las
    cuatro cosas de la receta.
+   Al menos dos de las {CANDIDATAS} tienen el esqueleto de «la fórmula del puente» (§ 3.1 ter de la receta): algo «mal hecho» a
+   propósito contra una intuición de todos, frente a lo «perfecto», con la naturaleza de juez, peligro que se siente y un
+   final de destrucción a la vista.
 2. Desarrolla la número {numero}. Si al escribirla ves que le falta alguna de las cuatro cosas, que solo roza el canal o que
    no estás seguro de que sea verdad, pasa a la siguiente de la lista.
 
@@ -371,7 +374,8 @@ lo que haces:
 CANDIDATAS
 (las {CANDIDATAS}, numeradas)
 IDEA
-(sin título y sin comillas: primero el gancho, una frase con uno de los moldes buenos; luego, en un solo párrafo de 4 a 6
+(sin título y sin comillas: primero el gancho, una frase con uno de los moldes buenos que ya diga el peligro o lo que se juega
+(en el segundo 6 se va la mayoría: la segunda frase ya trae conflicto, no contexto); luego, en un solo párrafo de 4 a 6
 frases, quién hizo qué, quién se rió o se opuso, el mecanismo real explicado con una comparación de andar por casa (ahí va lo
 que se aprende) y el remate. Como mucho 130 palabras)
 FICHA

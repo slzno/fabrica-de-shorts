@@ -1,0 +1,28 @@
+{
+ "id": "cuartel-6114",
+ "plato": "cuartel",
+ "version": 1,
+ "de": "tema-ancient-jar-that-warned-6114",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Tu trabajo en la muralla es pasarte la noche con la oreja pegada a una tinaja enterrada.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «cuartel»: barracón de soldados de una ciudad antigua, por dentro, de noche (planos 12 y 13).\nSala de 11 × 9 × 3,6 m: zócalo de piedra y tablones; mesa larga (4,5 m) en el centro a lo largo de X.\nFondo: armero, tapiz, dos antorchas, ventana con la luna y barriles. Izquierda: catres y sacos. Derecha: brasero, cofre, balda.\n\nMarcas: mesa [0,0,0] · tu [-2.6,0,0.5] · gordo [2.6,0,0.5] · punta_der [2.2,0.78,0] · punta_izq [-2.2,0.78,0]\nIds: mesa (la mesa larga), palmatoria (la vela de la mesa).",
+ "objetos": [
+  {
+   "nombre": "tinaja_escucha",
+   "desc": "Tinaja de barro de 1,6 m (panza de radio 0,75) con la boca tapada con cuero tenso atado con cuerda. `hundida` (m) la mete en un pozo: con 1,3 solo asoma el cuello entre un montón de tierra y un aro de piedras. partes.cuero (scale.y/ position.y para que vibre), partes.tinaja."
+  },
+  {
+   "nombre": "tinaja_fuelle",
+   "desc": "Fuelle grande de herrero en el suelo (1,4 m; la boquilla apunta a +X a 0,4 m de alto). partes.tapa: rotation.z (0 abierto, -0.35 cerrado) para soplar."
+  }
+ ],
+ "piezas": [
+  "tinaja.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "7104c72dcd97",
+ "fecha": "2026-12-09"
+}

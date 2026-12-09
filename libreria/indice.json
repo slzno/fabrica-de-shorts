@@ -595,6 +595,34 @@
    "huella": "a7673f5dc16c",
    "fecha": "2026-12-09"
   },
+  "cuartel-6114": {
+   "id": "cuartel-6114",
+   "plato": "cuartel",
+   "version": 1,
+   "de": "tema-ancient-jar-that-warned-6114",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Tu trabajo en la muralla es pasarte la noche con la oreja pegada a una tinaja enterrada.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «cuartel»: barracón de soldados de una ciudad antigua, por dentro, de noche (planos 12 y 13).\nSala de 11 × 9 × 3,6 m: zócalo de piedra y tablones; mesa larga (4,5 m) en el centro a lo largo de X.\nFondo: armero, tapiz, dos antorchas, ventana con la luna y barriles. Izquierda: catres y sacos. Derecha: brasero, cofre, balda.\n\nMarcas: mesa [0,0,0] · tu [-2.6,0,0.5] · gordo [2.6,0,0.5] · punta_der [2.2,0.78,0] · punta_izq [-2.2,0.78,0]\nIds: mesa (la mesa larga), palmatoria (la vela de la mesa).",
+   "objetos": [
+    {
+     "nombre": "tinaja_escucha",
+     "desc": "Tinaja de barro de 1,6 m (panza de radio 0,75) con la boca tapada con cuero tenso atado con cuerda. `hundida` (m) la mete en un pozo: con 1,3 solo asoma el cuello entre un montón de tierra y un aro de piedras. partes.cuero (scale.y/ position.y para que vibre), partes.tinaja."
+    },
+    {
+     "nombre": "tinaja_fuelle",
+     "desc": "Fuelle grande de herrero en el suelo (1,4 m; la boquilla apunta a +X a 0,4 m de alto). partes.tapa: rotation.z (0 abierto, -0.35 cerrado) para soplar."
+    }
+   ],
+   "piezas": [
+    "tinaja.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "7104c72dcd97",
+   "fecha": "2026-12-09"
+  },
   "cubierta-9800": {
    "id": "cubierta-9800",
    "plato": "cubierta",
@@ -1450,6 +1478,43 @@
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
    "huella": "a5af948fa1b3",
+   "fecha": "2026-12-09"
+  },
+  "muralla-6114": {
+   "id": "muralla-6114",
+   "plato": "muralla",
+   "version": 1,
+   "de": "tema-ancient-jar-that-warned-6114",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Tu trabajo en la muralla es pasarte la noche con la oreja pegada a una tinaja enterrada.",
+   "idioma_video": "es-MX",
+   "que_es": "muralla — el pie de una muralla de ciudad antigua, por dentro (los defensores). Muralla de sillares (24 × 7 m) en z = −6\ncon su cara interior en z ≈ −5,2, dos torres a los lados, adarve arriba (y = 7,35) con la multitud `guardia`.\nTres tinajas de escucha enterradas en fila al pie; una suelta junto a un pozo vacío a la izquierda; la boca de la\ncontramina con su brasero y su fuelle a la derecha. Luz `noche` (los planos de día la cambian a `dia`).",
+   "objetos": [
+    {
+     "nombre": "muralla_manta",
+     "desc": "Manta de cuadros tirada en el suelo, medio arrugada (1,2 × 0,85 m; 0,2 de alto con el rollo). partes.manta para arrancarla."
+    },
+    {
+     "nombre": "muralla_hoyo",
+     "desc": "Hoyo en la tierra: boca oscura de `radio` con borde de piedras y, con `monton`, un montón de tierra detrás (−Z). Pegado al suelo."
+    },
+    {
+     "nombre": "tinaja_escucha",
+     "desc": "Tinaja de barro de 1,6 m (panza de radio 0,75) con la boca tapada con cuero tenso atado con cuerda. `hundida` (m) la mete en un pozo: con 1,3 solo asoma el cuello entre un montón de tierra y un aro de piedras. partes.cuero (scale.y/ position.y para que vibre), partes.tinaja."
+    },
+    {
+     "nombre": "tinaja_fuelle",
+     "desc": "Fuelle grande de herrero en el suelo (1,4 m; la boquilla apunta a +X a 0,4 m de alto). partes.tapa: rotation.z (0 abierto, -0.35 cerrado) para soplar."
+    }
+   ],
+   "piezas": [
+    "muralla-manta.js",
+    "tinaja.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e748cc1569f3",
    "fecha": "2026-12-09"
   },
   "museo-f0f6": {
@@ -2311,19 +2376,89 @@
   },
   "troya-f0f6": {
    "id": "troya-f0f6",
-   "plato": "troya",
-   "version": 1,
+   "plato": "campo",
+   "version": 2,
    "de": "datos-este-video-duracion-58-f0f6",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "tema-ancient-jar-that-warned-6114"
+   ],
+   "usado_en": [
+    "tema-ancient-jar-that-warned-6114"
+   ],
    "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
    "idioma_video": "es-MX",
-   "que_es": "troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).\nTroya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.\nMarcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.",
+   "que_es": "campo (de troya-f0f6): el ejército del imperio acampado delante de la ciudad, al atardecer. // troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).\nTroya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.\nMarcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.",
    "objetos": [],
    "piezas": [],
+   "foto": "",
+   "motor": "3a894e72ccb1",
+   "huella": "08ae6f1441cf",
+   "fecha": "2026-12-09"
+  },
+  "tunel-6114": {
+   "id": "tunel-6114",
+   "plato": "tunel",
+   "version": 1,
+   "de": "tema-ancient-jar-that-warned-6114",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Tu trabajo en la muralla es pasarte la noche con la oreja pegada a una tinaja enterrada.",
+   "idioma_video": "es-MX",
+   "que_es": "El túnel de mina que el ejército de fuera cava bajo la muralla. Va a lo largo de Z: el frente de excavación (id `pared`)\nen z = -2 y la boca hacia la cámara en z = 14. Detrás de la pared, la contramina de los defensores (z = -2 a -6) con el\nbrasero y el fuelle (id `fuelle2`). Para «romper» la pared: piezas.pared.visible = false.",
+   "objetos": [
+    {
+     "nombre": "tinaja_escucha",
+     "desc": "Tinaja de barro de 1,6 m (panza de radio 0,75) con la boca tapada con cuero tenso atado con cuerda. `hundida` (m) la mete en un pozo: con 1,3 solo asoma el cuello entre un montón de tierra y un aro de piedras. partes.cuero (scale.y/ position.y para que vibre), partes.tinaja."
+    },
+    {
+     "nombre": "tinaja_fuelle",
+     "desc": "Fuelle grande de herrero en el suelo (1,4 m; la boquilla apunta a +X a 0,4 m de alto). partes.tapa: rotation.z (0 abierto, -0.35 cerrado) para soplar."
+    },
+    {
+     "nombre": "tunel_galeria",
+     "desc": "Galería de mina de tierra a lo largo de Z (de `desde` a `hasta`): paredes laterales y techo de tierra con bultos, tablas en el techo y raíces colgando. El suelo lo pone el plató. Sin pared en los extremos; no arroja sombra."
+    },
+    {
+     "nombre": "tunel_marco",
+     "desc": "Marco de entibado de madera: dos postes y una viga con sus tornapuntas (ancho 2,6, alto 2,45), cruza el túnel a lo ancho (X)."
+    },
+    {
+     "nombre": "tunel_pared",
+     "desc": "Frente de excavación: muro de tierra que cierra el túnel (2,8 × 2,6 m, 0,3 de grueso, centrado en z = 0) con marcas de pico y terrones. Se oculta entero con visible = false. partes.terrones (los bultos de delante)."
+    },
+    {
+     "nombre": "tunel_camara",
+     "desc": "Contramina: cámara pequeña de tierra cerrada por detrás y por los lados (ancho 3,6 × fondo 3,8 × alto 2,4), abierta por delante (+Z) salvo dos machones que dejan un hueco de 2,6 m. `en` = el centro de su boca."
+    },
+    {
+     "nombre": "tunel_monton",
+     "desc": "Montón de tierra suelta con terrones (radio 0,6, alto 0,45)."
+    },
+    {
+     "nombre": "tunel_cesto",
+     "desc": "Cesto de mimbre (alto 0,5, radio 0,3) lleno de tierra, con dos asas."
+    },
+    {
+     "nombre": "zanja-tablas",
+     "desc": "Pila de tablones sueltos (largo 2,4 m a lo largo de X), algo desordenados."
+    },
+    {
+     "nombre": "zanja-puntal",
+     "desc": "Puntal de madera que cruza la zanja a lo ancho (eje X) a la altura de `en`, con una tabla vertical contra cada pared."
+    },
+    {
+     "nombre": "zanja-herramienta",
+     "desc": "Pico (\"pico\") o pala (\"pala\") de mango de madera, inclinado `inclina` grados (positivo: la punta de arriba hacia -X)."
+    }
+   ],
+   "piezas": [
+    "tinaja.js",
+    "tunel-galeria.js",
+    "zanja-utiles.js"
+   ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "e1b61bd0055e",
+   "huella": "e1f7d55837b7",
    "fecha": "2026-12-09"
   },
   "zanja-cdb1": {

@@ -1,17 +1,21 @@
 {
  "id": "troya-f0f6",
- "plato": "troya",
- "version": 1,
+ "plato": "campo",
+ "version": 2,
  "de": "datos-este-video-duracion-58-f0f6",
- "mejorado_en": [],
- "usado_en": [],
+ "mejorado_en": [
+  "tema-ancient-jar-that-warned-6114"
+ ],
+ "usado_en": [
+  "tema-ancient-jar-that-warned-6114"
+ ],
  "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
  "idioma_video": "es-MX",
- "que_es": "troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).\nTroya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.\nMarcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.",
+ "que_es": "campo (de troya-f0f6): el ejército del imperio acampado delante de la ciudad, al atardecer. // troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).\nTroya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.\nMarcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.",
  "objetos": [],
  "piezas": [],
- "foto": "foto.jpg",
+ "foto": "",
  "motor": "3a894e72ccb1",
- "huella": "e1b61bd0055e",
+ "huella": "08ae6f1441cf",
  "fecha": "2026-12-09"
 }
