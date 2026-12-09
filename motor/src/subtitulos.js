@@ -32,7 +32,10 @@ export class Subtitulos {
   /** `o`: { activo, y (0..1, por defecto 0.70), tam (fracción de la altura, 0.0375), color, borde, mayusculas, maxLetras... } */
   constructor(lienzo, ancho, alto, palabras, o = {}) {
     this.c = lienzo; this.g = lienzo.getContext('2d'); this.w = ancho; this.h = alto;
-    this.o = { activo: true, y: 0.7, tam: 0.0375, color: '#ffffff', borde: '#0b0b0d', mayusculas: false, ...o };
+    // en horizontal (16:9) la altura es la mitad: la letra, más grande en fracción, y más abajo, donde no tapa caras
+    const horizontal = ancho > alto;
+    this.o = { activo: true, y: horizontal ? 0.85 : 0.7, tam: horizontal ? 0.066 : 0.0375, color: '#ffffff', borde: '#0b0b0d',
+      mayusculas: false, ...o };
     this.grupos = this.o.activo ? agruparPalabras(palabras, this.o) : [];
     this.actual = -2;
   }

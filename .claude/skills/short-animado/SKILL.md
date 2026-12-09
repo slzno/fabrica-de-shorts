@@ -385,6 +385,51 @@ Y compruébala: `python herramientas/hoja.py descripcion V` (tiene que pasar).
   estaba equivocada.
 - Lo que, mirándolo ahora, sigue sin estar al nivel de la referencia.
 
+## Horizontal y largo (`"formato": "horizontal"`, de 3 o 4 minutos, para YouTube)
+
+Desde el 09-12-2026 un encargo puede ser **horizontal (16:9, 1920×1080) y de 3 o 4 minutos**, para YouTube normal (y
+Facebook). La escena ya nace en ese tamaño y el motor encuadra con esa proporción (`motor/API.md`, § 6). Donde choque con
+el resto de la skill, manda esto:
+
+- **La historia**: la misma idea (un hecho real, alguien que parece absurdo y acaba teniendo razón), pero en 3-4 minutos
+  un solo giro no aguanta. Va en **tramos**: el gancho (los primeros 10 s, igual de seco que en un short), lo que está en
+  juego, **dos o tres tramos de escalada** que acaban cada uno en una vuelta de tuerca o una pregunta (**un gancho de
+  retención cada 30-45 s**: una cifra rara, la burla que sube, «y entonces llegó…»), la señal rara con sus números y el
+  giro final, que acaba en la imagen del desastre. El mecanismo se puede contar algo más (su comparación cotidiana), pero
+  la moraleja sigue sin decirse. Hasta **cuatro líneas de diálogo** de la autoridad o de otros personajes.
+- **Las palabras**, las de la carta para su duración.
+- **El plan**: un plano cada 3-4 s (en 3 minutos, de 45 a 60; en 4, de 60 a 80), **de 6 a 10 platós** (primero de la
+  librería), **de 3 a 5 cambios de luz**, y **de 8 a 12 actos** de tamaño parecido (un `montador-acto` por acto, todos a la
+  vez). El modo rápido vale igual: un crítico y sin previa.
+- **El encuadre en 16:9**: aprovecha el ancho (dos personajes enfrentados a los lados, el sitio entero, profundidad); no
+  lo centres todo. Los subtítulos van al 85 % de la altura: nada importante entre el 78 y el 92 %. La cámara, igual de viva
+  (biblia § 5.3), con un encuadre nuevo cada 2-3 s.
+- **El sonido**: la música puede cambiar entre tramos (dos temas como mucho) y van **de 40 a 70 efectos**.
+- **La descripción** (puerta 8), con estos apartados en vez de los de un short, y comprobada con `hoja.py descripcion`:
+
+  ```
+  Títulos posibles:
+  1. … (tres, menos de 60 caracteres)
+
+  <la descripción: dos líneas de gancho y, debajo, un párrafo corto con lo que cuenta el vídeo>
+
+  Capítulos:
+  0:00 <el gancho>
+  0:42 <el tramo siguiente>
+  … (uno por tramo, al menos tres, cada uno de 10 s o más; los segundos, de `voz/palabras.json`)
+
+  YouTube:
+  #… (de 5 a 8, sin #Shorts)
+
+  Facebook:
+  #… (de 5 a 8)
+
+  Etiquetas (YouTube):
+  …, …, … (hasta 15)
+
+  <los créditos que puso la mezcla, sin tocar>
+  ```
+
 ## Una versión en otro idioma (encargo con `version_de`)
 
 El dueño publica cada historia en dos idiomas: **el inglés en YouTube, el español en TikTok y Facebook** (09-12-2026). La

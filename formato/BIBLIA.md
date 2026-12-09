@@ -224,6 +224,14 @@ Ningún otro texto en pantalla, salvo carteles que sean parte del mundo.
 - **Nivel**: −14 LUFS, muy comprimido.
 - La música y los efectos son Creative Commons con atribución: los créditos van **en la descripción**, nunca en el vídeo.
 
+## 6 bis. El formato horizontal y largo (YouTube, 3-4 minutos)
+
+Lo de esta biblia está medido para shorts verticales. Un vídeo horizontal de 3 o 4 minutos (el dueño, 09-12-2026) guarda
+lo que hace funcionar el formato (el gancho seco, alguien que parece absurdo, la burla, la señal rara con números, el giro
+en imagen, la cámara viva, los subtítulos de una palabra), pero cuenta la historia en tramos, con un gancho de retención
+cada 30-45 s para que nadie se vaya a mitad, y usa el ancho del cuadro: dos personajes enfrentados, el sitio entero, más
+cosas en primer término. Los detalles, en la skill (sección «Horizontal y largo»).
+
 ## 7. Antes de dar un vídeo por bueno
 
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.

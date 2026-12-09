@@ -374,6 +374,17 @@ def comprobar(proyecto: Path) -> int:
     return 0 if r.returncode == 0 else 1
 
 
+def _horizontal(imagen: Path) -> bool:
+    """¿Es una foto apaisada (un vídeo 16:9)?"""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(imagen)],
+                       capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split(",")[:2])
+        return w > h
+    except ValueError:
+        return False
+
+
 def _color(png: Path) -> tuple[float, float, float] | None:
     """El color medio de una foto (rojo, verde, azul), con ffmpeg: para saber si es negra o la pantalla de error del motor."""
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(png), "-vf", "scale=8:8", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
@@ -427,6 +438,7 @@ def fotos(proyecto: Path, destino: Path, instantes: list[float], nombre: str, en
         print("no hay ningún instante que fotografiar")
         return 2
     t0 = time.time()
+    horizontal = False                                  # (lo dice la primera foto: un vídeo 16:9)
     tmp = _copia(proyecto)
     try:
         malos = _sintaxis(tmp, _recuerdo(proyecto))
@@ -455,9 +467,10 @@ def fotos(proyecto: Path, destino: Path, instantes: list[float], nombre: str, en
         carpeta = destino / nombre
         carpeta.mkdir(parents=True, exist_ok=True)
         hechas = []
+        horizontal = _horizontal(crudas[0]) if crudas else False     # un vídeo 16:9 (formato horizontal)
         for cruda, t in zip(crudas, instantes):       # snapshot nombra por orden: se emparejan con los instantes pedidos
             f = carpeta / f"t{t:06.2f}.jpg"
-            escala = [] if entero else ["-vf", "scale=540:960"]
+            escala = [] if entero else ["-vf", "scale=960:540" if horizontal else "scale=540:960"]
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(cruda), *escala, "-q:v", "3", str(f)], check=False)
             if f.is_file():
                 hechas.append(f)
@@ -466,13 +479,16 @@ def fotos(proyecto: Path, destino: Path, instantes: list[float], nombre: str, en
     print(f"{len(hechas)} fotos en {carpeta} ({time.time() - t0:.0f} s{donde}): " + (", ".join(f.name for f in hechas) if len(hechas) <= 12
                                                                               else f"{hechas[0].name} … {hechas[-1].name}"))
     if hoja and len(hechas) > 1:
-        col = 8 if len(hechas) > 8 else len(hechas)
+        col = min(len(hechas), 4 if horizontal else 8)
         filas = math.ceil(len(hechas) / col)
         lista = carpeta / ".lista.txt"
-        lista.write_text("".join(f"file '{f.as_posix()}'\nduration 1\n" for f in hechas), encoding="utf-8")
+        # el último, repetido: el demuxer concat no aplica la duración del último fichero y la hoja salía sin él
+        lista.write_text("".join(f"file '{f.as_posix()}'\nduration 1\n" for f in hechas) + f"file '{hechas[-1].as_posix()}'\n",
+                         encoding="utf-8")
         sale = destino / f"hoja-{nombre}.jpg"
         r2 = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-vf",
-                             f"fps=1,scale=216:384,tile={col}x{filas}:padding=3:color=white", "-frames:v", "1", "-q:v", "4", str(sale)],
+                             f"fps=1,scale={'384:216' if horizontal else '216:384'},tile={col}x{filas}:padding=3:color=white",
+                             "-frames:v", "1", "-q:v", "4", str(sale)],
                             capture_output=True, text=True)
         lista.unlink(missing_ok=True)
         if r2.returncode == 0:

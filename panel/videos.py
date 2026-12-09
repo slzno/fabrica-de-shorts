@@ -986,6 +986,12 @@ class Estados:
         rapido = _rapido(v)
         if rapido:
             esperado = {c: m * RAPIDO.get(c, 1.0) for c, m in esperado.items()}
+        # un vídeo largo (horizontal, 3-4 min): lo que crece con la duración (el guion, el plan, la escena) crece menos que
+        # ella, porque los platós y los actos se hacen a la vez (estimado el 09-12-2026, a medir con el primero)
+        largo = float((lee_json(v / "encargo.json", {}) or {}).get("duracion_objetivo") or 58) / 58
+        if largo > 1.5:
+            for c in ("guion", "verificacion", "planos", "platos", "actos", "repaso", "arreglos"):
+                esperado[c] = esperado[c] * largo ** 0.6
         if os.environ.get("MANOS_LOCAL") == "1":            # el render, en la tarjeta de aquí
             for x in PARTES:
                 if x[5] == "gpu":

@@ -78,7 +78,9 @@ AJUSTES_DEFECTO = {
                    "reanudar_solo": True, "max_min": 300,
                    # la duración de los vídeos nuevos: 58 (de 55 a 59,5 s, todas las plataformas) o 62 / 65 (más de un
                    # minuto, para monetizar en TikTok); fabrica.py duraciones() saca de ahí el mínimo y el tope
-                   "duracion": 58},
+                   "duracion": 58,
+                   # vertical (9:16) u horizontal (16:9, de 3 o 4 minutos para YouTube normal)
+                   "formato": "vertical"},
     "onboarding": {"hecho": False},
 }
 

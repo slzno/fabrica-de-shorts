@@ -26,6 +26,7 @@ TEXTO_CAMARA = ("Rehaz la cámara de todos los actos con la biblia § 5.3: nunca
                 "que sigue lo que se mueve, la autoridad en contrapicado y un giro que revele el mecanismo y acabe en el "
                 "desastre. No toques el guion, la voz, los platós ni el sonido.")
 DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
+DURACIONES_H = (180, 240)          # en horizontal (16:9, YouTube normal): 3 y 4 minutos
 
 from nucleo import (AJUSTES, DATOS, HERRAMIENTAS, MODELOS, PYTHON, RAIZ, VIDEOS, WINDOWS, corre, escribe_json, lee_json, lineas_json,
                     mata_arbol, slug, vivo)
@@ -168,13 +169,18 @@ class Trabajos:
             if (idea.get("voz") or "").strip():
                 args += ["--voz", idea["voz"].strip()]
             # la duración: 58, 62 o 65 s (las dos últimas, de más de un minuto para TikTok); la idea, o lo último elegido
+            # el formato: vertical (9:16) u horizontal (16:9, largo); la idea, o lo último elegido
+            formato = idea.get("formato") or AJUSTES.get("produccion", "formato") or "vertical"
+            if formato not in ("vertical", "horizontal"):
+                raise ErrorTrabajo("Formato no disponible: vertical u horizontal")
+            validas = DURACIONES_H if formato == "horizontal" else DURACIONES
             try:
-                duracion = int(idea.get("duracion") or AJUSTES.get("produccion", "duracion") or 58)
+                duracion = int(idea.get("duracion") or AJUSTES.get("produccion", "duracion") or validas[0])
             except (TypeError, ValueError):
-                duracion = 58
-            if duracion not in DURACIONES:
-                raise ErrorTrabajo("Duración no disponible: 58, 62 o 65 s")
-            args += ["--duracion", str(duracion)]
+                duracion = validas[0]
+            if duracion not in validas:
+                duracion = validas[0]                    # (cambió de formato y la duración elegida era del otro)
+            args += ["--duracion", str(duracion), "--formato", formato]
             # rapido (por defecto, en fabrica.py) o completo: la idea, o si no Ajustes → producción → velocidad
             velocidad = idea.get("velocidad") or AJUSTES.get("produccion", "velocidad")
             if velocidad in ("rapido", "completo"):
@@ -546,7 +552,8 @@ class Trabajos:
             texto = " ".join(x for x in (e.get("idea"), e.get("fuente_url")) if x) or e.get("nicho") or n
             nuevos = self.crea([{"texto": texto, "idioma": e.get("idioma"), "modelo": e.get("modelo"),
                                  "nicho": e.get("nicho"), "modo": "borrador",
-                                 "duracion": e.get("duracion_objetivo") if e.get("duracion_objetivo") in DURACIONES else None}])
+                                 "duracion": e.get("duracion_objetivo") if e.get("duracion_objetivo") in DURACIONES + DURACIONES_H else None,
+                                 "formato": e.get("formato") or "vertical"}])
             return {"ok": True, "nuevo": nuevos[0] if nuevos else None}
         else:
             raise ErrorTrabajo("Acción desconocida")

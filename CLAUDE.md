@@ -51,6 +51,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   (de 55 a 59,5: nunca 60, corto en todas las plataformas), o **62 / 65 s para TikTok** (de 61 en adelante: solo paga
   los vídeos de más de un minuto). El mínimo y el tope van en el `encargo.json` (`duracion_min`, `duracion_max`) y los
   hacen cumplir la voz (`voz.py`), la mezcla y el control de calidad; las palabras del guion salen de ahí (la carta).
+- **Dos formatos, a elegir al crear** (el panel, `fabrica.py nuevo --formato`): **vertical 9:16** (1080×1920, los shorts de
+  siempre) u **horizontal 16:9** (1920×1080, de 3 o 4 minutos, para YouTube normal: la historia en tramos, capítulos en la
+  descripción y sin #Shorts; la sección «Horizontal y largo» de la skill). El formato va en el `encargo.json`.
 - **Dos velocidades** (`"modo"` en el `encargo.json`, `fabrica.py nuevo --modo`): `rapido` por defecto (unos 30 min: 3-4
   platós con piezas del kit, 12-18 planos, un crítico y sin previa; la sección «El modo rápido» de la skill) y `completo`
   (el procedimiento entero). `FABRICA_MODO` cambia el de por defecto. El esfuerzo del agente, `medium` (`--esfuerzo`).

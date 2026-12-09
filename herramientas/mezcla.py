@@ -100,7 +100,7 @@ def mezcla(video: Path) -> dict:
     tope, minimo = e.get("duracion_max"), e.get("duracion_min")
     if minimo and dur < float(minimo):
         informe["avisos"].append(f"el vídeo dura {dur:.2f} s y su mínimo es {float(minimo):g} s"
-                                 + (" (para monetizar en TikTok tiene que pasar del minuto)" if float(minimo) > 60 else "")
+                                 + (" (para monetizar en TikTok tiene que pasar del minuto)" if 60 < float(minimo) < 120 else "")
                                  + ": vuelve a pasar voz.py, que lo ajusta o dice cuántas palabras faltan")
     if tope and dur > float(tope):
         informe["avisos"].append(f"el vídeo dura {dur:.2f} s y su tope es {float(tope):g} s: no se puede publicar así "

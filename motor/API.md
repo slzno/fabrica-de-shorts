@@ -220,7 +220,11 @@ camara: [
 - **Foco**: los planos `detalle`, `primer` y `medio` sobre un sujeto desenfocan el fondo solos (15, 13 y 9 px). Se manda con
   `foco: 'actor' | [x, y, z] | metros` y `desenfoque: px` (a 1920 de alto; 0 = todo nítido), en el plano o en cada clave.
 - **Sacudidas** (en el plano): `sacudidas: ['p17', { t: 'p20', fuerza: 1.6 }]`: 8 fotogramas que cambian de signo y decaen.
-- Los subtítulos van al 70 % de la altura: deja las caras por encima (los encuadres automáticos ya lo hacen).
+- Los subtítulos van al 70 % de la altura en vertical y al 85 % en horizontal (16:9): deja las caras por encima (los
+  encuadres automáticos ya lo hacen).
+- **Horizontal (16:9, 1920×1080)**: el motor lee el ancho y el alto de `index.html` y todo se encuadra con esa proporción.
+  La focal es sobre el lado vertical: con la misma `focal` se ve la misma altura y casi el triple de ancho. Aprovéchalo
+  (dos personajes enfrentados a los lados, paisajes abiertos) y llena los lados: lo que en vertical quedaba fuera, aquí se ve.
 
 ## 7. Transiciones y planos
 

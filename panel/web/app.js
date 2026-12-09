@@ -11,7 +11,7 @@ const logo = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lo
 const S = {
   ini: null, videos: [], costes: null, vista: null, filtro: "todos", abierto: null, detalle: null, pestana: "progreso",
   pestanaPedida: null, detTimer: null, es: null, conectado: true, paso: 0, guionSucio: false, cuentasLocales: null, login: null,
-  borrador: { ideas: [""], nichos: ["sorpresa"], ids: [1], idioma: null, modelo: null, voz: "", seguido: true, duracion: null },
+  borrador: { ideas: [""], nichos: ["sorpresa"], ids: [1], idioma: null, modelo: null, voz: "", seguido: true, duracion: null, formato: null },
   ideaSeq: 1, pensando: {}, relojIdeas: null,
   ideasHechas: [], indic: {}, lateralPrimera: true, dir: null,
 };
@@ -279,6 +279,7 @@ async function entra() {
   S.borrador.modelo = S.borrador.modelo || p.modelo;
   S.borrador.voz = S.borrador.voz || (p.voces || {})[S.borrador.idioma] || "";
   S.borrador.seguido = !p.revisar;
+  S.borrador.formato = S.borrador.formato || p.formato || "vertical";
   S.borrador.duracion = S.borrador.duracion || p.duracion || 58;
   if (location.search) history.replaceState(null, "", "/" + location.hash);
   pintaApp();
@@ -436,6 +437,15 @@ function faltan() {
 
 // la duración de los vídeos nuevos (panel/trabajos.py DURACIONES; fabrica.py les pone mínimo y tope)
 const DURACIONES = [[58, "58 s · todas las plataformas"], [62, "62 s · TikTok (más de 1 min)"], [65, "65 s · TikTok, más largo"]];
+// en horizontal (16:9), los largos para YouTube
+const DURACIONES_H = [[180, "3 min · YouTube"], [240, "4 min · YouTube"]];
+const FORMATOS = [["vertical", "Vertical 9:16 · Shorts, TikTok, Reels"], ["horizontal", "Horizontal 16:9 · YouTube (3-4 min)"]];
+const duracionesDe = (f) => (f === "horizontal" ? DURACIONES_H : DURACIONES);
+function opcionesDuracion(b) {
+  const lista = duracionesDe(b.formato);
+  if (!lista.some(([s]) => s === +b.duracion)) b.duracion = lista[0][0];
+  return lista.map(([s, t]) => `<option value="${s}" ${+b.duracion === s ? "selected" : ""}>${esc(t)}</option>`).join("");
+}
 function pintaCompositor() {
   const b = S.borrador, I = S.ini;
   // cada idea lleva un número propio que no cambia aunque se añadan o se quiten otras: por él se sabe cuál está pensando
@@ -453,8 +463,9 @@ function pintaCompositor() {
     <div class="mas-cont" id="masCont" ${S.masAbierto ? "" : "hidden"}>
       <div class="rejilla">
         <div class="campo"><label for="voz">Voz</label><select class="entrada" id="voz">${opcionesVoz(b.idioma, b.voz)}</select></div>
-        <div class="campo"><label for="duracion">Duración</label><select class="entrada" id="duracion">${DURACIONES.map(([s, t]) =>
-          `<option value="${s}" ${+b.duracion === s ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+        <div class="campo"><label for="formato">Formato</label><select class="entrada" id="formato">${FORMATOS.map(([k, t]) =>
+          `<option value="${k}" ${(b.formato || "vertical") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+        <div class="campo"><label for="duracion">Duración</label><select class="entrada" id="duracion">${opcionesDuracion(b)}</select></div>
         <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="revisar" ${b.seguido ? "" : "checked"}><span></span></span>
           <span class="txt"><b>Revisar el guion antes del vídeo</b><small>Para leerlo y cambiarlo antes</small></span></label>
       </div>
@@ -470,6 +481,10 @@ function pintaCompositor() {
   comp.onchange = (e) => {
     if (e.target.id === "voz") { b.voz = e.target.value; recuerda({ voces: { [b.idioma]: b.voz } }); resumenMas(); }
     if (e.target.id === "duracion") { b.duracion = +e.target.value; recuerda({ duracion: b.duracion }); resumenMas(); }
+    if (e.target.id === "formato") {
+      b.formato = e.target.value; $("#duracion").innerHTML = opcionesDuracion(b);
+      recuerda({ formato: b.formato, duracion: b.duracion }); resumenMas();
+    }
     if (e.target.id === "revisar") { b.seguido = !e.target.checked; recuerda({ revisar: e.target.checked }); actualizaEstimacion(); resumenMas(); }
   };
   comp.onclick = (e) => {
@@ -493,7 +508,7 @@ function pintaCompositor() {
 function resumenMas() {
   const b = S.borrador, el = $("#resumenMas"); if (!el) return;
   const voz = b.voz || (S.ini.voces?.[b.idioma] || [])[0] || "";
-  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.duracion || 58} s · ${b.seguido ? "directo" : "con revisión"}`;
+  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${b.seguido ? "directo" : "con revisión"}`;
 }
 // se guarda lo que se elige, para la próxima vez
 let _recuerda = null, _pendiente = {};
@@ -723,7 +738,7 @@ function actualizaEstimacion() {
 async function generar() {
   const b = S.borrador;
   const ideas = b.ideas.map((t, i) => [t.trim(), b.nichos[i]]).filter(([t]) => t).map(([texto, n]) => ({ texto, idioma: b.idioma, modelo: b.modelo,
-    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, modo: b.seguido ? "todo" : "guion" }));
+    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion" }));
   const g = $("#generar");
   g.disabled = true; g.innerHTML = `<span class="giro"></span>Creando…`; $("#errComp").textContent = "";
   try {

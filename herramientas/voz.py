@@ -361,7 +361,7 @@ def main() -> None:
         dura = final[-1]["fin"] + COLA
         faltan = max(1, int((minimo + 0.4 - dura) * max(_pps(final), 3.0)) + 1)
         print(f"✗ {video.name}: con {len(final)} palabras el vídeo dura {dura:.1f} s, aun frenando la voz, y su mínimo es "
-              f"{minimo:g} s" + (" (más de un minuto: para monetizar en TikTok)" if minimo > 60 else "")
+              f"{minimo:g} s" + (" (más de un minuto: para monetizar en TikTok)" if 60 < minimo < 120 else "")
               + f". Añade unas {faltan} palabras al guion (una frase en la escalada o en el mecanismo) y vuelve a lanzar. "
               "No se han escrito voz.wav ni palabras.json.")
         sys.exit(4)

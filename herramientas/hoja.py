@@ -131,8 +131,11 @@ def qa(mp4: Path) -> int:
     s = _sonda(mp4)
     fallos, avisos = [], []
     print(f"{mp4.name}: {s['ancho']}x{s['alto']} · {s['fps']} fps · {s['duracion']:.2f} s · {s['mb']} MB · audio {'sí' if s['audio'] else 'NO'}")
-    if (s["ancho"], s["alto"]) != (1080, 1920):
-        fallos.append(f"no es 1080x1920 ({s['ancho']}x{s['alto']})")
+    enc = mp4.resolve().parent.parent / "encargo.json"
+    formato = (json.loads(enc.read_text(encoding="utf-8")).get("formato") if enc.is_file() else None) or "vertical"
+    quiere = (1920, 1080) if formato == "horizontal" else (1080, 1920)
+    if (s["ancho"], s["alto"]) != quiere:
+        fallos.append(f"no es {quiere[0]}x{quiere[1]} ({s['ancho']}x{s['alto']}), y es {formato}")
     if abs(s["fps"] - 30) > 0.01:
         fallos.append(f"no va a 30 fps ({s['fps']})")
     # el tope del vídeo (encargo.json, dos carpetas más arriba de renders/<máster>.mp4): pasarlo es un fallo, no un aviso
@@ -143,8 +146,8 @@ def qa(mp4: Path) -> int:
         fallos.append(f"dura {s['duracion']:.2f} s y su tope es {float(tope):g} s")
     elif minimo and s["duracion"] < float(minimo):        # uno de más de un minuto (TikTok) que no llega no cobra
         fallos.append(f"dura {s['duracion']:.2f} s y su mínimo es {float(minimo):g} s"
-                      + (" (para monetizar en TikTok tiene que pasar del minuto)" if float(minimo) > 60 else ""))
-    elif not 45 <= s["duracion"] <= 75:
+                      + (" (para monetizar en TikTok tiene que pasar del minuto)" if 60 < float(minimo) < 120 else ""))
+    elif not minimo and not 45 <= s["duracion"] <= 75:
         avisos.append(f"dura {s['duracion']:.1f} s: el formato va de {float(minimo or 55):g} a " + (f"{float(tope):g}" if tope else "67"))
     # negro: el 99,5 % de los píxeles por debajo del 6 % de luz. Con el 98 % de siempre, un viaje por el espacio con sus
     # estrellas (opus-espacio, 20-11-2026) salía como fotograma negro y costó un render de repuesto; uno que no se pintó
@@ -196,6 +199,8 @@ def qa(mp4: Path) -> int:
 
 # de 5 a 8 en cada una (el dueño, 09-12-2026: «al menos 5»), con #Shorts y #Reels donde tocan
 PLATAFORMAS = {"YouTube Shorts": (5, 8, "#shorts"), "TikTok": (5, 8, None), "Facebook Reels": (5, 8, "#reels")}
+# horizontal y largo (YouTube normal y Facebook): sin #Shorts, con capítulos
+PLATAFORMAS_H = {"YouTube": (5, 8, None), "Facebook": (5, 8, None)}
 
 
 def _plano(t: str) -> str:
@@ -203,6 +208,34 @@ def _plano(t: str) -> str:
     import unicodedata
     t = unicodedata.normalize("NFKD", t.lower())
     return re.sub(r"[^a-z]", "", "".join(c for c in t if not unicodedata.combining(c)))
+
+
+def _capitulos(lineas: list[str], dura: float) -> list[str]:
+    """Los capítulos de un vídeo largo de YouTube, con sus reglas para que YouTube los enseñe: el primero en 0:00, al menos
+    tres, en orden, y cada uno de 10 s como mínimo."""
+    i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":") in ("capítulos", "capitulos", "chapters")), None)
+    if i is None:
+        return ["falta el apartado «Capítulos:» (vídeo horizontal: 0:00 Título, uno por línea)"]
+    marcas = []
+    for x in lineas[i + 1:]:
+        m = re.match(r"^\s*(\d+):(\d{2})\s+\S", x)
+        if not m:
+            if x.strip():
+                break
+            if marcas:
+                break
+            continue
+        marcas.append(int(m.group(1)) * 60 + int(m.group(2)))
+    f = []
+    if len(marcas) < 3:
+        f.append(f"{len(marcas)} capítulos: YouTube pide al menos tres")
+    if marcas and marcas[0] != 0:
+        f.append("el primer capítulo tiene que empezar en 0:00")
+    if any(b - a < 10 for a, b in zip(marcas, marcas[1:])):
+        f.append("hay capítulos de menos de 10 s o desordenados")
+    if marcas and marcas[-1] >= dura:
+        f.append("un capítulo empieza después del final del vídeo")
+    return f
 
 
 def comprueba_descripcion(video: Path) -> int:
@@ -225,7 +258,12 @@ def comprueba_descripcion(video: Path) -> int:
     e = json.loads(encargo.read_text(encoding="utf-8")) if encargo.is_file() else {}
     ajenos = {_plano(re.sub(r"\d+$", "", h)) for h in re.findall(r"@([A-Za-z0-9_.]{3,})", " ".join(str(e.get(k) or "") for k in ("idea", "nicho")))}
     ajenos.discard("")
-    for nombre, (minimo, maximo, fijo) in PLATAFORMAS.items():
+    horizontal = e.get("formato") == "horizontal"
+    if horizontal:
+        fallos += _capitulos(lineas, float(e.get("duracion_max") or 600))
+        if "#shorts" in texto.lower():
+            fallos.append("es horizontal (YouTube normal): sin #Shorts")
+    for nombre, (minimo, maximo, fijo) in (PLATAFORMAS_H if horizontal else PLATAFORMAS).items():
         i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":") == nombre.lower()), None)
         if i is None:
             fallos.append(f"falta el apartado «{nombre}:»")
@@ -274,7 +312,8 @@ def comprueba_descripcion(video: Path) -> int:
     if fallos:
         print("✗ descripcion.txt no pasa:\n  " + "\n  ".join(fallos))
         return 1
-    print(f"✓ descripcion.txt: {len(titulos)} títulos, hashtags de YouTube, TikTok y Facebook, y los créditos")
+    print(f"✓ descripcion.txt: {len(titulos)} títulos, hashtags de " + ("YouTube y Facebook, capítulos" if horizontal else "YouTube, TikTok y Facebook")
+          + " y los créditos")
     return 0
 
 

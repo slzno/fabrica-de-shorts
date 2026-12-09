@@ -3,6 +3,7 @@
     python fabrica.py nuevo <nombre> --idioma es-ES|es-MX|en --nicho "<de qué>" [--idea "<la idea>"] [--fuente <url o fichero>]
                                      [--duracion 58|62|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
                                      [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
+                                     [--formato vertical|horizontal]   9:16 (por defecto) o 16:9; horizontal con --duracion 180 o 240
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
         el vídeo entero (subagentes incluidos) se hace con él, y quien lo retome sigue con el mismo
     python fabrica.py producir <nombre> [--modelo <el del encargo>] [--esfuerzo medium] [--cuenta <carpeta>] [--max-min 300]
@@ -128,14 +129,18 @@ def nuevo() -> int:
                # rapido (por defecto, el dueño, 05-12-2026: «esto debe ser veloz»): menos platós y planos, piezas del kit, un
                # crítico y sin previa; completo: el procedimiento entero. Lo lee la skill (su sección «El modo rápido»)
                "modo": _arg("--modo", os.environ.get("FABRICA_MODO", "rapido")) or "rapido",
+               # vertical (9:16, 1080x1920: Shorts, TikTok, Reels) u horizontal (16:9, 1920x1080: YouTube normal, de 3-4 min)
+               "formato": _arg("--formato", "vertical") or "vertical",
                "creado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     if encargo["modelo"] not in MODELOS:
         sys.exit(f"--modelo: {', '.join(MODELOS)}")
     if encargo["modo"] not in ("rapido", "completo"):
         sys.exit("--modo: rapido o completo")
-    if encargo["duracion_max"] and not 30 <= encargo["duracion_min"] < encargo["duracion_max"] <= 180:
+    if encargo["formato"] not in FORMATOS:
+        sys.exit(f"--formato: {' o '.join(FORMATOS)}")
+    if encargo["duracion_max"] and not 30 <= encargo["duracion_min"] < encargo["duracion_max"] <= 300:
         sys.exit(f"--duracion: el mínimo ({encargo['duracion_min']:g} s) tiene que quedar por debajo del tope "
-                 f"({encargo['duracion_max']:g} s), y los dos entre 30 y 180 s")
+                 f"({encargo['duracion_max']:g} s), y los dos entre 30 y 300 s")
     video.mkdir(parents=True, exist_ok=True)
     (video / "encargo.json").write_text(json.dumps(encargo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not _monta_escena(video):
@@ -160,6 +165,18 @@ def _monta_escena(video: Path) -> bool:
             shutil.copytree(MOTOR / c, escena / "motor" / c, dirs_exist_ok=True)
     if (video / "voz" / "palabras.json").is_file():
         shutil.copyfile(video / "voz" / "palabras.json", escena / "palabras.json")
+    # el tamaño del cuadro, el del formato del encargo (la plantilla es vertical)
+    try:
+        formato = json.loads((video / "encargo.json").read_text(encoding="utf-8")).get("formato") or "vertical"
+    except (OSError, ValueError):
+        formato = "vertical"
+    w, h = FORMATOS.get(formato, FORMATOS["vertical"])
+    indice = escena / "index.html"
+    html = indice.read_text(encoding="utf-8")
+    html = re.sub(r'data-width="\d+"', f'data-width="{w}"', html)
+    html = re.sub(r'data-height="\d+"', f'data-height="{h}"', html)
+    html = re.sub(r'(<meta name="viewport" content=")[^"]*(")', rf"\g<1>width={w}, height={h}\g<2>", html)
+    indice.write_text(html, encoding="utf-8")
     return True
 
 
@@ -229,12 +246,17 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
 HISTORIAS = RAIZ / "historias.jsonl"     # las historias ya contadas en esta fábrica: no se repite ninguna
 
 
+FORMATOS = {"vertical": (1080, 1920), "horizontal": (1920, 1080)}     # 9:16 (Shorts, TikTok, Reels) y 16:9 (YouTube)
+
+
 def duraciones(objetivo: float) -> tuple[float, float]:
     """(mínimo, tope) de un vídeo según la duración pedida. Hasta 59 s, de 55 a 59,5: corto en todas las plataformas (el
     dueño, 19-11-2026). Más de 59, para monetizar en TikTok (su programa de creadores solo paga los vídeos de más de un
     minuto; el dueño, 05-12-2026): de 61 s (un segundo de margen sobre el minuto) a la duración pedida más 1,5."""
     if objetivo <= 59:
         return 55.0, 59.5
+    if objetivo >= 120:                  # un vídeo largo (horizontal, para YouTube): diez segundos arriba o abajo
+        return float(objetivo - 10), float(objetivo + 10)
     return 61.0, round(max(objetivo, 61.5) + 1.5, 1)
 
 
@@ -298,10 +320,12 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         f" (`{e['idioma']}`), del nicho «{e['nicho'] or 'libre'}»."
         + ((lambda p: f" **Dura entre {float(e.get('duracion_min') or 55):g} y {e['duracion_max']:g} s**"
                      + (" (más de un minuto: es para monetizar en TikTok, y un segundo menos lo deja fuera)"
-                        if float(e.get("duracion_min") or 55) > 60 else "")
+                        if 60 < float(e.get("duracion_min") or 55) < 120 else "")
                      + f": el guion, **de {p[0]} a {p[1]} palabras** (apunta a unas {p[2]}; esto manda sobre las cifras "
                      "de la skill y la biblia, que son para 58 s), y `voz.py` lo comprueba.")(palabras_para(e))
            if e.get("duracion_max") else "")
+        + (" **Es horizontal (16:9, 1920×1080) y largo, para YouTube**: sigue la sección «Horizontal y largo» de la skill, que"
+           " manda sobre lo demás donde no coincidan." if e.get("formato") == "horizontal" else "")
         + (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho.")
         + (f" La fuente de partida: {e['fuente_url']}." if e["fuente_url"] else "")
         + (f" La fuente de partida está en `{rel}/{e['fuente_fichero']}`." if e["fuente_fichero"] else ""),
