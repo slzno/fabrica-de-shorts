@@ -15,6 +15,18 @@ const S = {
   ideaSeq: 1, pensando: {}, relojIdeas: null,
   ideasHechas: [], indic: {}, lateralPrimera: true, dir: null,
 };
+// el prompt maestro (el dueño, 09-12-2026): la plantilla de una idea, con el tema por rellenar; lo demás lo pone la fábrica
+const TEMA_HUECO = "<el nicho o el tema: «guerras navales», «trucos de casinos», «Japón raro», o una idea concreta>";
+const PLANTILLA = `TEMA: ${TEMA_HUECO}
+TIPO (opcional): raro | tu | engaño | porque   (si no lo pones, la fábrica elige el que toca)
+
+Quiero una fábula como las de los mejores shorts de historias animadas:
+- Un mecanismo REAL y poco conocido (física, psicología, una ley, un truco), comprobado.
+- La historia, inventada alrededor: sin nombres propios ni años en la voz ("él", "un rey", "un pueblo").
+- Una primera frase que se entienda sola y suene absurda.
+- Al menos dos aprietos antes del giro, con frases de los personajes que tengan chiste.
+- El final, cortado en seco sobre el golpe, sin moraleja ni despedida.
+- Nada de otro canal: ni historias, ni frases, ni nombres.`;
 const EJEMPLOS = ["Una historia curiosa de la Segunda Guerra Mundial", "El chaval que se coló en la red de la NASA",
   "El atraco más absurdo de la historia", "Un error de imprenta que hizo millonario a alguien",
   "La jugada que parecía trampa y ganó un mundial", "El invento que nació de una apuesta de bar"];
@@ -493,6 +505,14 @@ function pintaCompositor() {
     if (t.dataset.nicho != null) { $(".menu-nichos", t.closest(".campo-idea")) ? cierraNichos() : abreNichos(+t.dataset.nicho, t); }
     else if (t.dataset.nop) eligeNicho(+t.dataset.ni, t.dataset.nop);
     else if (t.dataset.genidea != null) generaIdea(+t.dataset.genidea);
+    else if (t.dataset.plantilla != null) {                // el prompt maestro, con el tema seleccionado para escribir encima
+      const i = +t.dataset.plantilla, ta = $(`textarea[data-i="${i}"]`);
+      const antes = (b.ideas[i] || "").trim();
+      b.ideas[i] = antes && !antes.startsWith("TEMA:") ? PLANTILLA.replace(TEMA_HUECO, antes) : PLANTILLA;
+      ta.value = b.ideas[i]; ajustaAlto(ta); $("#pista" + i).innerHTML = pistaIdea(ta.value); actualizaEstimacion();
+      const k = ta.value.indexOf(TEMA_HUECO);
+      ta.focus(); if (k >= 0) ta.setSelectionRange(k, k + TEMA_HUECO.length); else ta.setSelectionRange(6, ta.value.indexOf("\n"));
+    }
     else if (t.id === "otraIdea") { b.ideas.push(""); b.nichos.push("sorpresa"); b.ids.push(++S.ideaSeq); repinta(); $(`textarea[data-i="${b.ideas.length - 1}"]`).focus(); }
     else if (t.dataset.q) { const q = +t.dataset.q; delete S.pensando[b.ids[q]]; b.ideas.splice(q, 1); b.nichos.splice(q, 1); b.ids.splice(q, 1); repinta(); }
     else if (t.id === "idiomaBtn") { $(".menu-idiomas") ? cierraIdiomas() : abreIdiomas(); }
@@ -529,6 +549,7 @@ function htmlIdea(t, i) {
       <div class="velo-idea" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="barra-idea">
         <button type="button" class="nicho-btn" data-nicho="${i}" aria-haspopup="listbox" aria-expanded="false" title="Nicho"><span class="em">${n.emoji}</span><span class="nom">${esc(n.nombre)}</span>${ico("abajo")}</button>
+        <button type="button" class="plantilla-btn" data-plantilla="${i}" title="Pone el prompt maestro: solo rellenas el tema" ${p ? "disabled" : ""}>${ico("libro")}<span>Plantilla</span></button>
         <button type="button" class="genera-idea" data-genidea="${i}" ${p ? "disabled" : ""}>${p ? htmlPensando(p) : `${ico("chispa")}<span>Generar idea</span>`}</button>
       </div></div>
     ${S.borrador.ideas.length > 1 ? `<button class="btn fant peq quita" data-q="${i}" aria-label="Quitar esta idea">${ico("x")}</button>` : ""}
