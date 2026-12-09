@@ -509,7 +509,7 @@ montarla con `python herramientas/recopilar.py montar <nombre>`, que graba las v
 - Todo en el idioma de la recopilación, con el mismo tono del narrador de las historias.
 - **Los puentes no destripan** la historia que viene: la anuncian («Pero lo de este ingeniero fue todavía más raro»).
 - `montar` pone **los capítulos solo** (uno por historia, con su segundo) y los créditos de música y efectos de todas.
-- Mírala en su hoja (los títulos de los intermedios se leen, nada en negro) y pasa `hoja.py qa` y `hoja.py descripcion`.
+- Mírala en su hoja (los intermedios van **sin letras encima**: solo la imagen y la voz; nada en negro) y pasa `hoja.py qa` y `hoja.py descripcion`.
 - Y **su miniatura**: la sección «La miniatura de un largo».
 
 ## Una versión en otro idioma (encargo con `version_de`)

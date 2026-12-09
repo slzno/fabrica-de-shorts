@@ -432,7 +432,7 @@ def _carta_recopilacion(video: Path) -> str:
         f"3. `python herramientas/recopilar.py montar {e['nombre']}`: graba las voces de la presentación, los intermedios y el "
         "cierre, los monta con las historias y deja el máster y la descripción (con los capítulos y los créditos).",
         f"4. Mírala: `python herramientas/hoja.py {rel}/renders/{e['nombre']}.mp4 --fps 0.5 -o {rel}/renders/hojas` (los "
-        f"intermedios se leen, nada en negro), `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` y "
+        f"intermedios van sin letras encima, nada en negro), `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` y "
         f"`python herramientas/hoja.py descripcion {rel}` (tienen que pasar). Si cambias un texto, vuelve a `montar`.",
         "5. **La miniatura**, tres variantes (la sección «La miniatura de un largo» de la skill): fotos limpias de las "
         f"historias con `python herramientas/miniatura.py foto {e['nombre']} --de <historia> --at …`, `{rel}/miniatura.json` y "

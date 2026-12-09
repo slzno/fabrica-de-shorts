@@ -153,15 +153,16 @@ def _hoja(v: Path, hechas: list[Path]) -> Path:
     return destino
 
 
-def foto(nombre: str, tiempos: str, de: str | None = None) -> list[Path]:
-    """Fotos de la escena sin subtítulos: una copia de la escena con `subtitulos: false`, pintada con fotos.py."""
+def foto(nombre: str, tiempos: str, de: str | None = None, carpeta: str = "miniatura") -> list[Path]:
+    """Fotos de la escena sin subtítulos: una copia de la escena con `subtitulos: false`, pintada con fotos.py.
+    (`carpeta`: dónde va la copia dentro del vídeo; recopilar.py usa «fondos» para los de sus intermedios.)"""
     import re
     import shutil
     v = VIDEOS / nombre
     origen = VIDEOS / (de or nombre) / "escena"
     if not (origen / "index.html").is_file():
         raise Falla(f"{de or nombre} no tiene escena")
-    copia = v / "miniatura" / (de or nombre)
+    copia = v / carpeta / (de or nombre)
     if copia.exists():
         shutil.rmtree(copia)
     shutil.copytree(origen, copia, ignore=shutil.ignore_patterns("fotos", "renders", "node_modules"))

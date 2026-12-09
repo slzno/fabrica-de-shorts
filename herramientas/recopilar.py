@@ -7,9 +7,9 @@
                                                      presentación, los intermedios y el cierre, monta y deja el máster y
                                                      la descripción (--sin-voz: silencio en su lugar, para probar)
 
-El vídeo: la presentación (sobre la primera imagen de la primera historia, con el título de la recopilación), la historia 1,
-un intermedio antes de cada historia siguiente (sobre su primera imagen, con «2 · su título» y una frase puente narrada) y el
-cierre (sobre la última imagen de la última). Cada historia es su copia en 16:9 (`<vídeo>-h`, o la de su versión en el
+El vídeo: la presentación (sobre la primera imagen de la primera historia), la historia 1, un intermedio antes de cada
+historia siguiente (sobre su primera imagen, con una frase puente narrada) y el cierre (sobre la última imagen de la
+última). Sin rótulos encima: lo dice la voz, y los títulos van en los capítulos. Cada historia es su copia en 16:9 (`<vídeo>-h`, o la de su versión en el
 idioma de la recopilación, `<vídeo>-en-h`): `faltan` dice cuáles no están, y el panel las encarga solo.
 
 `recopilacion.json` (lo escribe el agente, en el idioma de la recopilación):
@@ -138,8 +138,14 @@ def _ff(*args) -> None:
         raise Falla("ffmpeg: " + r.stderr.strip()[-500:])
 
 
-def _voz(texto: str, idioma: str, destino: Path, sin_voz: bool) -> int:
-    """La frase narrada, en la voz de la casa de ese idioma, nivelada a −16 LUFS. Devuelve los caracteres (lo que cuesta)."""
+def _voz(texto: str, idioma: str, destino: Path, sin_voz: bool, guarda: Path | None = None) -> int:
+    """La frase narrada, en la voz de la casa de ese idioma, nivelada a −16 LUFS. Devuelve los caracteres (lo que cuesta).
+    Con `guarda` (la carpeta voces/ de la recopilación), una frase ya grabada con el mismo texto no se vuelve a pagar."""
+    import hashlib
+    hecha = guarda / (hashlib.sha1(f"{idioma}|{texto}".encode()).hexdigest()[:16] + ".wav") if guarda and not sin_voz else None
+    if hecha and hecha.is_file():
+        shutil.copy2(hecha, destino)
+        return 0
     if sin_voz:
         _ff("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{max(2.5, len(texto.split()) / 3.0):.2f}", destino)
         return 0
@@ -152,20 +158,57 @@ def _voz(texto: str, idioma: str, destino: Path, sin_voz: bool) -> int:
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5,aresample=48000",
         "-ac", "2", destino)
     cruda.unlink(missing_ok=True)
+    if hecha:
+        hecha.parent.mkdir(exist_ok=True)
+        shutil.copy2(destino, hecha)
     return len(texto)
 
 
-def _fotograma(video: Path, t: float, destino: Path) -> None:
-    _ff("-ss", f"{max(0.0, t):.2f}", "-i", video, "-frames:v", "1", "-vf", f"scale={W}:{H}", destino)
+def _fotograma(video: Path, t: float, destino: Path, sin_subtitulo: bool = False) -> None:
+    """Un fotograma del máster. Con `sin_subtitulo`, solo la parte de arriba (los subtítulos van al 85 % de la altura),
+    ampliada al tamaño entero: lo que queda debajo del 76 % no sale."""
+    recorte = f"crop=iw*0.76:ih*0.76:(iw-ow)/2:0," if sin_subtitulo else ""
+    _ff("-ss", f"{max(0.0, t):.2f}", "-i", video, "-frames:v", "1", "-vf", f"{recorte}scale={W}:{H}", destino)
+
+
+def _fondos(v: Path, ps: list[str], tmp: Path) -> dict:
+    """Los fondos de la presentación, los intermedios y el cierre, sin subtítulos: fotos limpias de la escena de cada
+    historia (miniatura.py foto, con `subtitulos: false`) al empezar y, de la última, al acabar. La narración empieza en el
+    primer fotograma y no hay hueco sin subtítulo en el máster; si la escena no se puede pintar, el fotograma del máster
+    recortado por arriba. Devuelve {(pieza, "ini"|"fin"): imagen}."""
+    import miniatura
+    fondos = {}
+    for n, p in enumerate(ps):
+        fin = round(_dura(_master(p)) - 0.15, 2)
+        tiempos = ["0.05"] + ([f"{fin}"] if n == len(ps) - 1 else [])
+        try:
+            hechas = miniatura.foto(v.name, ",".join(tiempos), de=p, carpeta="fondos")
+            fondos[(p, "ini")] = hechas[0]
+            if len(tiempos) > 1:
+                fondos[(p, "fin")] = hechas[-1]
+        except Exception as ex:                          # sin escena o sin navegador: el máster, recortado
+            print(f"  (fondo de {p} desde el máster: {str(ex)[:120]})")
+        for clave, t in (("ini", 0.02), ("fin", fin)):
+            if (p, clave) not in fondos and (clave == "ini" or n == len(ps) - 1):
+                f = tmp / f"fondo-{n}-{clave}.png"
+                _fotograma(_master(p), t, f, sin_subtitulo=True)
+                fondos[(p, clave)] = f
+    return fondos
+
+
+def _a_tamano(imagen: Path, destino: Path) -> Path:
+    _ff("-i", imagen, "-frames:v", "1", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", destino)
+    return destino
 
 
 def _tramo(fondo: Path, voz: Path, lineas: list[tuple[str, int]], destino: Path, tmp: Path, desenfoque: int = 0) -> float:
-    """Un tramo de presentación, intermedio o cierre: la imagen con un acercamiento lento y oscurecida, el texto grande
-    centrado (blanco con borde negro, como los subtítulos) y la voz; entra y sale con un fundido corto."""
+    """Un tramo de presentación, intermedio o cierre: la imagen con un acercamiento lento y la voz; entra y sale con un
+    fundido corto. **Sin letras encima** (el dueño, 09-12-2026: los rótulos grandes le dan un aspecto feo): `lineas` va
+    vacío y lo que se cuenta lo dice la voz; los títulos de cada historia van en los capítulos de la descripción."""
     dura = round(max(3.0, _dura(voz) + 0.7), 2)
     marcos = int(dura * FPS)
     filtros = [f"scale={int(W * 1.1)}:{int(H * 1.1)},zoompan=z='min(zoom+0.0006,1.1)':d={marcos}:s={W}x{H}:fps={FPS}",
-               "eq=brightness=-0.16:saturation=1.1"] + ([f"gblur=sigma={desenfoque}"] if desenfoque else [])
+               "eq=brightness=-0.16:saturation=1.1" if lineas else "eq=saturation=1.05"] + ([f"gblur=sigma={desenfoque}"] if desenfoque else [])
     lineas = _encaja(lineas)
     alto = sum(t for _, t in lineas) + 30 * (len(lineas) - 1)
     y = (H - alto) // 2
@@ -241,31 +284,28 @@ def montar(nombre: str, sin_voz: bool = False) -> dict:
         inicios: list[float] = []                       # cuándo empieza el capítulo de cada historia
         reloj = 0.0
         # la presentación, sobre la primera imagen de la primera historia
-        f = tmp / "f0.png"
-        _fotograma(_master(ps[0]), 0.02, f)      # antes de la primera palabra: sin subtítulo
-        caracteres += _voz(rec["presentacion"], e["idioma"], tmp / "v0.wav", sin_voz)
-        d = _tramo(f, tmp / "v0.wav", [(rec["titulos"][0], 96), (f"1 · {titulos[0]}", 58)], tmp / "t0.mp4", tmp)
+        fondos = _fondos(v, ps, tmp)
+        f = _a_tamano(fondos[(ps[0], "ini")], tmp / "f0.png")
+        caracteres += _voz(rec["presentacion"], e["idioma"], tmp / "v0.wav", sin_voz, v / "voces")
+        d = _tramo(f, tmp / "v0.wav", [], tmp / "t0.mp4", tmp)
         trozos.append(tmp / "t0.mp4")
         inicios.append(0.0)
         reloj += d
         for n, p in enumerate(ps):
             if n > 0:                                   # el intermedio, sobre la primera imagen de la historia que viene
-                f = tmp / f"f{n}.png"
-                _fotograma(_master(p), 0.02, f)
-                caracteres += _voz(rec["puentes"][n - 1], e["idioma"], tmp / f"v{n}.wav", sin_voz)
+                f = _a_tamano(fondos[(p, "ini")], tmp / f"f{n}.png")
+                caracteres += _voz(rec["puentes"][n - 1], e["idioma"], tmp / f"v{n}.wav", sin_voz, v / "voces")
                 inicios.append(reloj)
-                d = _tramo(f, tmp / f"v{n}.wav", [(f"{n + 1} · {titulos[n]}", 84)], tmp / f"t{n}.mp4", tmp)
+                d = _tramo(f, tmp / f"v{n}.wav", [], tmp / f"t{n}.mp4", tmp)
                 trozos.append(tmp / f"t{n}.mp4")
                 reloj += d
             trozos.append(_master(p))
             reloj += _dura(_master(p))
         # el cierre, sobre la última imagen de la última historia
-        f = tmp / "fz.png"
-        _fotograma(_master(ps[-1]), _dura(_master(ps[-1])) - 0.1, f)   # tras la última palabra
-        caracteres += _voz(rec["cierre"], e["idioma"], tmp / "vz.wav", sin_voz)
+        f = _a_tamano(fondos[(ps[-1], "fin")], tmp / "fz.png")
+        caracteres += _voz(rec["cierre"], e["idioma"], tmp / "vz.wav", sin_voz, v / "voces")
         trozos.append(tmp / "tz.mp4")
-        # (desenfocado: el último fotograma aún lleva el último subtítulo del short)
-        reloj += _tramo(f, tmp / "vz.wav", [(rec["titulos"][0], 90)], tmp / "tz.mp4", tmp, desenfoque=14)
+        reloj += _tramo(f, tmp / "vz.wav", [], tmp / "tz.mp4", tmp)
         # todo junto, con la misma imagen y el mismo sonido para todos los trozos
         entradas, filtros = [], []
         for i, tr in enumerate(trozos):
