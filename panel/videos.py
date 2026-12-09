@@ -78,6 +78,7 @@ SIN_CUPO = re.compile(r"out of (extra )?usage|usage credit|usage limit|reached y
 TONOS = {  # estado -> (texto, tono) ; tono: run, done, review, warn, err, idle, queue
     "borrador": ("Sin empezar", "idle"),
     "en_cola": ("En cola", "queue"),
+    "preparando": ("Preparando sus historias", "queue"),     # una recopilación esperando sus copias en 16:9
     "trabajando": ("Trabajando", "run"),
     "atascado": ("Sin avances", "warn"),
     "voz": ("Grabando la voz", "run"),
@@ -92,6 +93,7 @@ TONOS = {  # estado -> (texto, tono) ; tono: run, done, review, warn, err, idle,
 ACCIONES = {
     "borrador": ["generar_guion", "generar_todo", "borrar"],
     "en_cola": ["quitar_cola"],
+    "preparando": ["borrar"],
     "trabajando": ["detener"],
     "atascado": ["detener", "reanudar"],
     "voz": [],
@@ -101,7 +103,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["version", "camara", "duplicar", "borrar"],
+    "terminado": ["version", "horizontal", "camara", "duplicar", "borrar"],
 }
 
 
@@ -117,6 +119,21 @@ def _version_de(v: Path, e: dict) -> tuple[str, str | None]:
     corto = "en" if (e.get("idioma") or "").split("-")[0] == "es" else "es"
     nombre = f"{v.name[:47 - len(corto)].rstrip('-')}-{corto}"
     return corto.upper(), (nombre if (v.parent / nombre / "encargo.json").is_file() else None)
+
+
+def _accion_vale(a: str, v: Path, e: dict) -> bool:
+    """Las acciones que no valen en todos los vídeos terminados: «Versión en otro idioma» solo en un original sin ella;
+    «Pasar a 16:9» solo en un vertical (original o versión) sin su copia; «Renderizar de nuevo» y las demás, no en una
+    recopilación (que se monta de sus historias)."""
+    recop = e.get("tipo") == "recopilacion"
+    if a == "version":
+        return not recop and not e.get("version_de") and not e.get("horizontal_de") and not _version_de(v, e)[1]
+    if a == "horizontal":
+        return (not recop and (e.get("formato") or "vertical") == "vertical"
+                and not (v.parent / f"{v.name[:46].rstrip('-')}-h" / "encargo.json").is_file())
+    if a in ("camara", "duplicar"):
+        return not recop
+    return True
 
 
 def _rapido(v: Path) -> bool:
@@ -742,6 +759,10 @@ class Estados:
                 except Exception as e:                       # un vídeo roto no tumba el panel
                     salida.append({"nombre": v.name, "titulo": v.name, "estado": "error", "estado_txt": "No se puede leer",
                                    "tono": "err", "error": str(e)[:200], "creado": mtime(v), "acciones": ["borrar"]})
+        # los shorts originales que ya entraron en una recopilación (para el aviso «tienes 4 sin recopilar»)
+        usados = {p for x in salida if x.get("clase") == "recopilacion" for p in x.get("partes") or []}
+        for x in salida:
+            x["recopilado"] = x["nombre"] in usados
         salida.sort(key=lambda x: (x.get("orden", 9), -(x.get("actividad") or x.get("creado") or 0)))
         return salida
 
@@ -790,9 +811,12 @@ class Estados:
             "modelo": modelo, "modelo_txt": (MODELOS.get(modelo) or {}).get("nombre", modelo),
             "creado": _creado(e, v), "estado": estado, "estado_txt": texto, "tono": tono,
             # «Versión en inglés/español»: solo en un original terminado que aún no la tiene (una versión no se versiona)
-            "acciones": [a for a in ACCIONES.get(estado, []) if a != "version" or (not e.get("version_de")
-                                                                                   and not _version_de(v, e)[1])],
+            "acciones": [a for a in ACCIONES.get(estado, []) if _accion_vale(a, v, e)],
             "version_idioma": _version_de(v, e)[0], "version_de": e.get("version_de") or "",
+            # qué es: un short original, su versión, su copia en 16:9 o una recopilación (y si ya entró en una)
+            "clase": ("recopilacion" if e.get("tipo") == "recopilacion" else "horizontal" if e.get("horizontal_de")
+                      else "version" if e.get("version_de") else "original"),
+            "formato": e.get("formato") or "vertical", "partes": e.get("partes") or [],
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],
@@ -843,6 +867,8 @@ class Estados:
             return "voz"
         if te == "en_cola":
             return "en_cola"
+        if te == "preparando":
+            return "preparando"
         abierta = ses["abierta"] is not None
         # Si lo lanzó el panel, se sabe su proceso: trabaja si y solo si sigue vivo. Si se lanzó desde fuera (una consola),
         # no hay proceso que mirar y se deduce del registro: una sesión abierta que escribe hace poco está trabajando.

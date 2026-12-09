@@ -259,9 +259,10 @@ def comprueba_descripcion(video: Path) -> int:
     ajenos = {_plano(re.sub(r"\d+$", "", h)) for h in re.findall(r"@([A-Za-z0-9_.]{3,})", " ".join(str(e.get(k) or "") for k in ("idea", "nicho")))}
     ajenos.discard("")
     horizontal = e.get("formato") == "horizontal"
-    if horizontal:
+    if horizontal and float(e.get("duracion_max") or 0) >= 120:     # los capítulos, en los largos (una copia de un short, no)
         fallos += _capitulos(lineas, float(e.get("duracion_max") or 600))
-        if "#shorts" in texto.lower():
+    if horizontal:
+        if "#shorts" in texto.lower():        # (es horizontal: YouTube normal)
             fallos.append("es horizontal (YouTube normal): sin #Shorts")
     for nombre, (minimo, maximo, fijo) in (PLATAFORMAS_H if horizontal else PLATAFORMAS).items():
         i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":") == nombre.lower()), None)

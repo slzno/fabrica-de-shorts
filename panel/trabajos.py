@@ -14,6 +14,7 @@ import os
 import re
 import secrets
 import shutil
+import sys
 import subprocess
 import threading
 import time
@@ -309,6 +310,53 @@ class Trabajos:
         self._aviso(n, "Aplica tu cambio" if pedido else "Empieza " + ("el guion" if hasta == 3 else "el vídeo"), "run")
         return pid
 
+    # -- las recopilaciones: varios shorts en 16:9, encadenados (herramientas/recopilar.py) --
+    def recopilacion(self, partes: list[str], idioma: str) -> str:
+        """Crea la recopilación y la deja «preparando»: el bucle encarga lo que falte a sus historias (la versión en su
+        idioma y la copia en 16:9), y cuando no falta nada, la pone en cola."""
+        partes = [p for p in partes if re.fullmatch(r"[a-z0-9-]+", p or "")]
+        r = corre([PYTHON, RAIZ / "fabrica.py", "recopilacion", *partes, "--idioma", idioma or "en"], timeout=120)
+        nombre = ((r.stdout or "").strip().splitlines() or [""])[0].strip()
+        if r.returncode != 0 or not (VIDEOS / nombre / "encargo.json").is_file():
+            raise ErrorTrabajo("No se pudo crear la recopilación: " + ((r.stderr or "") + (r.stdout or "")).strip()[-300:])
+        self._pon(nombre, estado="preparando", motivo="Preparando sus historias en 16:9…", creado=time.time())
+        self._aviso(nombre, "Recopilación creada: preparando sus historias", "run")
+        return nombre
+
+    def _prepara_recopilaciones(self) -> None:
+        """En cada vuelta del bucle: a cada recopilación «preparando», lo siguiente que le falta. Una versión o una copia
+        se crean y se ponen en cola una sola vez; mientras se hacen, se espera."""
+        pendientes = [n for n, t in self.d.items() if t.get("estado") == "preparando"]
+        if not pendientes:
+            return
+        sys.path.insert(0, str(HERRAMIENTAS))
+        import recopilar
+        for n in pendientes:
+            try:
+                falta = recopilar.faltan(lee_json(VIDEOS / n / "encargo.json", {}) or {})
+            except Exception as e:                        # (una historia borrada, un encargo roto)
+                self._pon(n, estado="fin", motivo=f"No se puede preparar: {e}"[:200])
+                continue
+            if not falta:
+                self._pon(n, motivo=None)
+                self.encola(n, 8)
+                continue
+            for x in falta:
+                if x["existe"]:
+                    t = self.d.get(x["falta"]) or {}
+                    if t.get("estado") in (None, "fin", "detenido") and not t.get("pid"):
+                        if t.get("estado") is None:      # creada desde fuera y sin encargar
+                            self.encola(x["falta"], 8)
+                    continue
+                orden = ["version", x["de"], "--idioma", x["idioma"]] if x["orden"] == "version" else ["horizontal", x["de"]]
+                r = corre([PYTHON, RAIZ / "fabrica.py", *orden], timeout=180)
+                nuevo = ((r.stdout or "").strip().splitlines() or [""])[0].strip()
+                if r.returncode == 0 and (VIDEOS / nuevo / "encargo.json").is_file():
+                    self.encola(nuevo, 8)
+                else:
+                    self._pon(n, motivo=f"No se pudo preparar {x['falta']}: " + ((r.stdout or "") + (r.stderr or "")).strip()[-160:])
+            self._pon(n, motivo=f"Preparando sus historias: faltan {len(falta)}")
+
     def bucle(self) -> None:
         def gira():
             while True:
@@ -320,6 +368,10 @@ class Trabajos:
         threading.Thread(target=gira, name="trabajos", daemon=True).start()
 
     def paso(self) -> None:
+        try:
+            self._prepara_recopilaciones()
+        except Exception as e:
+            print("recopilaciones:", e)
         with self._cerrojo:
             # los que han acabado
             for n, t in list(self.d.items()):
@@ -539,6 +591,14 @@ class Trabajos:
             return {"ok": True, "borrado": True}
         elif que == "camara":
             self.feedback(n, TEXTO_CAMARA)
+        elif que == "horizontal":                       # la copia en 16:9, con repaso de encuadres (herramientas/version.py)
+            r = corre([PYTHON, RAIZ / "fabrica.py", "horizontal", n], timeout=180)
+            primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()
+            if r.returncode != 0 or not (VIDEOS / primera / "encargo.json").is_file():
+                raise ErrorTrabajo("No se pudo crear la copia en 16:9: " + ((r.stderr or "") + (r.stdout or "")).strip()[-300:])
+            self.encola(primera, 8)
+            self._aviso(primera, "Copia en 16:9 en cola", "run")
+            return {"ok": True, "nuevo": primera}
         elif que == "version":                          # la versión en el otro idioma (herramientas/version.py)
             r = corre([PYTHON, RAIZ / "fabrica.py", "version", n], timeout=180)
             primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()

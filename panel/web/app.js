@@ -421,13 +421,14 @@ function vistaEstudio() {
 function vistaVideos() {
   $("#vista").className = "app ancho videos";
   $("#vista").innerHTML = `<section>
-      <div class="barra-lista"><h1 class="grande">Tus vídeos</h1><div class="filtros" id="filtros" role="tablist"></div><a class="btn prim peq nuevo-video" href="#/">${ico("mas")}Nuevo vídeo</a></div>
+      <div class="barra-lista"><h1 class="grande">Tus vídeos</h1><div class="filtros" id="filtros" role="tablist"></div><button class="btn peq" id="nuevaRecop">${ico("film")}Nueva recopilación</button><a class="btn prim peq nuevo-video" href="#/">${ico("mas")}Nuevo vídeo</a></div>
       <div class="lista" id="lista"></div>
     </section>`;
   S.listaPrimera = true;
   pintaFiltros(); pintaLista();
   S.listaPrimera = false;
   $(".nuevo-video").onclick = () => { S.enfocaIdea = true; };          // al Estudio, con el cursor ya en la caja de la idea
+  $("#nuevaRecop").onclick = abreRecopilacion;
 }
 
 function faltan() {
@@ -766,10 +767,60 @@ function pintaAvisos() {
     && (!b.reinicio || b.reinicio * 1000 > Date.now()));
   if (lleno) a.push(["amar", "alerta", `${lleno.clave === "fable" ? "Fable" : "Cupo semanal"} al <b>${pct(lleno.pct)}</b> · vuelve ${cuando(lleno.reinicio)}`, ""]);
   if (v?.aviso) a.push(["rojo", "gpu", `Poco saldo en Vast.ai: <b>${usd(v.saldo)}</b>.`, `<a class="btn peq" href="https://cloud.vast.ai/billing/" target="_blank" rel="noopener">Recargar ${ico("externo")}</a>`]);
+  // cada 4 shorts nuevos, una recopilación (el dueño, 09-12-2026): se avisa y se elige, no se hace sola
+  const sueltos = recopilables().filter((x) => !x.recopilado).length;
+  if (sueltos >= 4) a.push(["azul", "film", `Tienes <b>${sueltos} shorts</b> sin recopilar: con 3 o 4 sale un vídeo largo en 16:9 para YouTube.`,
+    `<button class="btn peq" data-acc="recopilar">Hacer recopilación</button>`]);
   el.innerHTML = a.map(([t, i, txt, acc]) => `<div class="aviso ${t}">${ico(i)}<div>${txt}</div>${acc ? `<div class="acc">${acc}</div>` : ""}</div>`).join("");
   el.onclick = (e) => {
     const b = e.target.closest("[data-acc]"); if (!b) return;
     if (b.dataset.acc === "conectar") abreBienvenida(f[0] === "Claude" ? 1 : f[0] === "Cartesia" ? 2 : 3);
+    if (b.dataset.acc === "recopilar") abreRecopilacion();
+  };
+}
+
+// --- las recopilaciones: 3 o 4 shorts terminados, en 16:9, en un vídeo largo (herramientas/recopilar.py) ---
+function recopilables() {
+  return (S.videos || []).filter((x) => x.clase === "original" && x.estado === "terminado" && (x.formato || "vertical") === "vertical");
+}
+function abreRecopilacion() {
+  const lista = recopilables();
+  const elegidos = [];
+  const c = document.createElement("div");
+  c.className = "bienvenida pregunta";
+  const fila = (x) => `<label class="ajuste-rev" style="display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer">
+      <input type="checkbox" data-n="${esc(x.nombre)}"><span class="chip peq">${esc(x.idioma_txt || "")}</span>
+      <span style="flex:1">${esc(x.titulo)}</span>${x.recopilado ? `<span class="chip peq">ya en una</span>` : ""}<b class="num" data-orden="${esc(x.nombre)}"></b></label>`;
+  c.innerHTML = `<div class="tarjeta pad" role="dialog" aria-modal="true" style="max-width:640px;width:100%">
+      <h3 style="margin:0 0 6px;font:900 19px var(--display)">Nueva recopilación</h3>
+      <p class="muted" style="margin:0 0 12px">Marca 3 o 4 shorts, en el orden en que quieres que salgan. Se pasan a 16:9 (y, si hace falta, al idioma), y se encadenan con una presentación, un intermedio antes de cada historia y un cierre.</p>
+      <div style="max-height:46vh;overflow:auto;margin:0 0 12px">${lista.length ? lista.map(fila).join("") : `<p class="muted">Todavía no hay shorts terminados.</p>`}</div>
+      <div class="campo" style="margin:0 0 14px"><label for="recIdioma">Idioma</label><select class="entrada" id="recIdioma">
+        <option value="en">Inglés · YouTube</option><option value="es">Español</option></select></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center"><span class="muted" id="recCuenta">0 elegidos</span>
+      <button class="btn fant" data-r="0">Cancelar</button><button class="btn prim" data-r="1" disabled>Crear recopilación</button></div></div>`;
+  document.body.append(c);
+  const pinta = () => {
+    $$("[data-orden]", c).forEach((x) => { const i = elegidos.indexOf(x.dataset.orden); x.textContent = i >= 0 ? i + 1 : ""; });
+    $("#recCuenta", c).textContent = `${elegidos.length} elegidos`;
+    $('[data-r="1"]', c).disabled = elegidos.length < 3 || elegidos.length > 4;
+  };
+  c.onchange = (e) => {
+    const n = e.target.dataset?.n; if (!n) return;
+    if (e.target.checked) { if (elegidos.length >= 4) { e.target.checked = false; return tostada("Como mucho 4", "warn"); } elegidos.push(n); }
+    else elegidos.splice(elegidos.indexOf(n), 1);
+    pinta();
+  };
+  c.onclick = async (e) => {
+    const b = e.target.closest("[data-r]");
+    if (!b && e.target !== c) return;
+    if (!b || b.dataset.r === "0") return c.remove();
+    b.disabled = true; b.innerHTML = `<span class="giro"></span>Creando…`;
+    try {
+      const r = await api("/api/recopilacion", { partes: elegidos, idioma: $("#recIdioma", c).value });
+      c.remove(); tostada("Recopilación creada: preparando sus historias", "run");
+      await refresca(); if (r.nuevo) location.hash = "#/v/" + r.nuevo;
+    } catch (err) { tostada(err.message, "err"); b.disabled = false; b.textContent = "Crear recopilación"; }
   };
 }
 
@@ -1082,16 +1133,17 @@ async function accion(n, a, boton) {
       `La misma imagen, cámara, música y efectos, con la voz y los subtítulos en ${en ? "inglés (para YouTube)" : "español (para TikTok y Facebook)"}. Sale como un vídeo aparte con el mismo número. Unos 10 minutos, algo de cupo de Claude y los caracteres de la voz.`,
       en ? "Hacer la versión en inglés" : "Hacer la versión en español"))) return;
   }
+  if (a === "horizontal" && !(await pregunta("¿Pasar a 16:9?", "Se hace una copia en horizontal (1920×1080) con la misma historia, voz y sonido; Claude repasa los encuadres para aprovechar el ancho y se vuelve a renderizar. Sale como vídeo aparte con el mismo número. Unos 10 minutos y algo de cupo de Claude.", "Pasar a 16:9"))) return;
   if (a === "camara" && !(await pregunta("¿Rehacer la cámara?", "Se rehace solo la cámara de cada acto con el estilo nuevo (nunca quieta, grúas, planos detalle) y se vuelve a renderizar. Guion, voz, platós y sonido se quedan. Unos 10-20 minutos y algo de cupo de Claude; el vídeo de ahora se guarda como «anterior».", "Rehacer la cámara"))) return;
   const antes = boton?.innerHTML;
   if (boton) { boton.disabled = true; boton.innerHTML = `<span class="giro"></span>`; }
   try {
     const r = await api(`/api/videos/${n}/accion`, { accion: a });
     const textos = { generar_guion: "En cola", generar_todo: "En cola", generar_video: "¡A por el vídeo!",
-      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola" };
+      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola" };
     tostada(textos[a] || "Hecho", a === "detener" || a === "borrar" ? "idle" : "run");
     if (a === "borrar") cierraDetalle();
-    if ((a === "duplicar" || a === "version") && r.nuevo) location.hash = "#/v/" + r.nuevo;
+    if ((a === "duplicar" || a === "version" || a === "horizontal") && r.nuevo) location.hash = "#/v/" + r.nuevo;
     await refresca();
     if (S.abierto === n) cargaDetalle(false);
   } catch (e) {
@@ -1355,7 +1407,8 @@ function pintaEstadoGrande(d) {
     const m = { generar_guion: ["Generar guion y voz", "chispa", "prim"], generar_todo: ["Todo seguido", "rayo", ""], generar_video: ["Generar vídeo", "film", "prim"],
       reanudar: [d.estado === "sin_cupo" ? "Reintentar ahora" : "Reanudar", "play", "prim"], detener: ["Detener", "stop", "peligro"], quitar_cola: ["Sacar de la cola", "x", ""],
       borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""],
-      version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""] }[a];
+      version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""],
+      horizontal: ["Pasar a 16:9", "film", ""] }[a];
     return m ? `<button class="btn peq ${m[2]}" data-a="${a}" title="${m[0]}">${ico(m[1])}<span>${m[0]}</span></button>` : "";
   }).join(""));
 }

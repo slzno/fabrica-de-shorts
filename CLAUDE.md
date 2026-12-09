@@ -41,6 +41,12 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 - **Lo que se construye se guarda y se reutiliza** (el dueño, 09-12-2026): al terminar cada vídeo, `fabrica.py` guarda sus
   platós y objetos en `libreria/` (con su foto y su ficha), y al planear se busca ahí antes de construir uno nuevo. Un
   plató usado y mejorado vuelve como versión nueva de su ficha. La librería va en el repositorio: se sube a GitHub.
+- **Copias en 16:9 y recopilaciones** (el dueño, 09-12-2026): un short terminado se pasa a horizontal sin rehacerlo
+  (`fabrica.py horizontal`, el botón «Pasar a 16:9»: misma escena y voz, con repaso de encuadres), y con 3 o 4 se hace una
+  recopilación larga para YouTube (`fabrica.py recopilacion`, «Nueva recopilación» en el panel: `herramientas/recopilar.py`
+  monta la presentación, los intermedios y el cierre, y los capítulos). El panel avisa cada 4 shorts sin recopilar y encarga
+  solo lo que les falte. En `publicar/`, la copia lleva el número de su original con « (16x9)» y las recopilaciones su serie
+  (`R001 - …`). Ni las copias ni las recopilaciones cuentan como historias nuevas.
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

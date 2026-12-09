@@ -84,7 +84,15 @@ def limpio(t: str) -> str:
 
 def numero(nombre: str, d: dict) -> int:
     e = _encargo(nombre)
-    base = e.get("version_de") or nombre
+    if e.get("tipo") == "recopilacion":                  # las recopilaciones, su propia serie: R001, R002…
+        d.setdefault("recopilaciones", {})
+        if nombre not in d["recopilaciones"]:
+            d["recopilaciones"][nombre] = d.setdefault("siguiente_r", 1)
+            d["siguiente_r"] += 1
+        return d["recopilaciones"][nombre]
+    sys.path.insert(0, str(AQUI))
+    import version
+    base = version.base_de(nombre)                       # una versión, una copia en 16:9 o las dos: el número del original
     if base not in d["videos"]:
         d["videos"][base] = d["siguiente"]
         d["siguiente"] += 1
@@ -101,10 +109,12 @@ def _descripcion_comun(n: int, d: dict) -> None:
         f = VIDEOS / nombre / "renders" / "descripcion.txt"
         if not f.is_file():
             continue
-        idioma = _encargo(nombre)["idioma"]
+        enc = _encargo(nombre)
+        idioma = enc["idioma"]
         base = idioma.split("-")[0]
+        plataforma = "YouTube y Facebook (16:9)" if enc.get("formato") == "horizontal" else PLATAFORMA.get(base, "otras plataformas")
         texto = f.read_text(encoding="utf-8").strip()
-        partes.append(f"===== {idioma.upper()} · {PLATAFORMA.get(base, 'otras plataformas')} · {d['ficheros'].get(nombre, '')}"
+        partes.append(f"===== {idioma.upper()} · {plataforma} · {d['ficheros'].get(nombre, '')}"
                       f" =====\n\n{texto}\n")
         lineas = texto.splitlines()
         i = next((k for k, x in enumerate(lineas) if x.strip().lower().startswith(("etiquetas", "tags"))), None)
@@ -125,7 +135,11 @@ def publica(nombre: str) -> str:
     PUBLICAR.mkdir(exist_ok=True)
     d = _lee()
     n = numero(nombre, d)
-    fichero = f"{n:03d} - {limpio(titulo(nombre))}.mp4"
+    e = _encargo(nombre)
+    if e.get("tipo") == "recopilacion":
+        fichero = f"R{n:03d} - {limpio(titulo(nombre))}.mp4"
+    else:
+        fichero = f"{n:03d} - {limpio(titulo(nombre))}" + (" (16x9)" if e.get("formato") == "horizontal" else "") + ".mp4"
     viejo = d["ficheros"].get(nombre)
     if viejo and viejo != fichero:
         (PUBLICAR / viejo).unlink(missing_ok=True)
@@ -136,7 +150,10 @@ def publica(nombre: str) -> str:
     shutil.copy2(master, PUBLICAR / fichero)
     d["ficheros"][nombre] = fichero
     _guarda(d)
-    _descripcion_comun(n, d)
+    if e.get("tipo") == "recopilacion":
+        shutil.copy2(v / "renders" / "descripcion.txt", PUBLICAR / f"R{n:03d} - descripcion.txt")
+    else:
+        _descripcion_comun(n, d)
     return fichero
 
 
@@ -153,8 +170,9 @@ def main() -> int:
         return 0
     if a[0] == "todos":
         hechos = [p.name for p in VIDEOS.iterdir() if (p / "renders" / f"{p.name}.mp4").is_file()] if VIDEOS.is_dir() else []
-        # primero los originales, por orden de terminación; después sus versiones (que heredan el número)
-        orden = sorted(hechos, key=lambda x: (bool(_encargo(x).get("version_de")),
+        # primero los originales, por orden de terminación; después sus versiones y copias (que heredan el número)
+        orden = sorted(hechos, key=lambda x: (bool(_encargo(x).get("version_de") or _encargo(x).get("horizontal_de")
+                                                   or _encargo(x).get("tipo") == "recopilacion"),
                                               (VIDEOS / x / "renders" / f"{x}.mp4").stat().st_mtime))
         for nombre in orden:
             print(publica(nombre))

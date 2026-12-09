@@ -5,6 +5,8 @@ con otra voz y otros subtítulos (el dueño, 09-12-2026: el inglés para YouTube
                                                       defecto: inglés si el original es español, español latino si no)
     python version.py tiempos <versión>               recoloca cada tiempo atado a una palabra en las palabras de la voz nueva
     python version.py idioma <vídeo>                  el idioma que le tocaría a su versión
+    python version.py horizontal <vídeo>              crea videos/<vídeo>-h/, su copia en 16:9 (misma escena, voz y sonido)
+    python version.py base <vídeo>                    el original del que sale (el que lleva el número)
 
 Todo lo que acompaña a la voz está atado a una palabra (`'p46'`, `'p46f'`, `'p46+0.2'` en los actos y platós; `"palabra"`
 en sonido.json), y el guion va una frase por línea, con una palabra de la voz por cada palabra del guion. Así que, si la
@@ -140,6 +142,62 @@ def crear(nombre: str, idioma: str | None = None) -> Path:
     return v
 
 
+def base_de(nombre: str) -> str:
+    """El vídeo original del que sale este (una versión en otro idioma, una copia en 16:9, o las dos cosas): el que lleva
+    el número en publicar/."""
+    vistos = set()
+    while nombre not in vistos:
+        vistos.add(nombre)
+        try:
+            e = json.loads((VIDEOS / nombre / "encargo.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return nombre
+        siguiente = e.get("horizontal_de") or e.get("version_de")
+        if not siguiente:
+            return nombre
+        nombre = siguiente
+    return nombre
+
+
+def crear_horizontal(nombre: str) -> Path:
+    """La copia en 16:9 de un short terminado (el dueño, 09-12-2026: «Pasar a 16:9», con repaso): la misma escena, la misma
+    voz y el mismo sonido, renderizada a 1920x1080. El repaso de los encuadres lo hace el agente (su carta, fabrica.py)."""
+    o = VIDEOS / nombre
+    e = json.loads((o / "encargo.json").read_text(encoding="utf-8"))
+    if e.get("formato") == "horizontal" or e.get("horizontal_de"):
+        raise Falla(f"{nombre} ya es horizontal")
+    if e.get("tipo") == "recopilacion":
+        raise Falla(f"{nombre} es una recopilación")
+    if not (o / "renders" / f"{nombre}.mp4").is_file():
+        raise Falla(f"{nombre} no está terminado (no tiene máster)")
+    v = VIDEOS / f"{nombre[:46].rstrip('-')}-h"
+    if v.exists():
+        raise Falla(f"ya existe {v.name}")
+    v.mkdir(parents=True)
+
+    def ignora(_carpeta, nombres):
+        return [n for n in nombres if n in NO_COPIA]
+    for cosa in COPIA + ["guion.txt", "guion.md", "voz"]:
+        origen = o / cosa
+        if origen.is_dir():
+            shutil.copytree(origen, v / cosa, ignore=ignora)
+        elif origen.is_file():
+            shutil.copy2(origen, v / cosa)
+    (v / "original").mkdir()
+    if (o / "renders" / "descripcion.txt").is_file():
+        shutil.copy2(o / "renders" / "descripcion.txt", v / "original" / "descripcion.txt")
+    indice = v / "escena" / "index.html"
+    html = indice.read_text(encoding="utf-8")
+    html = re.sub(r'data-width="\d+"', 'data-width="1920"', html)
+    html = re.sub(r'data-height="\d+"', 'data-height="1080"', html)
+    html = re.sub(r'(<meta name="viewport" content=")[^"]*(")', r"\g<1>width=1920, height=1080\g<2>", html)
+    indice.write_text(html, encoding="utf-8")
+    encargo = {k: x for k, x in e.items() if k != "version_de"}
+    encargo |= {"nombre": v.name, "formato": "horizontal", "horizontal_de": nombre}
+    (v / "encargo.json").write_text(json.dumps(encargo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return v
+
+
 def tiempos(nombre: str) -> dict:
     v = VIDEOS / nombre
     org = v / "original"
@@ -188,7 +246,7 @@ def tiempos(nombre: str) -> dict:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ("crear", "tiempos", "idioma"):
+    if len(a) < 2 or a[0] not in ("crear", "tiempos", "idioma", "horizontal", "base"):
         print(__doc__)
         return 2
     a = [Path(x).name if i == 1 else x for i, x in enumerate(a)]      # «videos/x» o «x»
@@ -196,6 +254,11 @@ def main() -> int:
         if a[0] == "crear":
             v = crear(a[1], a[a.index("--idioma") + 1] if "--idioma" in a else None)
             print(f"{v.name}: creada la versión ({json.loads((v / 'encargo.json').read_text(encoding='utf-8'))['idioma']})")
+        elif a[0] == "horizontal":
+            v = crear_horizontal(a[1])
+            print(f"{v.name}: creada la copia en 16:9")
+        elif a[0] == "base":
+            print(base_de(a[1]))
         elif a[0] == "tiempos":
             r = tiempos(a[1])
             print(f"{a[1]}: {r['referencias']} tiempos recolocados en {r['ficheros']} ficheros y el sonido · la escena dura "

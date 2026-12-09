@@ -20,6 +20,12 @@
     python fabrica.py version <nombre> [--idioma en]
         crea videos/<nombre>-<idioma>/, la versión en otro idioma de un vídeo terminado (inglés si es español; español
         latino si no): misma imagen y sonido, otra voz y otros subtítulos. Se produce con `producir`/`lanzar` como cualquiera
+    python fabrica.py horizontal <nombre>
+        crea videos/<nombre>-h/, la copia en 16:9 de un short terminado (misma escena, voz y sonido; el agente repasa los
+        encuadres para el ancho). Se produce con `producir`/`lanzar`
+    python fabrica.py recopilacion <short1> <short2> <short3> [<short4>] [--idioma en]
+        crea una recopilación (un vídeo largo en 16:9 con esas historias, una presentación, intermedios y un cierre) y dice
+        qué les falta antes (su versión en ese idioma y su copia en 16:9). Se produce con `producir`/`lanzar` cuando no falta nada
     python fabrica.py estado
         los vídeos y en qué punto está cada uno
     python fabrica.py seguir <nombre>
@@ -288,8 +294,9 @@ def _historias(excepto: str = "") -> list[dict]:
     cambio = False
     for v in sorted(VIDEOS.iterdir()) if VIDEOS.is_dir() else []:
         try:                                   # una versión en otro idioma es la misma historia que su original
-            if json.loads((v / "encargo.json").read_text(encoding="utf-8")).get("version_de"):
-                continue
+            enc = json.loads((v / "encargo.json").read_text(encoding="utf-8"))
+            if enc.get("version_de") or enc.get("horizontal_de") or enc.get("tipo") == "recopilacion":
+                continue                       # (ni las copias en 16:9 ni las recopilaciones son historias nuevas)
         except (OSError, ValueError):
             pass
         inv, guion = v / "investigacion.md", v / "guion.txt"
@@ -364,6 +371,73 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]
     return "\n".join(lineas)
+
+
+def _carta_horizontal(video: Path) -> str:
+    """La carta de la copia en 16:9 de un short terminado (herramientas/version.py horizontal; el panel, «Pasar a 16:9»):
+    la misma escena, voz y sonido; solo se repasan los encuadres para el ancho."""
+    e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
+    rel = video.relative_to(RAIZ).as_posix()
+    return "\n".join([
+        "Eres la fábrica de shorts animados. Nadie va a contestarte: decides tú.",
+        "",
+        f"Tu encargo es la **copia en 16:9 (1920×1080)** del vídeo terminado `videos/{e['horizontal_de']}/`, en `{rel}/`: la "
+        "misma escena, la misma voz y el mismo sonido, ya copiados y con la escena ya en 1920×1080. El motor reencuadra solo "
+        "los encuadres automáticos; tú **repasas los planos para el ancho**. No toques la historia, la voz ni el sonido. "
+        "Carga la skill `short-animado` y lee su sección «Una copia en 16:9».",
+        "",
+        f"1. `python herramientas/fotos.py {rel} --tiempos` y `python herramientas/fotos.py {rel} --planos --nombre todos`: "
+        "mira la hoja plano a plano. Busca **lados vacíos o sin terminar** (en vertical no se veían), el sujeto **pequeño o "
+        "descentrado**, alguien **cortado**, algo importante en la franja de los subtítulos (del 78 al 92 % de la altura).",
+        "2. Arréglalo en su acto (la cámara: `lado`, `plano`, `desplaza`, `focal`, dos personajes enfrentados a los lados) y, "
+        "si a un plató le faltan los lados, **complétalo** con piezas del kit o de la librería (`python herramientas/libreria.py "
+        "buscar ... --objetos`): ese plató vuelve mejorado a la librería. Comprueba lo tocado con una hoja de su tramo.",
+        f"3. `python herramientas/fotos.py {rel} --comprobar`, `python herramientas/manos.py render {rel}`, "
+        f"`python herramientas/mezcla.py {rel}` y `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` (tiene que pasar).",
+        f"4. **La descripción**, la de `original/descripcion.txt` para YouTube normal y Facebook (sección «Una copia en 16:9» "
+        f"de la skill), y `python herramientas/hoja.py descripcion {rel}`.",
+        "5. Un `INFORME.md` corto: qué planos y platós tocaste y por qué.",
+        "",
+        "**Todo en primer plano** (`run_in_background: false`). Acabas cuando el máster pasa el control de calidad y la "
+        "descripción está comprobada.",
+    ])
+
+
+def _carta_recopilacion(video: Path) -> str:
+    """La carta de una recopilación (herramientas/recopilar.py; el panel, «Recopilación»): varios shorts ya hechos, en 16:9,
+    encadenados en un vídeo largo con presentación, intermedios y cierre."""
+    e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
+    rel = video.relative_to(RAIZ).as_posix()
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import recopilar
+    piezas = recopilar.piezas(e)
+    lista = []
+    for n, (p, pieza) in enumerate(zip(e["partes"], piezas), 1):
+        g = VIDEOS / pieza / "guion.txt"
+        gancho = next((x.strip() for x in g.read_text(encoding="utf-8").splitlines() if x.strip()), "") if g.is_file() else ""
+        lista.append(f"  {n}. `videos/{pieza}/` — «{gancho}»")
+    return "\n".join([
+        "Eres la fábrica de shorts animados. Nadie va a contestarte: decides tú.",
+        "",
+        f"Tu encargo es una **recopilación en {e['idioma_nombre']}** (`{e['idioma']}`), en `{rel}/`: estas {len(piezas)} "
+        "historias ya terminadas, en 16:9 y en este orden, encadenadas en un vídeo largo para YouTube, con una presentación, "
+        "un intermedio antes de cada historia y un cierre:",
+        *lista,
+        "",
+        "No rehagas ninguna historia. Carga la skill `short-animado` y lee su sección «Una recopilación».",
+        "",
+        "1. Lee de cada una su `guion.txt` y su `renders/descripcion.txt`.",
+        f"2. Escribe `{rel}/recopilacion.json` (en {e['idioma_nombre']}; la forma, en la skill): lo que las une, tres títulos, "
+        "la descripción, la presentación, los intermedios, el cierre, los hashtags de YouTube y de Facebook y las etiquetas.",
+        f"3. `python herramientas/recopilar.py montar {e['nombre']}`: graba las voces de la presentación, los intermedios y el "
+        "cierre, los monta con las historias y deja el máster y la descripción (con los capítulos y los créditos).",
+        f"4. Mírala: `python herramientas/hoja.py {rel}/renders/{e['nombre']}.mp4 --fps 0.5 -o {rel}/renders/hojas` (los "
+        f"intermedios se leen, nada en negro), `python herramientas/hoja.py qa {rel}/renders/{e['nombre']}.mp4` y "
+        f"`python herramientas/hoja.py descripcion {rel}` (tienen que pasar). Si cambias un texto, vuelve a `montar`.",
+        "5. Un `INFORME.md` corto.",
+        "",
+        "**Todo en primer plano** (`run_in_background: false`). Acabas cuando el máster y la descripción pasan sus comprobaciones.",
+    ])
 
 
 def _carta_version(video: Path) -> str:
@@ -729,8 +803,12 @@ def producir() -> int:
                               "en primer plano (`run_in_background: false`), y no termines hasta pasarla.")
             elif cambio:
                 p.stdin.write(_carta_cambio(video, cambio))
-            elif json.loads((video / "encargo.json").read_text(encoding="utf-8")).get("version_de") \
+            elif (enc := json.loads((video / "encargo.json").read_text(encoding="utf-8"))).get("tipo") == "recopilacion" \
                     and not (video / "renders" / f"{nombre}.mp4").exists():
+                p.stdin.write(_carta_recopilacion(video))
+            elif enc.get("horizontal_de") and not (video / "renders" / f"{nombre}.mp4").exists():
+                p.stdin.write(_carta_horizontal(video))
+            elif enc.get("version_de") and not (video / "renders" / f"{nombre}.mp4").exists():
                 p.stdin.write(_carta_version(video))
             else:
                 p.stdin.write(_carta(video, continuar, hasta))
@@ -920,6 +998,34 @@ def lanzar() -> int:
     return 0
 
 
+def horizontal() -> int:
+    """Crea la copia en 16:9 de un short terminado (herramientas/version.py horizontal); se produce con producir/lanzar."""
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import version as ver
+    try:
+        v = ver.crear_horizontal(_slug(sys.argv[2]))
+    except ver.Falla as e:
+        sys.exit(f"✗ {e}")
+    print(f"{v.name}\n  lo siguiente: python fabrica.py producir {v.name}")
+    return 0
+
+
+def recopilacion() -> int:
+    """Crea una recopilación con 3 o 4 shorts terminados (herramientas/recopilar.py crear) y dice qué les falta (su versión
+    en el idioma y su copia en 16:9), que se hacen antes; después se produce con producir/lanzar."""
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import recopilar
+    partes = [_slug(x) for x in sys.argv[2:] if not x.startswith("--") and x != _arg("--idioma")]
+    try:
+        v = recopilar.crear(partes, _arg("--idioma") or "en")
+    except recopilar.Falla as e:
+        sys.exit(f"✗ {e}")
+    print(v.name)
+    for x in recopilar.faltan(json.loads((v / "encargo.json").read_text(encoding="utf-8"))):
+        print(f"  falta: {x['falta']} ({x['orden']})")
+    return 0
+
+
 def version() -> int:
     """Crea la versión en otro idioma de un vídeo terminado (herramientas/version.py crear); se produce con
     `fabrica.py producir <nombre>-<idioma>` (o lanzar), que le da su carta de versión."""
@@ -935,8 +1041,9 @@ def version() -> int:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    ordenes = {"nuevo": nuevo, "producir": producir, "estado": estado, "seguir": seguir, "lanzar": lanzar, "version": version}
-    if len(sys.argv) < 2 or sys.argv[1] not in ordenes or (sys.argv[1] in ("nuevo", "producir", "seguir", "lanzar", "version") and len(sys.argv) < 3):
+    ordenes = {"nuevo": nuevo, "producir": producir, "estado": estado, "seguir": seguir, "lanzar": lanzar, "version": version,
+               "horizontal": horizontal, "recopilacion": recopilacion}
+    if len(sys.argv) < 2 or sys.argv[1] not in ordenes or (sys.argv[1] in ("nuevo", "producir", "seguir", "lanzar", "version", "horizontal", "recopilacion") and len(sys.argv) < 3):
         print(__doc__)
         return 2
     return ordenes[sys.argv[1]]()

@@ -445,6 +445,10 @@ class Panel(BaseHTTPRequestHandler):
             r = TRABAJOS.accion(m.group(1), str(d.get("accion") or ""))
             _CACHE_LISTA["t"] = 0
             return self.json(r)
+        if p == "/api/recopilacion":                      # varios shorts en 16:9 en un vídeo largo (herramientas/recopilar.py)
+            nombre = TRABAJOS.recopilacion([str(x) for x in (d.get("partes") or [])][:4], str(d.get("idioma") or "en"))
+            _CACHE_LISTA["t"] = 0
+            return self.json({"ok": True, "nuevo": nombre})
         m = re.fullmatch(r"/api/videos/([a-z0-9-]+)/feedback", p)
         if m:
             TRABAJOS.feedback(m.group(1), str(d.get("texto") or ""))

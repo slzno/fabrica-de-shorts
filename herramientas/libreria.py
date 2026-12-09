@@ -126,8 +126,10 @@ def _foto(escena: Path, plato: str, destino: Path) -> bool:
 def guardar(nombre: str) -> list[str]:
     v = VIDEOS / nombre
     e = json.loads((v / "encargo.json").read_text(encoding="utf-8"))
-    if e.get("version_de"):
-        return []                                    # una versión en otro idioma no hace platós nuevos
+    if e.get("version_de") or e.get("tipo") == "recopilacion":
+        return []                                    # una versión en otro idioma o una recopilación no hacen platós nuevos
+    # una copia en 16:9: lo que haya completado (los lados) mejora los platós de su original, con su misma ficha
+    sufijo = (e.get("horizontal_de") or nombre)[-4:]
     escena = v / "escena"
     titulo = next((x.strip() for x in (v / "guion.txt").read_text(encoding="utf-8").splitlines() if x.strip()), "") \
         if (v / "guion.txt").is_file() else ""
@@ -136,7 +138,7 @@ def guardar(nombre: str) -> list[str]:
     for js in sorted((escena / "platos").glob("*.js")):
         texto = js.read_text(encoding="utf-8")
         m = MARCA.search(texto)
-        pid = m.group(1) if m else f"{js.stem}-{nombre[-4:]}".lower()
+        pid = m.group(1) if m else f"{js.stem}-{sufijo}".lower()
         pid = re.sub(r"[^a-z0-9_-]+", "-", pid)
         carpeta = PLATOS / pid
         previa = json.loads((carpeta / "ficha.json").read_text(encoding="utf-8")) if (carpeta / "ficha.json").is_file() else None

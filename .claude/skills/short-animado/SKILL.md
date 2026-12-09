@@ -430,6 +430,47 @@ el resto de la skill, manda esto:
   <los créditos que puso la mezcla, sin tocar>
   ```
 
+## Una copia en 16:9 (encargo con `horizontal_de`)
+
+Un short terminado pasado a horizontal (el panel: «Pasar a 16:9»): la misma escena, la misma voz y el mismo sonido,
+renderizados a 1920×1080. No es un vídeo largo: dura lo que el short, sirve para YouTube normal y Facebook, y es la pieza
+con la que se hacen las recopilaciones. Tu trabajo es **el repaso de los encuadres para el ancho** (la carta trae los
+pasos):
+
+- En vertical, lo de los lados no se veía; en 16:9 se ve casi el triple de ancho. Busca en la hoja de todos los planos los
+  lados vacíos o sin terminar, el sujeto pequeño o descentrado, alguien cortado, algo importante en la franja de los
+  subtítulos (del 78 al 92 % de la altura). Arréglalo en la cámara de su acto (`lado`, `plano`, `desplaza`, `focal`: dos
+  personajes enfrentados a los lados funcionan mejor que uno en el centro).
+- Si a un plató le faltan los lados, complétalo (piezas del kit o de la librería): al acabar, ese plató vuelve a la
+  librería como versión mejorada de su ficha, más completo para todos.
+- No toques el guion, la voz, los tiempos ni el sonido.
+- **La descripción**: la del original (`original/descripcion.txt`) para YouTube normal y Facebook: los mismos títulos, la
+  misma descripción, «YouTube:» con 5 a 8 hashtags **sin #Shorts**, «Facebook:» con 5 a 8, las etiquetas y los créditos
+  (los pone la mezcla). Sin capítulos (es corto).
+
+## Una recopilación (encargo con `"tipo": "recopilacion"`)
+
+Tres o cuatro shorts ya terminados, en 16:9 y en el idioma de la recopilación, encadenados en un vídeo largo para YouTube
+(el panel: «Nueva recopilación»; el dueño, 09-12-2026). Las historias no se rehacen: el panel ya ha encargado lo que les
+faltaba (su versión en el idioma, su copia en 16:9). Lo tuyo es **lo que las une**: escribir `V/recopilacion.json` y
+montarla con `python herramientas/recopilar.py montar <nombre>`, que graba las voces, monta y escribe la descripción.
+
+```json
+{"tema": "lo que tienen en común",
+ "titulos": ["tres títulos de menos de 60 caracteres, que prometen lo que une a las historias"],
+ "descripcion": "dos líneas de gancho\n\ny un párrafo corto con lo que cuenta el vídeo, sin destripar los giros",
+ "presentacion": "1 o 2 frases (6-10 s): el gancho que une las historias, sin destripar ninguna",
+ "puentes": ["una frase (3-5 s) antes de la historia 2", "antes de la 3", "antes de la 4, si la hay"],
+ "cierre": "1 o 2 frases: el remate común y una pregunta para los comentarios (sin pedir suscripciones a gritos)",
+ "hashtags_youtube": "#… (de 5 a 8, sin #Shorts)", "hashtags_facebook": "#… (de 5 a 8)",
+ "etiquetas": "…, …, … (hasta 15)"}
+```
+
+- Todo en el idioma de la recopilación, con el mismo tono del narrador de las historias.
+- **Los puentes no destripan** la historia que viene: la anuncian («Pero lo de este ingeniero fue todavía más raro»).
+- `montar` pone **los capítulos solo** (uno por historia, con su segundo) y los créditos de música y efectos de todas.
+- Mírala en su hoja (los títulos de los intermedios se leen, nada en negro) y pasa `hoja.py qa` y `hoja.py descripcion`.
+
 ## Una versión en otro idioma (encargo con `version_de`)
 
 El dueño publica cada historia en dos idiomas: **el inglés en YouTube, el español en TikTok y Facebook** (09-12-2026). La
