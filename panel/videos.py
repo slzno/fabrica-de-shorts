@@ -1155,6 +1155,7 @@ class Estados:
             "verificacion": m.group(0).strip("#*- ")[:300] if m else "",
             "voz_info": lee_json(v / "voz" / "voz.json", {}) or {}, "criticas": criticas,
             "informe": texto("INFORME.md", 40000), "descripcion": texto("renders/descripcion.txt", 6000),
+            "plataformas": _plataformas(v),
             "archivos": archivos, "hojas": [f"/api/videos/{nombre}/archivo/hoja-{i}" for i in range(len(hojas))],
             "registro": prog["registro"][-300:],
             "fotos": [f"/api/videos/{nombre}/archivo/fotov?f={k}&t={int(t)}" for k, t in fotos_recientes(v)],
@@ -1163,6 +1164,16 @@ class Estados:
             "editable": r["estado"] in ("revision", "borrador", "detenido", "en_pausa", "error") and hitos[2] and not hitos[4],
         })
         return r
+
+
+def _plataformas(v: Path) -> list:
+    """Los textos para pegar en YouTube, TikTok y Facebook (herramientas/plataformas.py), para las pestañas del panel."""
+    try:
+        import plataformas
+        t = plataformas.textos(v)
+        return t["plataformas"] if t else []
+    except Exception:                                    # una descripción a medias no tumba el detalle
+        return []
 
 
 def _creado(e: dict, v: Path) -> float:

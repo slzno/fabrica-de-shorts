@@ -1535,10 +1535,40 @@ function pintaPanel(k) {
       enchufaGuion(d);
     } else actualizaGuion(d);
   } else if (k === "desc") {
-    if (pon(el, `<div class="sub-cab"><span class="faint">Títulos, descripción y créditos, para pegar al publicar</span><button class="btn peq" data-copiar="todo">${ico("copiar")}Copiar</button></div>
-      <div class="desc llena">${esc(d.descripcion || "")}</div>`)) el.onclick = (e) => { const cp = e.target.closest("[data-copiar]"); if (cp) copia(S.detalle.descripcion, cp); };
+    if (pon(el, htmlDescripcion(d))) el.onclick = (e) => {
+      const t = e.target.closest("[data-plat]");
+      if (t) { S.descPlat = t.dataset.plat; el._html = null; pintaPanel("desc"); return; }
+      const cp = e.target.closest("[data-copiar]"); if (!cp) return;
+      const p = (S.detalle.plataformas || []).find((x) => x.clave === S.descPlat);
+      const que = cp.dataset.copiar;
+      copia(que === "todo" ? S.detalle.descripcion : que === "titulo" ? p.titulo : que === "texto" ? p.texto : p.extra[+que].texto, cp);
+    };
   } else if (k === "feedback") pintaFeedback(el, d);
   else if (k === "informe") pon(el, `<div class="md">${md(d.informe)}</div>`);}
+// la descripción, en pestañas por plataforma (herramientas/plataformas.py): lo que se pega en cada una, con su botón de copiar
+const LOGO_PLAT = { youtube: "youtube", tiktok: "tiktok", facebook: "facebook" };
+function htmlDescripcion(d) {
+  const ps = d.plataformas || [];
+  if (!ps.some((p) => p.clave === S.descPlat) && S.descPlat !== "todo") S.descPlat = ps[0]?.clave || "todo";
+  const tabs = ps.map((p) => `<button data-plat="${p.clave}" class="${S.descPlat === p.clave ? "si" : ""}" role="tab" aria-selected="${S.descPlat === p.clave}">
+      <img class="logo-plat" src="/marcas/${LOGO_PLAT[p.clave]}.svg" alt="">${esc(p.nombre)}</button>`).join("")
+    + `<button data-plat="todo" class="${S.descPlat === "todo" ? "si" : ""}" role="tab">${ico("libro")}Todo</button>`;
+  const bloque = (nombre, texto, clave, extra = "") => `<div class="plat-bloque">
+      <div class="sub-cab"><b>${esc(nombre)}</b>${extra}<button class="btn peq" data-copiar="${clave}">${ico("copiar")}Copiar</button></div>
+      <div class="desc llena">${esc(texto)}</div></div>`;
+  const p = ps.find((x) => x.clave === S.descPlat);
+  let cuerpo;
+  if (!p) cuerpo = bloque("descripcion.txt, entero", d.descripcion || "", "todo");
+  else {
+    const n = [...p.texto].length, tope = p.tope;
+    const cuenta = tope ? `<span class="plat-cuenta ${n > tope ? "mal" : "bien"}" title="Caracteres, con los hashtags">${n}/${tope}</span>` : "";
+    cuerpo = (p.titulo ? bloque("Título", p.titulo, "titulo") : "")
+      + bloque(p.clave === "facebook" ? "Texto (lo que se ve sin «Ver más»)" : "Descripción", p.texto, "texto", cuenta)
+      + p.extra.map((x, i) => bloque(x.nombre, x.texto, String(i))).join("");
+  }
+  return `<div class="sub-cab"><div class="segm plat-tabs" role="tablist">${tabs}</div>
+      <span class="faint">Listo para pegar al publicar</span></div><div class="plat-cuerpo">${cuerpo}</div>`;
+}
 // cada paso con sus partes: lo hecho con lo que tardó, lo que hace ahora y lo que falta con lo que suele tardar
 function htmlProgreso(d) {
   const vivo = CORRIENDO.includes(d.estado);

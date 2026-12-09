@@ -341,6 +341,9 @@ TikTok:
 Facebook Reels:
 #Reels #… #…
 
+Facebook (200):
+<el texto de Facebook: gancho y hashtags, 200 caracteres como mucho contando los hashtags>
+
 Etiquetas (YouTube):
 …, …, … (hasta 15, separadas por comas)
 
@@ -368,10 +371,16 @@ así, que aquí nadie contesta:
 - **TikTok**: **de 5 a 8**: uno o dos del nicho amplio (`#curiosidades`, `#historia`, `#ciencia`…) y el resto concretos de
   esta historia (que alguien buscaría). Sin cadenas de diez.
 - **Facebook Reels**: `#Reels` y **de 4 a 7** del tema.
+- **«Facebook (200):»**, el texto que se pega en Facebook (el dueño, 09-12-2026): **200 caracteres como mucho, hashtags
+  incluidos**, que es lo que se ve sin «Ver más». Una o dos frases con el gancho (la burla y la pista del giro, sin
+  destriparlo; mejor si acaba en suspense o en pregunta) y, en otra línea, de 3 a 6 hashtags de los de Facebook (`#Reels`
+  primero en un vertical; en horizontal, sin él). Cuéntalo: `len()` del bloque entero. Los créditos no caben: el panel
+  los da aparte para el primer comentario.
 - Todos de verdad de esta historia, sin tildes ni espacios dentro (`#ingenieria`, no `#ingeniería`), y **nunca el nombre
   ni el usuario del canal de referencia ni de otro canal** (aunque el encargo lo nombre), ni marcas.
 
-Y compruébala: `python herramientas/hoja.py descripcion V` (tiene que pasar).
+Y compruébala: `python herramientas/hoja.py descripcion V` (tiene que pasar). Lo que se pega en cada plataforma sale de ella solo
+(`python herramientas/plataformas.py V`; el panel lo enseña en pestañas YouTube, TikTok y Facebook).
 
 **`V/INFORME.md`**, lo único que leerá quien lo encargó, además del vídeo:
 - La historia y el gancho elegidos, y por qué. Las fuentes.
@@ -424,6 +433,9 @@ el resto de la skill, manda esto:
   Facebook:
   #… (de 5 a 8)
 
+  Facebook (200):
+  <el texto de Facebook: gancho y hashtags, 200 caracteres como mucho contando los hashtags>
+
   Etiquetas (YouTube):
   …, …, … (hasta 15)
 
@@ -472,7 +484,8 @@ pasos):
   librería como versión mejorada de su ficha, más completo para todos.
 - No toques el guion, la voz, los tiempos ni el sonido.
 - **La descripción**: la del original (`original/descripcion.txt`) para YouTube normal y Facebook: los mismos títulos, la
-  misma descripción, «YouTube:» con 5 a 8 hashtags **sin #Shorts**, «Facebook:» con 5 a 8, las etiquetas y los créditos
+  misma descripción, «YouTube:» con 5 a 8 hashtags **sin #Shorts**, «Facebook:» con 5 a 8, «Facebook (200):» (sin
+  `#Reels`), las etiquetas y los créditos
   (los pone la mezcla). Sin capítulos (es corto).
 
 ## Una recopilación (encargo con `"tipo": "recopilacion"`)

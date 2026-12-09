@@ -8,7 +8,8 @@
       001 - The Round Ship the Ice Couldn't Crush.mp4          (la versión en inglés: YouTube)
       001 - El barco redondo que el hielo no pudo aplastar.mp4 (el original en español: TikTok y Facebook)
       001 - descripcion.txt                                    (los dos idiomas: títulos, descripción, hashtags,
-                                                                etiquetas de YouTube EN y ES, créditos)
+                                                                etiquetas de YouTube EN y ES, créditos, y el texto
+                                                                listo para pegar en YouTube, TikTok y Facebook)
 
 - **El número se da al terminar el máster**, no al crear el vídeo (los fallidos y borrados no dejan huecos), y nunca se
   repite: `numeros.json` (en la raíz, fuera del repositorio) solo crece, aunque se borren vídeos. Una versión en otro
@@ -31,6 +32,9 @@ RAIZ = AQUI.parent
 VIDEOS = RAIZ / "videos"
 PUBLICAR = RAIZ / "publicar"
 NUMEROS = RAIZ / "numeros.json"
+sys.path.insert(0, str(AQUI))
+import plataformas                                        # noqa: E402  los textos listos para pegar en cada plataforma
+
 PLATAFORMA = {"en": "YouTube Shorts", "es": "TikTok y Facebook Reels"}
 
 
@@ -116,6 +120,9 @@ def _descripcion_comun(n: int, d: dict) -> None:
         texto = f.read_text(encoding="utf-8").strip()
         partes.append(f"===== {idioma.upper()} · {plataforma} · {d['ficheros'].get(nombre, '')}"
                       f" =====\n\n{texto}\n")
+        pegar = plataformas.textos(VIDEOS / nombre)
+        if pegar:
+            partes.append(f"===== {idioma.upper()} · listo para pegar =====\n\n{plataformas.como_texto(pegar)}")
         lineas = texto.splitlines()
         i = next((k for k, x in enumerate(lineas) if x.strip().lower().startswith(("etiquetas", "tags"))), None)
         if i is not None:
@@ -156,7 +163,10 @@ def publica(nombre: str) -> str:
         if m.is_file():
             shutil.copy2(m, PUBLICAR / f"{serie} - miniatura {x}.jpg")
     if e.get("tipo") == "recopilacion":
-        shutil.copy2(v / "renders" / "descripcion.txt", PUBLICAR / f"R{n:03d} - descripcion.txt")
+        texto = (v / "renders" / "descripcion.txt").read_text(encoding="utf-8").strip()
+        pegar = plataformas.textos(v)
+        (PUBLICAR / f"R{n:03d} - descripcion.txt").write_text(
+            texto + ("\n\n===== Listo para pegar =====\n\n" + plataformas.como_texto(pegar) if pegar else "\n"), encoding="utf-8")
     else:
         _descripcion_comun(n, d)
     return fichero

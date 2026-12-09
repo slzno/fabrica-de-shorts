@@ -290,7 +290,19 @@ def comprueba_descripcion(video: Path) -> int:
             fallos.append(f"{nombre}: falta {fijo.replace('#s', '#S').replace('#r', '#R')}")
         if len({h.lower() for h in etiquetas}) < len(etiquetas):
             fallos.append(f"{nombre}: hay hashtags repetidos")
-    # las etiquetas de YouTube (yt-seo), si las hay: hasta 15, separadas por comas
+    # el texto de Facebook, de 200 caracteres como mucho con los hashtags (el dueño, 09-12-2026); las recopilaciones lo
+    # sacan solas del gancho (herramientas/plataformas.py)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import plataformas
+    fb = plataformas.lee(texto).get("facebook_corto", "").strip()
+    if not fb and e.get("tipo") != "recopilacion":
+        fallos.append("falta el apartado «Facebook (200):» (el texto para Facebook, 200 caracteres con los hashtags)")
+    elif fb:
+        if len(fb) > plataformas.FB_MAX:
+            fallos.append(f"«Facebook (200):» tiene {len(fb)} caracteres con los hashtags: {plataformas.FB_MAX} como mucho")
+        if not 3 <= len(plataformas._hashtags(fb)) <= 8:
+            fallos.append(f"«Facebook (200):» lleva {len(plataformas._hashtags(fb))} hashtags: de 3 a 8, dentro de los 200")
+        # las etiquetas de YouTube (yt-seo), si las hay: hasta 15, separadas por comas
     i = next((n for n, x in enumerate(lineas) if x.strip().lower().rstrip(":").startswith("etiquetas")), None)
     if i is not None:
         etq = [x.strip() for x in " ".join(l for l in lineas[i + 1:i + 4] if l.strip() and not re.match(r"^(Music|Sound|Música|Sonido): ", l)).split(",") if x.strip()]
