@@ -1,0 +1,39 @@
+{
+ "id": "invernadero-1f87",
+ "plato": "invernadero",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-1f87",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «invernadero»: el vivero del jardinero famoso. Césped con flores y una nave de cristal (x −4..4, z −7..3, cumbrera\na 5 m) con la puerta al frente (z = 3) y, dentro, filas de arbolitos altísimos y flaquísimos en macetas de barro a los\ndos lados de un pasillo central libre (x = 0). Planos 4 (fuera → dentro, `dia`), 12 y 13 (dentro, `atardecer`).\n\nPiezas con id: `nave` (partes hoja_izq / hoja_der: la puerta, abierta en reposo; `cierra(nave, k)` en\n../piezas/invernadero-nave.js), `flaco` (el arbolito que dobla el pájaro; partes planta / arriba / copa) y `pajaro`\n(oculto en reposo; partes alas / ala_cerca / ala_lejos; `bate(pajaro, t)` en ../piezas/invernadero-pajaro.js).",
+ "objetos": [
+  {
+   "nombre": "arbolito",
+   "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+  },
+  {
+   "nombre": "invernadero_nave",
+   "desc": "Nave de invernadero de cristal (8 × 10 m, paredes de 3 m, cumbrera a 5) con montantes blancos, zócalo de ladrillo, puerta de dos hojas al frente (+Z; partes.hoja_izq / hoja_der) y cartel sobre la puerta."
+  },
+  {
+   "nombre": "invernadero_pajaro",
+   "desc": "Pajarito redondo de 0,3 m (azul celeste, pecho amarillo, pico naranja) de perfil mirando a +X, con el origen en las patas. partes.alas (ala_cerca, ala_lejos) para batir."
+  },
+  {
+   "nombre": "invernadero_regadera",
+   "desc": "Regadera de jardín de 0,4 m con asa arriba y caño largo hacia +X rematado en alcachofa."
+  }
+ ],
+ "piezas": [
+  "arbolito.js",
+  "invernadero-nave.js",
+  "invernadero-pajaro.js",
+  "invernadero-regadera.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "de22497ee48b",
+ "fecha": "2026-12-09"
+}

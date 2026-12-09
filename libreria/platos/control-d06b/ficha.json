@@ -1,0 +1,49 @@
+{
+ "id": "control-d06b",
+ "plato": "control",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-d06b",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+ "idioma_video": "en",
+ "que_es": "Plató «control»: la sala de control de la misión en Houston, 1965 (planos 3 y 10). Luz interior_frio.\nLa cámara mira al fondo (−Z): pantallas grandes en la pared del fondo, dos filas de consolas que miran a cámara\n(la de atrás sobre una tarima), controladores detrás de la primera fila, y el jefe delante con su consola.",
+ "objetos": [
+  {
+   "nombre": "control-orbita",
+   "desc": "Pantalla grande de pared con la Tierra, un aro de órbita y dos puntos. Espalda en z = 0, base en y = 0."
+  },
+  {
+   "nombre": "control-combustible",
+   "desc": "Panel de pared «FUEL 58%» con barra de nivel (partes.nivel, scale.x = fracción de 58 %). Espalda en z = 0, base en y = 0."
+  },
+  {
+   "nombre": "control-consola",
+   "desc": "Consola de control de 1965 (1,8 × 0,9 m, 1,3 de alto) con pupitre inclinado, dos pantallitas, pilotos y un botón rojo grande (partes.boton). Mira a +Z."
+  },
+  {
+   "nombre": "espacio-nave",
+   "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+  },
+  {
+   "nombre": "espacio-tierra",
+   "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+  },
+  {
+   "nombre": "espacio-orbita",
+   "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+  },
+  {
+   "nombre": "espacio-embudo",
+   "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+  }
+ ],
+ "piezas": [
+  "control-piezas.js",
+  "espacio.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "a7673f5dc16c",
+ "fecha": "2026-12-09"
+}

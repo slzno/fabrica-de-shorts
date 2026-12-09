@@ -1,0 +1,39 @@
+{
+ "id": "plaza-1f87",
+ "plato": "plaza",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-1f87",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+ "idioma_video": "es-MX",
+ "que_es": "plaza — el concurso de viveros en la plaza del pueblo (planos 3, 9, 10 y 11).\nTarima con atril y pancarta al fondo-centro; exposición (dos arbolitos y la vara) a la izquierda; podio y puesto\nde vivero (con el cartel CERRADO) a la derecha; público a los dos lados; casas alrededor y banderines cruzados.",
+ "objetos": [
+  {
+   "nombre": "arbolito",
+   "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+  },
+  {
+   "nombre": "plaza_cerrado",
+   "desc": "Letrero de tablas con CERRADO (1,7 × 0,52 m) colgado de dos cordeles; origen en el centro del letrero, mira a +Z."
+  },
+  {
+   "nombre": "plaza_puesto",
+   "desc": "Puesto de vivero (2,6 × 1,3 m; alto 2,5): mostrador, toldo de rayas, rótulo y plantas en maceta. Se compra por +Z; el frente del toldo (faldón) en z = fondo/2 + 0,33, de y 1,76 a 2,0."
+  },
+  {
+   "nombre": "plaza_vara",
+   "desc": "Vara de medir de 4 m (rayas rojas y blancas cada 0,5 m) sobre una base de 0,36 m. partes.vara (pivote en la base)."
+  }
+ ],
+ "piezas": [
+  "arbolito.js",
+  "plaza-cerrado.js",
+  "plaza-puesto.js",
+  "plaza-vara.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "94d8ac02ef46",
+ "fecha": "2026-12-09"
+}

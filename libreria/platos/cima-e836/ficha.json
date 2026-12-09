@@ -1,0 +1,24 @@
+{
+ "id": "cima-e836",
+ "plato": "cima",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-e836",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+ "idioma_video": "es-MX",
+ "que_es": "La última duna, la más alta: una ladera enorme que sube hacia la derecha, con el sol rojo detrás.",
+ "objetos": [
+  {
+   "nombre": "camioneta",
+   "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+  }
+ ],
+ "piezas": [
+  "camioneta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "86add4ac3827",
+ "fecha": "2026-12-09"
+}

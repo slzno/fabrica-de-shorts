@@ -1,0 +1,32 @@
+{
+ "id": "laboratorio-f0f6",
+ "plato": "laboratorio",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-f0f6",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «laboratorio»: el laboratorio de fisiología donde miden a Bronce (planos 2, 6 y 10). Se mira desde +Z.",
+ "objetos": [
+  {
+   "nombre": "laboratorio_ecg",
+   "desc": "Monitor de pared con el electrocardiograma (pulso), calor y agua; barra de barrido que corre sola (partes.barrido) y piloto que late (partes.latido). Espalda en z = 0, base en y = 0."
+  },
+  {
+   "nombre": "laboratorio_cinta",
+   "desc": "Cinta de correr de laboratorio (2 × 0,8 m a lo largo de Z, frente con consola hacia −Z), barandillas y consola que emite."
+  },
+  {
+   "nombre": "laboratorio_soporte",
+   "desc": "Pie con ruedas y monitor pequeño de constantes (1,7 m), con cables que caen hacia +X. Pantalla a +Z."
+  }
+ ],
+ "piezas": [
+  "laboratorio-piezas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "c99300effd1f",
+ "fecha": "2026-12-09"
+}

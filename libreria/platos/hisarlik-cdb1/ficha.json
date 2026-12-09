@@ -1,0 +1,37 @@
+{
+ "id": "hisarlik-cdb1",
+ "plato": "hisarlik",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-cdb1",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+ "idioma_video": "es-MX",
+ "que_es": "Hisarlik (Turquía), 1871-1873: la colina partida por la zanja de Schliemann y el campamento de la excavación delante.",
+ "objetos": [
+  {
+   "nombre": "hisarlik-camara",
+   "desc": "Cámara de fotos de cajón con fuelle sobre trípode de madera (1,6 m), objetivo de latón hacia +Z, paño negro detrás y bandeja de magnesio (partes.fogonazo) en alto."
+  },
+  {
+   "nombre": "troya_capas",
+   "desc": "Colina en corte (ancho × alto × fondo; por defecto 24 × 13,5 × 16 m) con 9 capas de tierra de colores, muros de sillares asomando en cada una, ceniza negra entre capas y hierba arriba. La cara del corte mira a +Z. `zanja`: un canal de `anchoZanja` m a lo largo de Z en x = 0 que baja hasta el techo de la capa 2 (el fondo de la zanja en y = 2·alto/9). `oro`: tesoro que brilla en el fondo de la zanja (partes.oro). partes.brillo1..brillo9: marco que emite alrededor de cada capa en la cara del corte, OCULTOS en reposo (visible = true desde el plano). La capa 6 (Troya VI, la de Aquiles) va algo más roja."
+  },
+  {
+   "nombre": "troya_caballo",
+   "desc": "Caballo de madera de Troya sobre plataforma con 4 ruedas (unos 6 m de largo y 6 de alto). De perfil: la cabeza hacia +X, se ve de costado desde +Z."
+  },
+  {
+   "nombre": "troya_cesto",
+   "desc": "Cesto de ropa sucia gigante de mimbre (1,6 m de ancho, 1,5 de alto, 1 de fondo) ABIERTO por delante (+Z) para ver la ropa apilada en capas de colores: abajo lo viejo y gris, arriba una camiseta roja (partes.hoy)."
+  }
+ ],
+ "piezas": [
+  "hisarlik-camara.js",
+  "troya-piezas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "fd2ce87df270",
+ "fecha": "2026-12-09"
+}

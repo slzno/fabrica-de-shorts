@@ -1,0 +1,24 @@
+{
+ "id": "plaza-3e9a",
+ "plato": "plaza",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3e9a",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «plaza» (planos 2 y 3): la plaza en fiesta de un pueblo de montaña, de día.\nTarima al centro-fondo (tablero a y = 0,9) con la pancarta «¡UN SOLO PUENTE!» detrás; la gente delante, de espaldas,\nmirando a la tarima; a la derecha, donde acaba el adoquín, el camino de tierra que sale del pueblo con el cartel\nflecha «ADIÓS».",
+ "objetos": [
+  {
+   "nombre": "plaza_pancarta",
+   "desc": "Pancarta de fiesta de dos líneas (ancho × altoTela) entre dos mástiles de `alto` m; la tela cuelga con su borde de arriba a `alto` − 0,15. Mira a +Z."
+  }
+ ],
+ "piezas": [
+  "plaza-pancarta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "68139a4c9f9d",
+ "fecha": "2026-12-09"
+}

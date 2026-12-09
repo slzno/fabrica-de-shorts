@@ -1,0 +1,43 @@
+{
+ "id": "carrera-27d4",
+ "plato": "carrera",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-27d4",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «carrera»: la carrera de prueba en mar abierto (planos 8 y 9). Luz de día con el sol algo bajo y cálido.\nEl navío (id navio) corre hacia +X hacia la boya de meta (id boya); la sopera (id sopera) se bambolea más cerca.\nLa estela (id estela) va con el navío; la de la sopera (id estela_sopera), con la sopera: si los actos mueven un barco\nen X, que muevan su estela igual (misma x).",
+ "objetos": [
+  {
+   "nombre": "sopera",
+   "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+  },
+  {
+   "nombre": "navio",
+   "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+  },
+  {
+   "nombre": "carrera_boya",
+   "desc": "Boya de meta flotante (flotación y = 0): flotador rojo y blanco de 1,9 m de diámetro, mástil y bandera a cuadros arriba (~3 m). Se mece sola; partes.cuerpo y partes.bandera."
+  },
+  {
+   "nombre": "carrera_estela",
+   "desc": "Espuma blanca pegada al agua para un barco que avanza hacia +X: bigote de proa, espuma del costado y estela larga. Va con el barco (misma x, z)."
+  },
+  {
+   "nombre": "carrera_gaviota",
+   "desc": "Gaviota en vuelo (1,4 m de envergadura), tarjeta de cara a +Z que da vueltas alrededor de `en` y bate las alas."
+  }
+ ],
+ "piezas": [
+  "barcos.js",
+  "carrera-boya.js",
+  "carrera-estela.js",
+  "carrera-gaviota.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "f532e4a0874e",
+ "fecha": "2026-12-09"
+}

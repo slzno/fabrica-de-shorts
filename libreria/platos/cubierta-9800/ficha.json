@@ -1,0 +1,79 @@
+{
+ "id": "cubierta-9800",
+ "plato": "cubierta",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-9800",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+ "idioma_video": "es-MX",
+ "que_es": "cubierta: la cubierta de proa del barco del capitán (planos 1, 4, 7, 9, 16; luces dia, atardecer, noche, amanecer).\nCubierta de tablones a y = 0; la proa a +X (punta en x = 18); la borda por el fondo en z = -2,6; el agua en y = -2,4;\nel puente a la izquierda (su cara de proa en x = -3,6). El erizo en el centro, apuntando a +X.",
+ "objetos": [
+  {
+   "nombre": "cubierta_salvavidas",
+   "desc": "Salvavidas rojo y blanco de 0,75 m colgado (el centro en el origen, espalda en z = 0, mira a +Z)."
+  },
+  {
+   "nombre": "cubierta_cabo",
+   "desc": "Cabo adujado en el suelo (rollo de 0,8 m, 0,3 de alto) con un chicote suelto hacia +X."
+  },
+  {
+   "nombre": "cubierta_municion",
+   "desc": "Caja metálica de munición verde gris (0,9 × 0,5 × 0,5 m) con asas, cierres y franja amarilla."
+  },
+  {
+   "nombre": "cubierta_bita",
+   "desc": "Bita doble de amarre (dos columnas de hierro de 0,45 m sobre una placa, a lo largo de X)."
+  },
+  {
+   "nombre": "cubierta_manguerote",
+   "desc": "Manguerote de ventilación (1,7 m): tubo blanco con la boca acampanada mirando a +Z, roja por dentro."
+  },
+  {
+   "nombre": "cubierta_molinete",
+   "desc": "Molinete del ancla (1,6 m a lo largo de Z) con sus dos barbotenes, y la cadena que sale hacia +X por la cubierta hasta `hasta` (x relativa)."
+  },
+  {
+   "nombre": "cubierta_canon",
+   "desc": "Cañón naval de proa sobre su plataforma redonda (radio 1,6, 0,9 de alto), con escudo curvo; el tubo apunta a +X."
+  },
+  {
+   "nombre": "cubierta_casco",
+   "desc": "Cubierta de proa de buque gris: tablones a y = 0, casco hasta y = -2,6, borda de 1 m alrededor (proa a +X)."
+  },
+  {
+   "nombre": "cubierta_puente",
+   "desc": "Superestructura del puente (cara de proa en x = 0 mirando a +X): ojos de buey, puerta estanca, farol, puente acristalado, mástil y chimenea."
+  },
+  {
+   "nombre": "erizo",
+   "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+  },
+  {
+   "nombre": "bombita",
+   "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+  },
+  {
+   "nombre": "corbeta",
+   "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+  },
+  {
+   "nombre": "submarino",
+   "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+  },
+  {
+   "nombre": "haz",
+   "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+  }
+ ],
+ "piezas": [
+  "cubierta-atrezo.js",
+  "cubierta-casco.js",
+  "cubierta-puente.js",
+  "flota.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "1267c0b358b3",
+ "fecha": "2026-12-09"
+}

@@ -62,7 +62,8 @@ donde choque con el resto de la skill, manda esto:
   con los cuatro requisitos y a por ella.
 - **Puerta 2.** El `verificador`, con este encargo añadido: «modo rápido: solo el hecho central, las cifras, las fechas y los
   nombres; como mucho diez búsquedas». Mientras trabaja, adelanta la puerta 4 (lee `motor/API.md` y esboza el plan).
-- **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós** y **al menos un cambio de luz**. **La
+- **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós**, **primero de la librería** si los hay
+  (`libreria.py buscar`), y **al menos un cambio de luz**. **La
   cámara no se recorta**: con menos planos, más movimientos dentro de cada uno (biblia § 5.3; es barato: son claves de
   cámara, no platós). Los platós
   y lo que sale en ellos, **con piezas del kit**: como mucho **una pieza nueva**, la del objeto del chiste, y la escribes tú
@@ -185,6 +186,13 @@ Reglas (biblia § 5):
 
 Al final de `planos.md`:
 
+- **Antes de inventar un plató, búscalo en la librería** (`libreria/`, la de la fábrica: los platós y objetos de los
+  vídeos anteriores, con su foto): `python herramientas/libreria.py buscar <palabras del sitio>` y, para un objeto,
+  `... buscar <palabras> --objetos`. Mira la foto de lo que salga (`libreria/platos/<id>/foto.jpg`). Si un plató sirve
+  con ajustes (otra luz, otras marcas, un objeto más o menos), apúntalo en su ficha del plan como **«de la librería:
+  <id>»**: se copia y se ajusta en vez de construirse, que es más rápido y sale más pulido. Un objeto que ya existe
+  (un tanque, un submarino, un faro), igual. Reutilizar el sitio no es repetir la historia; sí lo sería copiar los planos
+  de otro vídeo: el encuadre, la luz y lo que pasa son de esta historia.
 - **Los platós**: cada uno con qué sitio es, su luz, sus piezas (del kit, por su nombre, y las nuevas), **sus marcas con
   nombre** (dónde actúa cada personaje, dónde está cada objeto de la historia), los `id` de lo que la historia mueve, qué
   planos lo usan y desde dónde se mira en cada uno.
@@ -220,6 +228,10 @@ segundo y el tercero trabajan varios subagentes a la vez.
 - Un **`constructor-plato`** por plató: el vídeo, el nombre del plató, y su ficha entera copiada del plan (el sitio, la
   luz, las piezas, **las marcas con sus nombres**, los `id`, los planos que lo usan y sus cámaras, y qué personajes actúan
   en él). Deja `V/escena/platos/<nombre>.js` y sus piezas en `V/escena/piezas/`.
+- **Un plató «de la librería»** lo copias tú antes de lanzar a su constructor:
+  `python herramientas/libreria.py usar <id> V --como <nombre>` (deja `V/escena/platos/<nombre>.js`, con la marca
+  `// libreria: <id>` en su primera línea, y sus objetos en `V/escena/piezas/`). Su constructor recibe la ficha del plan
+  y que **viene de la librería: lo ajusta, no lo rehace**. Si solo hay que cambiar la luz, ni hace falta constructor.
 - El **`sonidista`**, con el nombre del vídeo: hace entera la puerta 6 mientras tanto.
 
 **Lo que comparten varios platós lo escribes tú antes de lanzarlos** (una pieza que sale en tres sitios, como la Mona

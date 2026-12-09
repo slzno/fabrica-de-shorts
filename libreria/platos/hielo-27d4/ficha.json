@@ -1,0 +1,52 @@
+{
+ "id": "hielo-27d4",
+ "plato": "hielo",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-27d4",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «hielo»: el mar helado del norte, llano y blanco azulado hasta el horizonte, con los dos barcos atrapados.\nLuces: dia (plano 1), atardecer (3, 11), noche (12, 15-19), amanecer (20-22).\n\nPiezas con id que la historia mueve:\nsopera, navio            (piezas/barcos.js; flotación y = 0: el hielo opaco tapa lo que baje de y = 0)\ncanal                    agua del plano 1 alrededor de la sopera (los demás planos: visible = false)\ncresta_s1, cresta_s2     crestas a los lados de la sopera (z = +3,5 / −3,5); cresta_n1, cresta_n2 junto al navío\n(z = +3 / −3). Suben con position.y (hasta +2) y se acercan con position.z (ver hielo-crestas.js)\nagujero                  agua negra bajo el navío, OCULTO en reposo (visible = true en 21-22)\nborde                    el borde del agujero de medir: partes.pared.scale.y = grosor en m (reposo 0,2; plano 12: 2)",
+ "objetos": [
+  {
+   "nombre": "sopera",
+   "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+  },
+  {
+   "nombre": "navio",
+   "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+  },
+  {
+   "nombre": "hielo_bloques",
+   "desc": "Montón de trozos de hielo sueltos (placas inclinadas, bloques facetados y témpanos planos), blancos y azules, en un círculo de `radio` m. Decorado del mar helado."
+  },
+  {
+   "nombre": "hielo_borde",
+   "desc": "Borde cortado de un agujero en el hielo: bloque de hielo (6 × 3 m) con la cara de capas azules y blancas a +Z y el agua oscura del agujero a su pie (a la izquierda). partes.pared.scale.y = grosor en metros (0,2 un palmo; 2 más alto que una persona)."
+  },
+  {
+   "nombre": "hielo_canal",
+   "desc": "Canal de agua oscura abierto en el hielo alrededor de un barco de 9 × 5 m (ponlo en su marca): agua a 2 cm sobre el suelo, labio de hielo roto, témpanos flotando delante (+Z) y un borde de placas levantadas a proa (+X), donde el barco empuja."
+  },
+  {
+   "nombre": "hielo_agujero",
+   "desc": "Agujero de agua negra-azul en el hielo con bordes rotos (13 × 4 m por defecto), pegado 1,5 cm sobre el suelo. Oculto en reposo (`oculto: true`): se enseña con visible = true."
+  },
+  {
+   "nombre": "hielo_crestas",
+   "desc": "Cresta de presión: hilera de placas de hielo inclinadas (blancas y azules, canto roto) a lo largo de X. Origen en la base; en reposo asoman `asoma` m y el resto queda bajo el hielo, así que subir position.y (hasta 2 m) las saca como placas que se montan. `hacia` (±1) = lado Z del barco: se inclinan hacia él. partes.placa0..N."
+  }
+ ],
+ "piezas": [
+  "barcos.js",
+  "hielo-bloques.js",
+  "hielo-borde.js",
+  "hielo-canal.js",
+  "hielo-crestas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "b3df808a5aa5",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,64 @@
+{
+ "id": "malecon-1f87",
+ "plato": "malecon",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-1f87",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+ "idioma_video": "es-MX",
+ "que_es": "malecon: el mismo paseo en la noche del huracán (planos 19-22). Árboles plantados en los alcorques:\nlos del aprendiz (t1-t3, bajos y gordos), los del famoso (f1, f2, altos y flacos) y el gigante, que cae sobre el auto.",
+ "objetos": [
+  {
+   "nombre": "arbolito",
+   "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+  },
+  {
+   "nombre": "malecon_lluvia",
+   "desc": "Lluvia: `n` trazos inclinados que caen solos dentro de `zona` [x0, z0, x1, z1] (de y = 0 a `alto`). Sin tinta."
+  },
+  {
+   "nombre": "malecon_faro",
+   "desc": "Faro de rayas rojas y blancas (alto ~13 m) sobre su roca. La linterna emite; con `noche` brilla fuerte y su haz gira solo (partes.haz)."
+  },
+  {
+   "nombre": "malecon_velero",
+   "desc": "Velero pequeño (6 m de eslora, a lo largo de X) con vela blanca triangular; se mece solo. Ponlo en la cota del agua."
+  },
+  {
+   "nombre": "malecon_barandilla",
+   "desc": "Barandilla de hierro de `largo` m a lo largo de X (alto 1,05) sobre una albardilla de piedra; postes cada `paso` m."
+  },
+  {
+   "nombre": "malecon_salvavidas",
+   "desc": "Salvavidas rojo y blanco (0,7 m) colgado de un soporte de madera con su poste (1,5 m). Mira a +Z."
+  },
+  {
+   "nombre": "malecon_bolardo",
+   "desc": "Bolardo de fundición (0,8 m) con su anillo dorado."
+  },
+  {
+   "nombre": "malecon_alcorque",
+   "desc": "Alcorque a ras de suelo: círculo de tierra de `radio` con su anillo de piedra. `monton` añade un montón de tierra al lado; `pala` clava una pala."
+  },
+  {
+   "nombre": "malecon_paseo",
+   "desc": "Paseo marítimo: suelo de baldosa en ondas de x0..x1 y de `borde` (z del muro) a `hasta`, arriba en y = 0; muro al mar hasta y = `mar`; escollera al pie."
+  },
+  {
+   "nombre": "malecon_escollera",
+   "desc": "Escollera: fila de rocas grandes a lo largo de X al pie del muro (`largo` m), apoyadas en y = 0 del grupo."
+  }
+ ],
+ "piezas": [
+  "arbolito.js",
+  "malecon-lluvia.js",
+  "malecon-mar.js",
+  "malecon-mobiliario.js",
+  "malecon-paseo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "2e87ff64ba1e",
+ "fecha": "2026-12-09"
+}

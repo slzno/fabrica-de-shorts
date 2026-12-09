@@ -1,0 +1,32 @@
+{
+ "id": "interior-507c",
+ "plato": "interior",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-507c",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+ "idioma_video": "en",
+ "que_es": "Plató «interior»: dentro de la pagoda. Pozo de madera de 6,4 × 6,4 m y 14,5 de alto con cuatro pisos de vigas rojas que\ndejan un hueco de 2 × 2 m en el centro; por el hueco cuelga el tronco gigante, con la punta a 0,15 m del suelo.\nPlanos 1, 8, 9, 10, 11, 16. Luz interior_calido: farolillos y la luz que entra por la puerta (delante, z = +3,2).\nIds: 'tronco' (partes.tronco), 'pisos' (partes.viga1..viga4). Funciones en ../piezas/interior-tronco.js.",
+ "objetos": [
+  {
+   "nombre": "interior-tronco",
+   "desc": "Tronco gigante (10 m, radio 0,4) colgado de dos cadenas hasta un gancho a 13,7 m; su punta queda a 0,15 m del suelo. partes.tronco (pivote en el gancho)."
+  },
+  {
+   "nombre": "interior-pisos",
+   "desc": "Pozo de la pagoda: cuatro pisos de vigas rojas con hueco central de 2 × 2 m, galerías, barandillas, pilares y viga maestra. partes.viga1..viga4."
+  },
+  {
+   "nombre": "interior-farolillo",
+   "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga). Emite y da luz cálida."
+  }
+ ],
+ "piezas": [
+  "interior-tronco.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "c086433431e2",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,63 @@
+{
+ "id": "puerto-27d4",
+ "plato": "puerto",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-27d4",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «puerto»: el muelle del pueblo a pleno día. Muelle de tablones a lo largo de X (cubierta en y = 0, borde en\nz = 1,5); el agua del puerto 0,4 m más abajo, para que se vea el canto con sus pilotes. Amarrados al borde, el navío\nalto y afilado del maestro (derecha) y la sopera redonda del chico (izquierda). Enfrente, la otra orilla con el pueblo\nde casas de colores y el faro; al fondo, las montañas. Planos 4–7 y 10 (cámara en +Z mirando a −Z).",
+ "objetos": [
+  {
+   "nombre": "sopera",
+   "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+  },
+  {
+   "nombre": "navio",
+   "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+  },
+  {
+   "nombre": "puerto_ancla",
+   "desc": "Ancla negra de 1,7 m de pie (los brazos en el plano XY, se ve entera desde +Z), con argolla y cepo de madera."
+  },
+  {
+   "nombre": "puerto_faro",
+   "desc": "Faro troncocónico de franjas blanca y roja (13 m) con balconcillo, linterna que brilla y cúpula."
+  },
+  {
+   "nombre": "puerto_gaviotas",
+   "desc": "Bandada de n gaviotas blancas de 1 m de envergadura que aletean y planean despacio en una zona del cielo."
+  },
+  {
+   "nombre": "puerto_muelle",
+   "desc": "Muelle de tablones a lo largo de X (cubierta en y = 0, borde hacia −Z en z = borde), canto de viga, pilotes con verdín y pantalán opcional."
+  },
+  {
+   "nombre": "puerto_noray",
+   "desc": "Noray de hierro (0,5 m) con cabo de amarre que va hasta `cabo` (relativo) colgando `caida` m."
+  },
+  {
+   "nombre": "puerto_orilla",
+   "desc": "Orilla de enfrente: muro de sillares de `alto` m sobre el agua (cara a +Z) y tierra detrás (franja de adoquín y hierba)."
+  },
+  {
+   "nombre": "puerto_rollo",
+   "desc": "Rollo de cabo enrollado en el suelo (`radio` 0,45 m, unas vueltas apiladas)."
+  }
+ ],
+ "piezas": [
+  "barcos.js",
+  "puerto-ancla.js",
+  "puerto-faro.js",
+  "puerto-gaviotas.js",
+  "puerto-muelle.js",
+  "puerto-noray.js",
+  "puerto-orilla.js",
+  "puerto-rollo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "10f761a68743",
+ "fecha": "2026-12-09"
+}

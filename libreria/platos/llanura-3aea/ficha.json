@@ -1,0 +1,33 @@
+{
+ "id": "llanura-3aea",
+ "plato": "llanura",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3aea",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él ensució su propio hielo: le echó aserrín a cada bloque, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «llanura» (plano 16): llanura nevada al amanecer frente al fuerte; el ejército enemigo avanza hacia la cámara (+Z).",
+ "objetos": [
+  {
+   "nombre": "llanura_roca_nevada",
+   "desc": "Roca facetada con un gorro de nieve encima."
+  },
+  {
+   "nombre": "muro_hielo",
+   "desc": "Muro de hielo de dos mitades (8 × 2,6 m): bloques de vidrio a la izquierda (partes v0..v15, vidrio), bloques café de aserrín a la derecha (cafe), grieta, bandera y balas (ocultas). Mira a +Z."
+  },
+  {
+   "nombre": "bloque_hielo",
+   "desc": "Bloque suelto de hielo (1 × 0,62 × 0,9 m): `tipo` \"vidrio\" (transparente que brilla) o \"cafe\" (con aserrín)."
+  }
+ ],
+ "piezas": [
+  "llanura-roca-nevada.js",
+  "muro-hielo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "0d003f51e3c7",
+ "fecha": "2026-12-09"
+}

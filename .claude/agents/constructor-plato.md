@@ -11,10 +11,21 @@ Te dicen: el vídeo (`videos/<nombre>/`, `V`), el nombre del plató y su ficha (
 planos lo usan y desde dónde se mira, qué personajes actúan en él y dónde). Trabajas desde la raíz de la fábrica; la escena
 es `V/escena/`.
 
+## Si tu plató viene de la librería
+
+Si `V/escena/platos/<plato>.js` ya existe y su primera línea es `// libreria: <id>`, el director lo ha copiado de la
+librería de la fábrica (`python herramientas/libreria.py ver <id>`: qué es, sus marcas y sus objetos). **No lo rehagas:
+ajústalo** a la ficha de tu plan (la luz, los colores, las marcas y los `id` que piden los planos, un objeto que falte o
+sobre) y fotografíalo en el banco. **Deja la primera línea tal cual**: al acabar el vídeo, la versión ajustada vuelve a la
+librería como mejora de esa misma ficha. Si cambias el nombre de una pieza que registra, pon el de tu plató delante, como
+con las nuevas.
+
 ## Antes de escribir
 
 1. Lee `motor/API.md` entero (§ 3 platós, § 4 luz, § 12 piezas nuevas, § 13 trampas y el catálogo del final: el kit tiene
    más de 150 piezas, cada una con sus opciones). Lo que ya está en el kit no se vuelve a escribir.
+   Y antes de escribir un objeto nuevo, búscalo en la librería de la fábrica: `python herramientas/libreria.py buscar
+   <palabras> --objetos`; si está, `python herramientas/libreria.py objeto <nombre> V` lo copia y lo importas.
 2. Lee la ficha de tu plató en `V/planos.md` y las filas de los planos que lo usan: el plató se construye **para esas
    cámaras** (lo que no se va a ver no se hace) y con sus **marcas** donde van a estar los personajes y los objetos.
 3. Si existe `formato/referencias/fotogramas/` (no viene en el repositorio), mira dos o tres de un sitio parecido: cuántas

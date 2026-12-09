@@ -1,0 +1,24 @@
+{
+ "id": "graneros-cd48",
+ "plato": "graneros",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-cd48",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «graneros»: el claro con el granero rojo del campeón (derecha) y el granero viejo del Tortuga (izquierda).\nPortón del campeón en z = -1 (x = 3); portón del viejo en z ≈ -1,1 (x = -6,5).",
+ "objetos": [
+  {
+   "nombre": "granero",
+   "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+  }
+ ],
+ "piezas": [
+  "granero.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "6a355ed46909",
+ "fecha": "2026-12-09"
+}

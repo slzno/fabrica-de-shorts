@@ -1,0 +1,75 @@
+{
+ "id": "radio-9800",
+ "plato": "radio",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-9800",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+ "idioma_video": "es-MX",
+ "que_es": "La sala de radio y sonar de la corbeta vecina (planos 5 y 14). Interior pequeño de chapa pintada; se mira de frente (+Z).",
+ "objetos": [
+  {
+   "nombre": "erizo",
+   "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+  },
+  {
+   "nombre": "bombita",
+   "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+  },
+  {
+   "nombre": "corbeta",
+   "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+  },
+  {
+   "nombre": "submarino",
+   "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+  },
+  {
+   "nombre": "haz",
+   "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+  },
+  {
+   "nombre": "radio_aparato",
+   "desc": "Radio militar antigua (0,6 × 0,45 × 0,35 m por defecto) con diales, perillas y medidor que emite. Frente a +Z."
+  },
+  {
+   "nombre": "radio_auriculares",
+   "desc": "Cascos de radio antiguos de 25 cm tumbados sobre una mesa, con cable hacia −Z."
+  },
+  {
+   "nombre": "radio_microfono",
+   "desc": "Micrófono antiguo de pie: base, barra de `alto` m y cápsula en su aro (partes.cabeza). Frente a +Z."
+  },
+  {
+   "nombre": "radio_ojo",
+   "desc": "Ojo de buey de latón (0,5 m) con mar y cielo pintados detrás del cristal. Trasera en z = 0, origen en el centro."
+  },
+  {
+   "nombre": "radio_salvavidas",
+   "desc": "Salvavidas de 0,7 m blanco con 4 franjas rojas, de pared. Trasera en z = 0, origen en el centro."
+  },
+  {
+   "nombre": "radio_sonar",
+   "desc": "Consola de sonar de 0,7 × 0,9 m con pantalla redonda verde y barrido que gira (partes.barrido). Espalda en z = 0."
+  },
+  {
+   "nombre": "radio_tuberias",
+   "desc": "Haz de 3 tuberías a lo largo de X (`largo`) colgadas del techo; una baja `baja` m en x = `xBaja` con volante rojo."
+  }
+ ],
+ "piezas": [
+  "flota.js",
+  "radio-aparato.js",
+  "radio-auriculares.js",
+  "radio-microfono.js",
+  "radio-ojo.js",
+  "radio-salvavidas.js",
+  "radio-sonar.js",
+  "radio-tuberias.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "7d76aadf9cae",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "campo-cd48",
+ "plato": "campo",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-cd48",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «campo»: prado de heno de día. Izquierda: las hileras de heno tendido del Tortuga; derecha: la pila de pacas verdes\ndel campeón; camino de tierra delante (a lo largo de X); al fondo otro camino con el carro del pueblo, el molino y el pueblo.",
+ "objetos": [
+  {
+   "nombre": "granero",
+   "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+  }
+ ],
+ "piezas": [
+  "granero.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "05e848660591",
+ "fecha": "2026-12-09"
+}

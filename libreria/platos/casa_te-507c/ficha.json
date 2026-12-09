@@ -1,0 +1,39 @@
+{
+ "id": "casa_te-507c",
+ "plato": "casa_te",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-507c",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+ "idioma_video": "en",
+ "que_es": "Plató «casa_te» (plano 17): una casa de té de noche-tarde, cálida. Mesa baja de madera con la pila de cinco tazas\n(`id: 'tazas'`) y el chico a su derecha sujetándola (pose `ofrecer`, mira 'izq'). Detrás: celosías de papel que brillan,\nun rollo pintado (cuadro), una balda con jarras y una lámpara de pie. Nada turquesa: el turquesa es del chico.",
+ "objetos": [
+  {
+   "nombre": "casa_te-bloque",
+   "desc": "Bloque liso de color: tam [ancho, alto, fondo], base en y = 0. `edificio: true` para vigas y pilares."
+  },
+  {
+   "nombre": "casa_te-shoji",
+   "desc": "Panel corredero de papel con celosía de madera (ancho × alto); trasera en z = 0, nace en el suelo."
+  },
+  {
+   "nombre": "casa_te-tazas",
+   "desc": "Pila de cinco tazas grandes de atrezo sobre sus platillos (1 m), para tambalearse. partes.taza0..4; bambolea(g, t, amp)."
+  },
+  {
+   "nombre": "casa_te-tetera",
+   "desc": "Tetera de hierro redonda (0,3 m) con asa arqueada y pitorro hacia −X."
+  }
+ ],
+ "piezas": [
+  "casa_te-bloque.js",
+  "casa_te-shoji.js",
+  "casa_te-tazas.js",
+  "casa_te-tetera.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "395394a89012",
+ "fecha": "2026-12-09"
+}

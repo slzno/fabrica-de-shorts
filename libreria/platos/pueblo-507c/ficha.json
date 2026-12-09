@@ -1,0 +1,24 @@
+{
+ "id": "pueblo-507c",
+ "plato": "pueblo",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-507c",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+ "idioma_video": "en",
+ "que_es": "Plató «pueblo» (plano 12): la calle mayor del pueblo, casas a los dos lados, puestos y banderines, los vecinos\nriéndose del chico en medio; al fondo, por encima de los tejados, la pagoda (z = −40).\nLa calle va a lo largo de Z (el fondo en −Z); el chico en [0, 0, 0] con un claro de unos 2 m alrededor.",
+ "objetos": [
+  {
+   "nombre": "pagoda",
+   "desc": "Pagoda de madera de cinco tejados (~17 m) con campanillas en los aleros y un tronco colgado por dentro que no toca el suelo (se ve por la puerta del piso bajo). partes.piso0..4, campana<i>_<k>, tronco, remate."
+  }
+ ],
+ "piezas": [
+  "pagoda.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "990adaa14060",
+ "fecha": "2026-12-09"
+}

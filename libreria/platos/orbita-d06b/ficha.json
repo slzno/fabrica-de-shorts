@@ -1,0 +1,36 @@
+{
+ "id": "orbita-d06b",
+ "plato": "orbita",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-d06b",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+ "idioma_video": "en",
+ "que_es": "El espacio, 1965. Tres zonas:\nprincipal (origen): la Tierra grande abajo (radio 150, su punto más alto en y = −12), las cuatro naves, la Luna lejos.\nmaqueta (x = 200): Tierra pequeña con dos aros de órbita y una navecita.\nluna (x = −200): suelo de la Luna (se pisa en y = 0) con rocas, y la Tierra en el cielo.\nLuz: `luzNoche` (la del plató) y `luzAmanecer` (planos 16-17: el sol asoma por el borde de la Tierra). Se exportan para\nusarlas en los planos: luz: { de: luzNoche, a: luzAmanecer, desde: 'p177', hasta: 'p186' }.",
+ "objetos": [
+  {
+   "nombre": "espacio-nave",
+   "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+  },
+  {
+   "nombre": "espacio-tierra",
+   "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+  },
+  {
+   "nombre": "espacio-orbita",
+   "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+  },
+  {
+   "nombre": "espacio-embudo",
+   "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+  }
+ ],
+ "piezas": [
+  "espacio.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "8ba6c3a358e8",
+ "fecha": "2026-12-09"
+}

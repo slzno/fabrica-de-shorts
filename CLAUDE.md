@@ -17,6 +17,7 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 | Los idiomas y acentos (57, con su narrador nativo de Cartesia y su `locale`) | `herramientas/idiomas.py` |
 | Los vídeos, uno por carpeta | `videos/<nombre>/` |
 | Lanzar y seguir un vídeo | `python fabrica.py` |
+| La librería de la fábrica: los platós y objetos ya hechos, con su foto, para reutilizarlos (va en el repositorio) | `libreria/` (`herramientas/libreria.py buscar/usar/guardar`) |
 | Lo listo para subir, numerado: `001 - <título>.mp4` por idioma y su descripción | `publicar/` (`herramientas/publicar.py`) |
 | Correrla en local con Docker (render en la NVIDIA de casa: `MANOS_LOCAL=1`, sin vast.ai) | `docker/LEEME.md`, `docker-compose.yml` |
 | Correrla nativa en un Mac con Apple Silicon (render en la GPU del Mac con Metal, sin Docker) | `mac/LEEME.md`, `mac/arrancar.sh` |
@@ -37,6 +38,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   el mismo vídeo con otra voz y otros subtítulos, y lleva el número de su original. Al terminar, `herramientas/publicar.py`
   deja la copia en `publicar/` como `001 - <el mejor título>.mp4`, con un `001 - descripcion.txt` de los dos idiomas y las
   etiquetas de YouTube en EN y ES. El número se da al terminar el máster y nunca se repite (`numeros.json`).
+- **Lo que se construye se guarda y se reutiliza** (el dueño, 09-12-2026): al terminar cada vídeo, `fabrica.py` guarda sus
+  platós y objetos en `libreria/` (con su foto y su ficha), y al planear se busca ahí antes de construir uno nuevo. Un
+  plató usado y mejorado vuelve como versión nueva de su ficha. La librería va en el repositorio: se sube a GitHub.
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

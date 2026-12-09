@@ -1,0 +1,39 @@
+{
+ "id": "plaza-507c",
+ "plato": "plaza",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-507c",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+ "idioma_video": "en",
+ "que_es": "Plató «plaza»: la plaza del pueblo con las dos torres de la competición (piedra a la izquierda, pagoda a la derecha).\nPlanos 6, 7, 13, 14, 15, 18-25. Luz `dia`; los planos la cambian a `atardecer` y `noche` (antorchas y braseros dan los\ncharcos cálidos). Libre: z de −4 a +3 delante de las torres (actores) y el suelo delante de la torre de piedra\n(x −8..−3, z −4,5..+5), donde acaba tendida su mitad de arriba.",
+ "objetos": [
+  {
+   "nombre": "pagoda",
+   "desc": "Pagoda de madera de cinco tejados (~17 m) con campanillas en los aleros y un tronco colgado por dentro que no toca el suelo (se ve por la puerta del piso bajo). partes.piso0..4, campana<i>_<k>, tronco, remate."
+  },
+  {
+   "nombre": "plaza_sillares",
+   "desc": "Montón de sillares de piedra apilados (1,6 × 1,2 m, 1,1 de alto) con un cubo de argamasa y su paleta al lado."
+  },
+  {
+   "nombre": "plaza_tablones",
+   "desc": "Pila de tablones cruzados (2,6 m) con un caballete y una teja roja suelta apoyada."
+  },
+  {
+   "nombre": "torre_piedra",
+   "desc": "Torre cuadrada de sillares de cuatro cuerpos (16,8 m) con puerta en arco al frente (+Z) y un lazo de oro en la puerta. partes.nivel0..3, arriba (se parte a 8 m), cinta."
+  }
+ ],
+ "piezas": [
+  "pagoda.js",
+  "plaza-sillares.js",
+  "plaza-tablones.js",
+  "torre-piedra.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "75c74e4dfe8f",
+ "fecha": "2026-12-09"
+}

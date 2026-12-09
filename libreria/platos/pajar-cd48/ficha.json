@@ -1,0 +1,29 @@
+{
+ "id": "pajar-cd48",
+ "plato": "pajar",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-cd48",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «pajar»: dentro del granero del campeón. Tablones rojos, muro de pacas verdes al fondo y el termómetro de sonda\nclavado en una pila de pacas delante, con la esfera por encima de las cabezas. Planos 11 (medio campeón → detalle), 12 y 15.",
+ "objetos": [
+  {
+   "nombre": "granero",
+   "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+  },
+  {
+   "nombre": "pajar-vigas",
+   "desc": "Armazón de vigas de un granero por dentro: postes junto a las paredes laterales, tirantes a lo ancho y jabalcones en diagonal."
+  }
+ ],
+ "piezas": [
+  "granero.js",
+  "pajar-vigas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "54b85ad04662",
+ "fecha": "2026-12-09"
+}

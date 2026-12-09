@@ -1,0 +1,24 @@
+{
+ "id": "salida-e836",
+ "plato": "salida",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-e836",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+ "idioma_video": "es-MX",
+ "que_es": "La línea de salida de la carrera, en el borde del desierto, con el primer tramo de asfalto a lo largo de X.",
+ "objetos": [
+  {
+   "nombre": "camioneta",
+   "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+  }
+ ],
+ "piezas": [
+  "camioneta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "9d9c7d322858",
+ "fecha": "2026-12-09"
+}

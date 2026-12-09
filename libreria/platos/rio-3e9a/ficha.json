@@ -1,0 +1,71 @@
+{
+ "id": "rio-3e9a",
+ "plato": "rio",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3e9a",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató `rio` (plano 21): el fondo del barranco de noche, con lluvia helada. El río corre a lo largo de Z por el centro\n(x de −4,5 a 4,5; el agua en y = 0,024) entre dos paredes de roca de 22 m (la cara a ±9,5 m en el pie y a ±14,6 arriba).\nArriba, entre los bordes nevados con pinos, la luna y una franja de tormenta con su rayo.\nEl portal del puente del maestro (id `portal`, con la medalla dentro) reposa medio hundido en `agua`: el plano lo trae\ncayendo desde arriba con alFotograma.",
+ "objetos": [
+  {
+   "nombre": "medalla",
+   "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+  },
+  {
+   "nombre": "rio_brillos",
+   "desc": "Reflejos de luna sobre el agua: trazos que emiten en una banda `ancho` × `largo` (eje Z), encima del agua."
+  },
+  {
+   "nombre": "rio_espuma",
+   "desc": "Espuma y ondas de una salpicadura: anillos rotos de espuma alrededor del origen, encima del agua. partes.anillo1 / anillo2."
+  },
+  {
+   "nombre": "rio_gotas",
+   "desc": "Anillos de gotas de lluvia sobre el agua (zona `ancho` × `largo`, centrada), encima del agua."
+  },
+  {
+   "nombre": "rio_placa",
+   "desc": "Placa de hielo o escarcha irregular pegada al suelo (`ancho` × `fondo`), con grietas."
+  },
+  {
+   "nombre": "rio_roca",
+   "desc": "Roca mojada con escarcha encima y carámbanos cortos (`tam` m)."
+  },
+  {
+   "nombre": "rio_lluvia",
+   "desc": "Lluvia helada: rayas finas azuladas que caen (pura de t) en `zona` [x0,z0,x1,z1] hasta `alto` m."
+  },
+  {
+   "nombre": "rio_pared",
+   "desc": "Pared de roca de barranco de `alto` m a lo largo de Z, con repisas nevadas y carámbanos. `lado` -1 izquierda / 1 derecha."
+  },
+  {
+   "nombre": "rio_portal",
+   "desc": "Portal rojo arrancado del puente del maestro con la medalla clavada en el travesaño (2,4 m; postes a ±0,9). Mira a +Z."
+  },
+  {
+   "nombre": "rio_tabla",
+   "desc": "Tablón suelto y partido (1,3 × 0,3 m) con escarcha y un cabo de cuerda, tumbado (origen en su cara de abajo). A lo largo de X."
+  },
+  {
+   "nombre": "rio_tormenta",
+   "desc": "Frente de nubarrones a lo ancho de X (`ancho` m), para poner en lo alto; con un rayo (partes.rayo)."
+  }
+ ],
+ "piezas": [
+  "medalla.js",
+  "rio-agua.js",
+  "rio-hielo.js",
+  "rio-lluvia.js",
+  "rio-pared.js",
+  "rio-portal.js",
+  "rio-tabla.js",
+  "rio-tormenta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "10712dc21577",
+ "fecha": "2026-12-09"
+}

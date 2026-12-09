@@ -1,0 +1,24 @@
+{
+ "id": "dunas-e836",
+ "plato": "dunas",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-e836",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+ "idioma_video": "es-MX",
+ "que_es": "El desierto de arena: dunas suaves, dos carriles de huellas (la del campeón, honda y estrecha; la del chico, plana).",
+ "objetos": [
+  {
+   "nombre": "camioneta",
+   "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+  }
+ ],
+ "piezas": [
+  "camioneta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "010a61f75491",
+ "fecha": "2026-12-09"
+}

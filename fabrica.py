@@ -817,10 +817,13 @@ def producir() -> int:
         retomar = sesion_id if not fila["error"] else None
     (video / ESPERA).unlink(missing_ok=True)
     _apaga_maquinas(nombre)
-    if rc == 0 and master.exists():                      # el número y la copia en publicar/ (herramientas/publicar.py)
-        r = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "publicar.py"), nombre], cwd=RAIZ,
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
-        print(f"    publicar: {(r.stdout or r.stderr).strip()[-300:]}", flush=True)
+    if rc == 0 and master.exists():
+        # el número y la copia en publicar/ (herramientas/publicar.py), y sus platós y objetos a la librería de la fábrica
+        # (herramientas/libreria.py: los nuevos, y los que vinieron de ella y se mejoraron, como versión nueva)
+        for herramienta in ("publicar.py", "libreria.py"):
+            args = [sys.executable, str(RAIZ / "herramientas" / herramienta)] + (["guardar"] if herramienta == "libreria.py" else []) + [nombre]
+            r = subprocess.run(args, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            print(f"    {herramienta[:-3]}: {(r.stdout or r.stderr).strip()[-300:]}", flush=True)
     return rc
 
 

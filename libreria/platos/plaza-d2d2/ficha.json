@@ -1,0 +1,29 @@
+{
+ "id": "plaza-d2d2",
+ "plato": "plaza",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-d2d2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «plaza»: plaza de pueblo de montaña nevada, de día, con el concurso de ahorro de agua.\nPodio (kit) en [0,0,-2]: puesto 1 centro (0,9 m), 2 a la izquierda (x -0,9; 0,6 m), 3 a la derecha (x +0,9; 0,4 m).",
+ "objetos": [
+  {
+   "nombre": "plaza_muneco",
+   "desc": "Muñeco de nieve (1,5 m) con bufanda y cubo de sombrero. Mira a +Z."
+  },
+  {
+   "nombre": "tuberia",
+   "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+  }
+ ],
+ "piezas": [
+  "plaza-muneco.js",
+  "tuberia.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "4759c9396da4",
+ "fecha": "2026-12-09"
+}

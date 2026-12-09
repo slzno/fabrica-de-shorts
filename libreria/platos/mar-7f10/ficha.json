@@ -1,0 +1,24 @@
+{
+ "id": "mar-7f10",
+ "plato": "mar",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-7f10",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él forró de cobre la panza de su barco, como una olla gigante.",
+ "idioma_video": "es-MX",
+ "que_es": "El mar del Caribe: el roble delante (izquierda) y el de cobre detrás (derecha). Luz por plano: dia, atardecer, noche.",
+ "objetos": [
+  {
+   "nombre": "navio",
+   "desc": "Velero del cuento (7 m; proa a +X; de costado desde +Z) en dos mitades: partes.popa y partes.proa giran en Z sobre la quilla (x = 0) para partirlo. `forro`: color del casco forrado (null = madera). `agujeros`: casco agujereado. `tabla: true`: solo un trozo de casco de cerca."
+  }
+ ],
+ "piezas": [
+  "navio.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "aeab110af3b3",
+ "fecha": "2026-12-09"
+}

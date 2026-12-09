@@ -1,0 +1,49 @@
+{
+ "id": "mit-d06b",
+ "plato": "mit",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-d06b",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+ "idioma_video": "en",
+ "que_es": "Plató «mit»: el despacho del Doctor Rendezvous en una universidad de los sesenta. Planos 4, 5, 13, 15.",
+ "objetos": [
+  {
+   "nombre": "espacio-nave",
+   "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+  },
+  {
+   "nombre": "espacio-tierra",
+   "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+  },
+  {
+   "nombre": "espacio-orbita",
+   "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+  },
+  {
+   "nombre": "espacio-embudo",
+   "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+  },
+  {
+   "nombre": "mit-pizarra",
+   "desc": "Pizarra de tiza de pared (2,4 × 1,3 m) con RENDEZVOUS, una bola y dos aros. Trasera en z=0, origen en su borde inferior."
+  },
+  {
+   "nombre": "mit-tesis",
+   "desc": "Torre de papel de la tesis (0,45 × 0,34 m de planta y 1,9 m de alto), resmas blancas torcidas con alguna carpeta."
+  },
+  {
+   "nombre": "mit-cohete",
+   "desc": "Maqueta de cohete blanco y rojo sobre peana (0,6 m)."
+  }
+ ],
+ "piezas": [
+  "espacio.js",
+  "mit-piezas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "a5af948fa1b3",
+ "fecha": "2026-12-09"
+}

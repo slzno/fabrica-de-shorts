@@ -1,0 +1,24 @@
+{
+ "id": "parque-a352",
+ "plato": "parque",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-a352",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "",
+ "objetos": [
+  {
+   "nombre": "parque_reflejo",
+   "desc": "Reflejo de luz sobre agua de noche: tiras emisivas cortadas a lo largo de X, pegadas al suelo."
+  }
+ ],
+ "piezas": [
+  "parque-reflejo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "2923b52dc1a3",
+ "fecha": "2026-12-09"
+}

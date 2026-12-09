@@ -1,0 +1,45 @@
+{
+ "id": "fabrica-a352",
+ "plato": "fabrica",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-a352",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "fabrica · nave de montaje soviética, 1939 · interior_calido (planos 1-7)\nSala 26 × 20 × 9 m centrada en el origen (fondo en z = −10). El T-34 en el centro, morro a +X; delante de su placa\n(x 2-7, z 0-4) queda libre para el ingeniero y los generales. La fila de tanques caja al fondo (z = −7).",
+ "objetos": [
+  {
+   "nombre": "fabrica_pilar",
+   "desc": "Pilar de hierro de nave industrial (perfil en H de 0,45 m, alto 9) con zapata de hormigón y ménsula arriba."
+  },
+  {
+   "nombre": "fabrica_cercha",
+   "desc": "Cercha de hierro del techo a lo ancho de X (largo 26 m, canto 1,4 m); `en` = centro del cordón inferior."
+  },
+  {
+   "nombre": "fabrica_gancho",
+   "desc": "Gancho de grúa colgado de su cadena: el origen es el punto de arriba, cuelga `alto` m. partes.gancho."
+  },
+  {
+   "nombre": "fabrica_mesa_planos",
+   "desc": "Mesa de taller con planos azules desplegados, una regla y un tintero (1,8 × 0,9 m)."
+  },
+  {
+   "nombre": "tanque",
+   "desc": "Tanque de 6 m de largo (morro a +X, se ve de costado desde +Z). frente: \"inclinado\" (placa a 60°) o \"derecho\" (caja). Partes: torreta, canon, rayas, trayecto."
+  },
+  {
+   "nombre": "tanque-proyectil",
+   "desc": "Proyectil de cañón (0,55 m de largo, punta a +X) con estela de luz opcional hacia −X."
+  }
+ ],
+ "piezas": [
+  "fabrica-estructura.js",
+  "tanque.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "5571c221024b",
+ "fecha": "2026-12-09"
+}

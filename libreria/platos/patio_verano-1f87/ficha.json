@@ -1,0 +1,55 @@
+{
+ "id": "patio_verano-1f87",
+ "plato": "patio_verano",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-1f87",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+ "idioma_video": "es-MX",
+ "que_es": "patio_verano: el mismo vivero en verano, con los arbolitos bajos y de tronco gordísimo. Atardecer (planos 14-15) y\nnoche (16-17). Lo común, en patio_base.js. Marcas e ids como en patio.js (sin multitud).",
+ "objetos": [
+  {
+   "nombre": "arbolito",
+   "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+  },
+  {
+   "nombre": "patio-alcorque",
+   "desc": "Círculo de tierra removida al pie de un arbolito (radio 0,4), pegado al suelo, con su caballón."
+  },
+  {
+   "nombre": "patio-regadera",
+   "desc": "Regadera de cinc (0,45 m de alto) con asa y pitorro hacia +X."
+  },
+  {
+   "nombre": "patio-pala",
+   "desc": "Pala de jardín (1,2 m) clavada en la tierra, algo inclinada."
+  },
+  {
+   "nombre": "patio-manguera",
+   "desc": "Manguera verde enrollada en el suelo (rollo de 0,5 m) con un tramo suelto que serpentea hacia +X `largo` m."
+  },
+  {
+   "nombre": "patio-girasol",
+   "desc": "Girasol de verano (alto 1,8 m) con la flor mirando a +Z y un poco abajo."
+  },
+  {
+   "nombre": "patio-caseta",
+   "desc": "Caseta de tablones (3 × 2,4 m; pared 2,6, cumbrera 3,9) con puerta, ventana con jardinera, farol y hastial libre para un reloj. `luces` enciende la ventana."
+  },
+  {
+   "nombre": "patio-porton",
+   "desc": "Entrada de vivero: postes a ±ancho/2, letrero arriba (texto a las dos caras) y cancela de estacas (partes.hoja; `abierta` en grados, hacia −Z)."
+  }
+ ],
+ "piezas": [
+  "arbolito.js",
+  "patio-aperos.js",
+  "patio-caseta.js",
+  "patio-porton.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "49f95eda00bf",
+ "fecha": "2026-12-09"
+}

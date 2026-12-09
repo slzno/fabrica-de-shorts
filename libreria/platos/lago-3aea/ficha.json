@@ -1,0 +1,28 @@
+{
+ "id": "lago-3aea",
+ "plato": "lago",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3aea",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él ensució su propio hielo: le echó aserrín a cada bloque, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «lago» (planos 1, 6, 7): un lago helado en invierno, de día. El chico y su molde a la derecha, el ingeniero y su\nagujero en el hielo a la izquierda; detrás, el lago helado, pinos y montañas nevadas.",
+ "objetos": [
+  {
+   "nombre": "muro_hielo",
+   "desc": "Muro de hielo de dos mitades (8 × 2,6 m): bloques de vidrio a la izquierda (partes v0..v15, vidrio), bloques café de aserrín a la derecha (cafe), grieta, bandera y balas (ocultas). Mira a +Z."
+  },
+  {
+   "nombre": "bloque_hielo",
+   "desc": "Bloque suelto de hielo (1 × 0,62 × 0,9 m): `tipo` \"vidrio\" (transparente que brilla) o \"cafe\" (con aserrín)."
+  }
+ ],
+ "piezas": [
+  "muro-hielo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "3a7455073ac1",
+ "fecha": "2026-12-09"
+}

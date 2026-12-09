@@ -1,0 +1,2373 @@
+{
+ "platos": {
+  "abajo-9800": {
+   "id": "abajo-9800",
+   "plato": "abajo",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-9800",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «abajo»: corte bajo el agua. Superficie del mar a y = 16, arena a y = 0. Dos zonas separadas 60 m en X:\nvecina (x ≈ -30): barco_vecino (cargas), haz_vecino, sub_vecino debajo y algo por delante, los barriles bajo la popa.\nheroe  (x ≈ +30): barco_heroe (erizo), haz_heroe clavado en sub_heroe, unos 10 m por delante de la proa.\nPlanos 8, 10, 11, 12, 13, 15. Luz por defecto: LUZ_NOCHE (agua profunda azul). Para los planos de atardecer, usa\n`luz: LUZ_ATARDECER` (exportada aquí): una luz por nombre ('noche', 'atardecer') pisa este retoque.",
+   "objetos": [
+    {
+     "nombre": "abajo_alga",
+     "desc": "Alga alta de fondo marino (kelp) de `alto` m con hojas alternas; se mece sola (partes.tallo gira en Z)."
+    },
+    {
+     "nombre": "abajo_burbujas",
+     "desc": "Columna de burbujas translúcidas que suben solas `alto` m y vuelven a empezar. partes.b0..b(n-1)."
+    },
+    {
+     "nombre": "abajo_haz",
+     "desc": "Haz del sonar translúcido (cono cian, vértice en el origen, se abre hacia +X; `largo`, `radio`, `inclina` en grados). partes.haz gira en Z."
+    },
+    {
+     "nombre": "abajo_luz",
+     "desc": "Luz puntual sola, sin cuerpo (`color`, `fuerza`, `alcance`)."
+    },
+    {
+     "nombre": "abajo_peces",
+     "desc": "Banco de `n` pececillos (0,5 m) en una nube de `ancho` × `alto` m; nadan hacia +X y el banco se mece solo (partes.banco)."
+    },
+    {
+     "nombre": "abajo_superficie",
+     "desc": "Superficie del mar vista desde abajo: plano translúcido con ondas que brilla, mirando hacia abajo, y `rayos` de luz que bajan (cristal). `en` = nivel del agua."
+    },
+    {
+     "nombre": "erizo",
+     "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+    },
+    {
+     "nombre": "bombita",
+     "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+    },
+    {
+     "nombre": "corbeta",
+     "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+    },
+    {
+     "nombre": "submarino",
+     "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+    },
+    {
+     "nombre": "haz",
+     "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+    }
+   ],
+   "piezas": [
+    "abajo-alga.js",
+    "abajo-burbujas.js",
+    "abajo-haz.js",
+    "abajo-luz.js",
+    "abajo-peces.js",
+    "abajo-superficie.js",
+    "flota.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e33850253940",
+   "fecha": "2026-12-09"
+  },
+  "astillero-7f10": {
+   "id": "astillero-7f10",
+   "plato": "astillero",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-7f10",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él forró de cobre la panza de su barco, como una olla gigante.",
+   "idioma_video": "es-MX",
+   "que_es": "El astillero del puerto, de día: los dos barcos en seco sobre sus calzos, el de cobre (izquierda) y el de roble (derecha).",
+   "objetos": [
+    {
+     "nombre": "navio",
+     "desc": "Velero del cuento (7 m; proa a +X; de costado desde +Z) en dos mitades: partes.popa y partes.proa giran en Z sobre la quilla (x = 0) para partirlo. `forro`: color del casco forrado (null = madera). `agujeros`: casco agujereado. `tabla: true`: solo un trozo de casco de cerca."
+    }
+   ],
+   "piezas": [
+    "navio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "72e85176cb0f",
+   "fecha": "2026-12-09"
+  },
+  "aula-cdb1": {
+   "id": "aula-cdb1",
+   "plato": "aula",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-cdb1",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+   "idioma_video": "es-MX",
+   "que_es": "Aula de universidad del siglo XIX (plano 5): tres profesores con birrete ante la pizarra «TROYA = MITO».",
+   "objetos": [
+    {
+     "nombre": "aula_pizarra",
+     "desc": "Pizarra de tiza de pared (4,2 × 1,5 m) con marco de madera, repisa con tizas y borrador y un texto grande en tiza. Espalda en z = 0, origen en su borde inferior. Mira a +Z."
+    },
+    {
+     "nombre": "aula_globo",
+     "desc": "Globo terráqueo de mesa (0,6 m) con pie dorado y meridiano."
+    }
+   ],
+   "piezas": [
+    "aula-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "96f1df79d62c",
+   "fecha": "2026-12-09"
+  },
+  "barranco-3e9a": {
+   "id": "barranco-3e9a",
+   "plato": "barranco",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3e9a",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató `barranco` (planos 1, 5-12): el barranco en verano. La geografía es la misma que la de `invierno`\n(piezas/barranco-geo.js). Los dos puentes cruzan a lo largo de X: el del aprendiz (puenteA, «U» de 8 m) delante en\nz = +5; el del maestro (puenteM, recto, con su cordel rojo) detrás en z = −5. Luz 'dia' (11-12: 'atardecer').",
+   "objetos": [
+    {
+     "nombre": "barranco_acantilado",
+     "desc": "Un acantilado del barranco (lado −1 izquierda, +1 derecha): tapa de hierba o nieve en y = 0 con el borde en x = ±15 y paredes de roca en estratos hasta y = −22. Se pone en [0, 0, 0]."
+    },
+    {
+     "nombre": "barranco_pino",
+     "desc": "Pino de cuatro pisos de conos (7 m). `nieve: true` le pone un capuchón de nieve en cada piso."
+    },
+    {
+     "nombre": "barranco_pena",
+     "desc": "Peña facetada (1 m con `tam`); `nieve: true` le pone un capuchón de nieve; `musgo` una mancha verde."
+    },
+    {
+     "nombre": "barranco_rollo",
+     "desc": "Rollo de cuerda en el suelo (0,7 m de diámetro, 0,3 de alto)."
+    },
+    {
+     "nombre": "barranco_carambanos",
+     "desc": "Fila de carámbanos colgando (a lo largo de Z, `largo` m; `en` = la línea de donde cuelgan). `huecos`: [[z0, z1], ...] sin carámbanos."
+    },
+    {
+     "nombre": "barranco_ropa",
+     "desc": "Ropa tendida con pinzas sobre la barandilla de un puente colgante (camisa, calzones a rayas, dos calcetines). partes: camisa, calzones, calcetin1, calcetin2."
+    },
+    {
+     "nombre": "medalla",
+     "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+    },
+    {
+     "nombre": "puente-colgante",
+     "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+    }
+   ],
+   "piezas": [
+    "barranco-geo.js",
+    "barranco-ropa.js",
+    "medalla.js",
+    "puente-colgante.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "8159223143f1",
+   "fecha": "2026-12-09"
+  },
+  "bodega-27d4": {
+   "id": "bodega-27d4",
+   "plato": "bodega",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-27d4",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «bodega»: dentro del navío del maestro, atrapado en el hielo, de noche en invierno (planos 13 y 14).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles cálidos y una escotilla por la que entra la luz\nfría de la luna y la nieve.\n\nPieza con id que la historia mueve:\ntablas   la pared de tablas del fondo (piezas/bodega-tablas.js). En alFotograma:\npiezas.tablas.userData.dobla(k)   k 0..1 (0 recta · 0,3 «un dedo», ~14 cm · 1 «una mano», ~45 cm y rajada)\nEl centro de la panza está en [0, 1.35, -2.39] en reposo y llega a z ≈ -1.95 con k = 1 (marca `panza`).\nMarcas: maestro [-1, 0, 0.6] · tablas [0, 0, -2.45] · panza [0, 1.35, -2.0] (donde mete la mano)\n· maestro_pared [-0.75, 0, -1.55] (de pie junto a la panza, para meter el dedo y la mano).",
+   "objetos": [
+    {
+     "nombre": "bodega_cuaderna",
+     "desc": "Cuaderna de barco: costillas curvas en las dos paredes (x = ±ancho/2) y bao bajo el techo (alto)."
+    },
+    {
+     "nombre": "bodega_escotilla",
+     "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo."
+    },
+    {
+     "nombre": "bodega_farol",
+     "desc": "Farol de barco de latón colgado de una cadena (origen = punto del techo). Luz cálida. partes.farol."
+    },
+    {
+     "nombre": "bodega_hamaca",
+     "desc": "Hamaca de lona colgada a lo largo de Z (largo 1,9 m) con manta roja enrollada y cabos a dos ganchos."
+    },
+    {
+     "nombre": "bodega_rollo",
+     "desc": "Rollo de cabo en el suelo (0,7 m de diámetro, 3 vueltas) con un chicote suelto hacia +X."
+    },
+    {
+     "nombre": "bodega_tablas",
+     "desc": "Pared de 8 tablas de roble con clavos (3,5 × 3 m) entre dos cuadernas; userData.dobla(k) la curva hacia +Z (0 recta, 0,3 un dedo, 1 una mano rajada)."
+    }
+   ],
+   "piezas": [
+    "bodega-cuaderna.js",
+    "bodega-escotilla.js",
+    "bodega-farol.js",
+    "bodega-hamaca.js",
+    "bodega-rollo.js",
+    "bodega-tablas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "966f5e6afaef",
+   "fecha": "2026-12-09"
+  },
+  "bodega-7f10": {
+   "id": "bodega-7f10",
+   "plato": "bodega",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-7f10",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él forró de cobre la panza de su barco, como una olla gigante.",
+   "idioma_video": "es-MX",
+   "que_es": "La bodega del barco de roble: el carpintero ante un trozo del casco (tabla_sana o tabla_comida, en el mismo sitio).",
+   "objetos": [
+    {
+     "nombre": "navio",
+     "desc": "Velero del cuento (7 m; proa a +X; de costado desde +Z) en dos mitades: partes.popa y partes.proa giran en Z sobre la quilla (x = 0) para partirlo. `forro`: color del casco forrado (null = madera). `agujeros`: casco agujereado. `tabla: true`: solo un trozo de casco de cerca."
+    }
+   ],
+   "piezas": [
+    "navio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "56c6ae6e8135",
+   "fecha": "2026-12-09"
+  },
+  "cabina-d06b": {
+   "id": "cabina-d06b",
+   "plato": "cabina",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-d06b",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+   "idioma_video": "en",
+   "que_es": "Plató «cabina»: dentro de la Gemini 4 (junio de 1965). Sala estrecha de 3,4 × 3 × 2,4; la pared del fondo (cara interior\nen z = -1,5) tiene la ventana; fuera, en el espacio negro-azul, la etapa vacía del cohete (`etapa_fuera`).\nPlanos 6 y 9.",
+   "objetos": [
+    {
+     "nombre": "cabina-panel",
+     "desc": "Consola de mandos de cápsula de 1965 (2,8 × 1,08 × 0,6 m) con pilotos, interruptores, relojes y pantallitas. Frente a +Z. partes.palanca."
+    },
+    {
+     "nombre": "cabina-techo",
+     "desc": "Panel de techo de cápsula con interruptores, pilotos y una luz fría. El origen es el punto del techo."
+    },
+    {
+     "nombre": "cabina-asiento",
+     "desc": "Asiento eyectable vacío de cápsula (0,7 × 1,25 m) con arneses amarillos. Mira a +Z."
+    },
+    {
+     "nombre": "cabina-tubos",
+     "desc": "Mazos de cables y tubos de colores por las paredes y el techo de la cabina (sala 3,4 × 3 × 2,4)."
+    },
+    {
+     "nombre": "espacio-nave",
+     "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+    },
+    {
+     "nombre": "espacio-tierra",
+     "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+    },
+    {
+     "nombre": "espacio-orbita",
+     "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+    },
+    {
+     "nombre": "espacio-embudo",
+     "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+    }
+   ],
+   "piezas": [
+    "cabina-panel.js",
+    "espacio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "8f084142a3d4",
+   "fecha": "2026-12-09"
+  },
+  "calle-d2d2": {
+   "id": "calle-d2d2",
+   "plato": "calle",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-d2d2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «calle»: calle de pueblo de montaña nevada. A la izquierda la casita vieja del Llorón (gris azulada, ventanas\nencendidas, valla de madera vieja); a la derecha la casa grande y nueva del vecino (crema, dos pisos, valla blanca,\ncarámbanos en el alero). Planos 3 (dia), 9 (atardecer) y 14 (noche).",
+   "objetos": [
+    {
+     "nombre": "calle_carambanos",
+     "desc": "Fila de carámbanos de hielo colgando (a lo largo de X, `largo` m); `en` es el borde de donde cuelgan."
+    },
+    {
+     "nombre": "calle_muneco",
+     "desc": "Muñeco de nieve de 1,4 m mirando a +Z, con bufanda."
+    },
+    {
+     "nombre": "calle_pino",
+     "desc": "Pino nevado de dibujos (alto 5 m) con nieve en cada piso."
+    }
+   ],
+   "piezas": [
+    "calle-carambanos.js",
+    "calle-muneco.js",
+    "calle-pino.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "c0bc42b50af2",
+   "fecha": "2026-12-09"
+  },
+  "campamento-e836": {
+   "id": "campamento-e836",
+   "plato": "campamento",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-e836",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+   "idioma_video": "es-MX",
+   "que_es": "El campamento de la organización, de noche: la carpa del juez, su mesa con la radio y la hoguera.",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "bde9399c2fea",
+   "fecha": "2026-12-09"
+  },
+  "campo-a352": {
+   "id": "campo-a352",
+   "plato": "campo",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-a352",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "campo · frontera y campo de batalla, 1941 (planos 8-13, 15, 17, 18). Luz por plano: amanecer, dia, noche, atardecer.\nEl T-34 en el origen con el morro a +X; el cañón antitanque en x = 11 apuntando a −X. Eje del disparo despejado\n(x 0..11, z −1..3). La frontera queda a 30 m hacia −X, con la columna alemana en el camino (z = −6).",
+   "objetos": [
+    {
+     "nombre": "campo_caseta",
+     "desc": "Garita de frontera de madera (1,4 m de lado, 2,6 de alto) con tejadillo, puerta abierta y esquinas a rayas; mira a +Z."
+    },
+    {
+     "nombre": "tanque",
+     "desc": "Tanque de 6 m de largo (morro a +X, se ve de costado desde +Z). frente: \"inclinado\" (placa a 60°) o \"derecho\" (caja). Partes: torreta, canon, rayas, trayecto."
+    },
+    {
+     "nombre": "tanque-proyectil",
+     "desc": "Proyectil de cañón (0,55 m de largo, punta a +X) con estela de luz opcional hacia −X."
+    }
+   ],
+   "piezas": [
+    "campo-caseta.js",
+    "tanque.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "d9e0ceccc2ca",
+   "fecha": "2026-12-09"
+  },
+  "campo-cd48": {
+   "id": "campo-cd48",
+   "plato": "campo",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-cd48",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «campo»: prado de heno de día. Izquierda: las hileras de heno tendido del Tortuga; derecha: la pila de pacas verdes\ndel campeón; camino de tierra delante (a lo largo de X); al fondo otro camino con el carro del pueblo, el molino y el pueblo.",
+   "objetos": [
+    {
+     "nombre": "granero",
+     "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+    }
+   ],
+   "piezas": [
+    "granero.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "05e848660591",
+   "fecha": "2026-12-09"
+  },
+  "carrera-27d4": {
+   "id": "carrera-27d4",
+   "plato": "carrera",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-27d4",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «carrera»: la carrera de prueba en mar abierto (planos 8 y 9). Luz de día con el sol algo bajo y cálido.\nEl navío (id navio) corre hacia +X hacia la boya de meta (id boya); la sopera (id sopera) se bambolea más cerca.\nLa estela (id estela) va con el navío; la de la sopera (id estela_sopera), con la sopera: si los actos mueven un barco\nen X, que muevan su estela igual (misma x).",
+   "objetos": [
+    {
+     "nombre": "sopera",
+     "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+    },
+    {
+     "nombre": "navio",
+     "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+    },
+    {
+     "nombre": "carrera_boya",
+     "desc": "Boya de meta flotante (flotación y = 0): flotador rojo y blanco de 1,9 m de diámetro, mástil y bandera a cuadros arriba (~3 m). Se mece sola; partes.cuerpo y partes.bandera."
+    },
+    {
+     "nombre": "carrera_estela",
+     "desc": "Espuma blanca pegada al agua para un barco que avanza hacia +X: bigote de proa, espuma del costado y estela larga. Va con el barco (misma x, z)."
+    },
+    {
+     "nombre": "carrera_gaviota",
+     "desc": "Gaviota en vuelo (1,4 m de envergadura), tarjeta de cara a +Z que da vueltas alrededor de `en` y bate las alas."
+    }
+   ],
+   "piezas": [
+    "barcos.js",
+    "carrera-boya.js",
+    "carrera-estela.js",
+    "carrera-gaviota.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "f532e4a0874e",
+   "fecha": "2026-12-09"
+  },
+  "casa_te-507c": {
+   "id": "casa_te-507c",
+   "plato": "casa_te",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «casa_te» (plano 17): una casa de té de noche-tarde, cálida. Mesa baja de madera con la pila de cinco tazas\n(`id: 'tazas'`) y el chico a su derecha sujetándola (pose `ofrecer`, mira 'izq'). Detrás: celosías de papel que brillan,\nun rollo pintado (cuadro), una balda con jarras y una lámpara de pie. Nada turquesa: el turquesa es del chico.",
+   "objetos": [
+    {
+     "nombre": "casa_te-bloque",
+     "desc": "Bloque liso de color: tam [ancho, alto, fondo], base en y = 0. `edificio: true` para vigas y pilares."
+    },
+    {
+     "nombre": "casa_te-shoji",
+     "desc": "Panel corredero de papel con celosía de madera (ancho × alto); trasera en z = 0, nace en el suelo."
+    },
+    {
+     "nombre": "casa_te-tazas",
+     "desc": "Pila de cinco tazas grandes de atrezo sobre sus platillos (1 m), para tambalearse. partes.taza0..4; bambolea(g, t, amp)."
+    },
+    {
+     "nombre": "casa_te-tetera",
+     "desc": "Tetera de hierro redonda (0,3 m) con asa arqueada y pitorro hacia −X."
+    }
+   ],
+   "piezas": [
+    "casa_te-bloque.js",
+    "casa_te-shoji.js",
+    "casa_te-tazas.js",
+    "casa_te-tetera.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "395394a89012",
+   "fecha": "2026-12-09"
+  },
+  "cima-e836": {
+   "id": "cima-e836",
+   "plato": "cima",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-e836",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+   "idioma_video": "es-MX",
+   "que_es": "La última duna, la más alta: una ladera enorme que sube hacia la derecha, con el sol rojo detrás.",
+   "objetos": [
+    {
+     "nombre": "camioneta",
+     "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+    }
+   ],
+   "piezas": [
+    "camioneta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "86add4ac3827",
+   "fecha": "2026-12-09"
+  },
+  "cocina-d2d2": {
+   "id": "cocina-d2d2",
+   "plato": "cocina",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-d2d2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «cocina»: la cocina pequeña y cálida del Llorón. Planos 1, 5, 6 y 15.\nEl fregadero (id fregadero_lloron) con su gota es el objeto del chiste: en el fondo, centrado, caño a ~1,3 m.",
+   "objetos": [
+    {
+     "nombre": "cocina_estufa",
+     "desc": "Estufa de leña de hierro con tubo, fuego que asoma por la puerta y tetera roja encima (0,8 × 0,6 m). Mira a +Z."
+    },
+    {
+     "nombre": "tuberia",
+     "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+    }
+   ],
+   "piezas": [
+    "cocina-estufa.js",
+    "tuberia.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "b97e744d3876",
+   "fecha": "2026-12-09"
+  },
+  "control-d06b": {
+   "id": "control-d06b",
+   "plato": "control",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-d06b",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+   "idioma_video": "en",
+   "que_es": "Plató «control»: la sala de control de la misión en Houston, 1965 (planos 3 y 10). Luz interior_frio.\nLa cámara mira al fondo (−Z): pantallas grandes en la pared del fondo, dos filas de consolas que miran a cámara\n(la de atrás sobre una tarima), controladores detrás de la primera fila, y el jefe delante con su consola.",
+   "objetos": [
+    {
+     "nombre": "control-orbita",
+     "desc": "Pantalla grande de pared con la Tierra, un aro de órbita y dos puntos. Espalda en z = 0, base en y = 0."
+    },
+    {
+     "nombre": "control-combustible",
+     "desc": "Panel de pared «FUEL 58%» con barra de nivel (partes.nivel, scale.x = fracción de 58 %). Espalda en z = 0, base en y = 0."
+    },
+    {
+     "nombre": "control-consola",
+     "desc": "Consola de control de 1965 (1,8 × 0,9 m, 1,3 de alto) con pupitre inclinado, dos pantallitas, pilotos y un botón rojo grande (partes.boton). Mira a +Z."
+    },
+    {
+     "nombre": "espacio-nave",
+     "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+    },
+    {
+     "nombre": "espacio-tierra",
+     "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+    },
+    {
+     "nombre": "espacio-orbita",
+     "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+    },
+    {
+     "nombre": "espacio-embudo",
+     "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+    }
+   ],
+   "piezas": [
+    "control-piezas.js",
+    "espacio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "a7673f5dc16c",
+   "fecha": "2026-12-09"
+  },
+  "cubierta-9800": {
+   "id": "cubierta-9800",
+   "plato": "cubierta",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-9800",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+   "idioma_video": "es-MX",
+   "que_es": "cubierta: la cubierta de proa del barco del capitán (planos 1, 4, 7, 9, 16; luces dia, atardecer, noche, amanecer).\nCubierta de tablones a y = 0; la proa a +X (punta en x = 18); la borda por el fondo en z = -2,6; el agua en y = -2,4;\nel puente a la izquierda (su cara de proa en x = -3,6). El erizo en el centro, apuntando a +X.",
+   "objetos": [
+    {
+     "nombre": "cubierta_salvavidas",
+     "desc": "Salvavidas rojo y blanco de 0,75 m colgado (el centro en el origen, espalda en z = 0, mira a +Z)."
+    },
+    {
+     "nombre": "cubierta_cabo",
+     "desc": "Cabo adujado en el suelo (rollo de 0,8 m, 0,3 de alto) con un chicote suelto hacia +X."
+    },
+    {
+     "nombre": "cubierta_municion",
+     "desc": "Caja metálica de munición verde gris (0,9 × 0,5 × 0,5 m) con asas, cierres y franja amarilla."
+    },
+    {
+     "nombre": "cubierta_bita",
+     "desc": "Bita doble de amarre (dos columnas de hierro de 0,45 m sobre una placa, a lo largo de X)."
+    },
+    {
+     "nombre": "cubierta_manguerote",
+     "desc": "Manguerote de ventilación (1,7 m): tubo blanco con la boca acampanada mirando a +Z, roja por dentro."
+    },
+    {
+     "nombre": "cubierta_molinete",
+     "desc": "Molinete del ancla (1,6 m a lo largo de Z) con sus dos barbotenes, y la cadena que sale hacia +X por la cubierta hasta `hasta` (x relativa)."
+    },
+    {
+     "nombre": "cubierta_canon",
+     "desc": "Cañón naval de proa sobre su plataforma redonda (radio 1,6, 0,9 de alto), con escudo curvo; el tubo apunta a +X."
+    },
+    {
+     "nombre": "cubierta_casco",
+     "desc": "Cubierta de proa de buque gris: tablones a y = 0, casco hasta y = -2,6, borda de 1 m alrededor (proa a +X)."
+    },
+    {
+     "nombre": "cubierta_puente",
+     "desc": "Superestructura del puente (cara de proa en x = 0 mirando a +X): ojos de buey, puerta estanca, farol, puente acristalado, mástil y chimenea."
+    },
+    {
+     "nombre": "erizo",
+     "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+    },
+    {
+     "nombre": "bombita",
+     "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+    },
+    {
+     "nombre": "corbeta",
+     "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+    },
+    {
+     "nombre": "submarino",
+     "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+    },
+    {
+     "nombre": "haz",
+     "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+    }
+   ],
+   "piezas": [
+    "cubierta-atrezo.js",
+    "cubierta-casco.js",
+    "cubierta-puente.js",
+    "flota.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "1267c0b358b3",
+   "fecha": "2026-12-09"
+  },
+  "dunas-e836": {
+   "id": "dunas-e836",
+   "plato": "dunas",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-e836",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+   "idioma_video": "es-MX",
+   "que_es": "El desierto de arena: dunas suaves, dos carriles de huellas (la del campeón, honda y estrecha; la del chico, plana).",
+   "objetos": [
+    {
+     "nombre": "camioneta",
+     "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+    }
+   ],
+   "piezas": [
+    "camioneta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "010a61f75491",
+   "fecha": "2026-12-09"
+  },
+  "escalinata-1f87": {
+   "id": "escalinata-1f87",
+   "plato": "escalinata",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "escalinata: escalera de piedra empinada del pueblo, de noche (plano 18). Sube hacia −Z.",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "9f33be64fe81",
+   "fecha": "2026-12-09"
+  },
+  "fabrica-a352": {
+   "id": "fabrica-a352",
+   "plato": "fabrica",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-a352",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "fabrica · nave de montaje soviética, 1939 · interior_calido (planos 1-7)\nSala 26 × 20 × 9 m centrada en el origen (fondo en z = −10). El T-34 en el centro, morro a +X; delante de su placa\n(x 2-7, z 0-4) queda libre para el ingeniero y los generales. La fila de tanques caja al fondo (z = −7).",
+   "objetos": [
+    {
+     "nombre": "fabrica_pilar",
+     "desc": "Pilar de hierro de nave industrial (perfil en H de 0,45 m, alto 9) con zapata de hormigón y ménsula arriba."
+    },
+    {
+     "nombre": "fabrica_cercha",
+     "desc": "Cercha de hierro del techo a lo ancho de X (largo 26 m, canto 1,4 m); `en` = centro del cordón inferior."
+    },
+    {
+     "nombre": "fabrica_gancho",
+     "desc": "Gancho de grúa colgado de su cadena: el origen es el punto de arriba, cuelga `alto` m. partes.gancho."
+    },
+    {
+     "nombre": "fabrica_mesa_planos",
+     "desc": "Mesa de taller con planos azules desplegados, una regla y un tintero (1,8 × 0,9 m)."
+    },
+    {
+     "nombre": "tanque",
+     "desc": "Tanque de 6 m de largo (morro a +X, se ve de costado desde +Z). frente: \"inclinado\" (placa a 60°) o \"derecho\" (caja). Partes: torreta, canon, rayas, trayecto."
+    },
+    {
+     "nombre": "tanque-proyectil",
+     "desc": "Proyectil de cañón (0,55 m de largo, punta a +X) con estela de luz opcional hacia −X."
+    }
+   ],
+   "piezas": [
+    "fabrica-estructura.js",
+    "tanque.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "5571c221024b",
+   "fecha": "2026-12-09"
+  },
+  "feria-cd48": {
+   "id": "feria-cd48",
+   "plato": "feria",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-cd48",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «feria»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,\npúblico vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "4996dd6737c5",
+   "fecha": "2026-12-09"
+  },
+  "fuerte-3aea": {
+   "id": "fuerte-3aea",
+   "plato": "fuerte",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3aea",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él ensució su propio hielo: le echó aserrín a cada bloque, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «fuerte»: explanada nevada delante de un fuerte de frontera de piedra, con el muro de hielo en el centro.\nPlanos 2-5, 8-15, 17, 18. Luz del plató: dia (los planos la cambian a atardecer, noche, amanecer).",
+   "objetos": [
+    {
+     "nombre": "muro_hielo",
+     "desc": "Muro de hielo de dos mitades (8 × 2,6 m): bloques de vidrio a la izquierda (partes v0..v15, vidrio), bloques café de aserrín a la derecha (cafe), grieta, bandera y balas (ocultas). Mira a +Z."
+    },
+    {
+     "nombre": "bloque_hielo",
+     "desc": "Bloque suelto de hielo (1 × 0,62 × 0,9 m): `tipo` \"vidrio\" (transparente que brilla) o \"cafe\" (con aserrín)."
+    }
+   ],
+   "piezas": [
+    "muro-hielo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "ff2c4fb24094",
+   "fecha": "2026-12-09"
+  },
+  "graneros-cd48": {
+   "id": "graneros-cd48",
+   "plato": "graneros",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-cd48",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «graneros»: el claro con el granero rojo del campeón (derecha) y el granero viejo del Tortuga (izquierda).\nPortón del campeón en z = -1 (x = 3); portón del viejo en z ≈ -1,1 (x = -6,5).",
+   "objetos": [
+    {
+     "nombre": "granero",
+     "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+    }
+   ],
+   "piezas": [
+    "granero.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "6a355ed46909",
+   "fecha": "2026-12-09"
+  },
+  "hielo-27d4": {
+   "id": "hielo-27d4",
+   "plato": "hielo",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-27d4",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «hielo»: el mar helado del norte, llano y blanco azulado hasta el horizonte, con los dos barcos atrapados.\nLuces: dia (plano 1), atardecer (3, 11), noche (12, 15-19), amanecer (20-22).\n\nPiezas con id que la historia mueve:\nsopera, navio            (piezas/barcos.js; flotación y = 0: el hielo opaco tapa lo que baje de y = 0)\ncanal                    agua del plano 1 alrededor de la sopera (los demás planos: visible = false)\ncresta_s1, cresta_s2     crestas a los lados de la sopera (z = +3,5 / −3,5); cresta_n1, cresta_n2 junto al navío\n(z = +3 / −3). Suben con position.y (hasta +2) y se acercan con position.z (ver hielo-crestas.js)\nagujero                  agua negra bajo el navío, OCULTO en reposo (visible = true en 21-22)\nborde                    el borde del agujero de medir: partes.pared.scale.y = grosor en m (reposo 0,2; plano 12: 2)",
+   "objetos": [
+    {
+     "nombre": "sopera",
+     "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+    },
+    {
+     "nombre": "navio",
+     "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+    },
+    {
+     "nombre": "hielo_bloques",
+     "desc": "Montón de trozos de hielo sueltos (placas inclinadas, bloques facetados y témpanos planos), blancos y azules, en un círculo de `radio` m. Decorado del mar helado."
+    },
+    {
+     "nombre": "hielo_borde",
+     "desc": "Borde cortado de un agujero en el hielo: bloque de hielo (6 × 3 m) con la cara de capas azules y blancas a +Z y el agua oscura del agujero a su pie (a la izquierda). partes.pared.scale.y = grosor en metros (0,2 un palmo; 2 más alto que una persona)."
+    },
+    {
+     "nombre": "hielo_canal",
+     "desc": "Canal de agua oscura abierto en el hielo alrededor de un barco de 9 × 5 m (ponlo en su marca): agua a 2 cm sobre el suelo, labio de hielo roto, témpanos flotando delante (+Z) y un borde de placas levantadas a proa (+X), donde el barco empuja."
+    },
+    {
+     "nombre": "hielo_agujero",
+     "desc": "Agujero de agua negra-azul en el hielo con bordes rotos (13 × 4 m por defecto), pegado 1,5 cm sobre el suelo. Oculto en reposo (`oculto: true`): se enseña con visible = true."
+    },
+    {
+     "nombre": "hielo_crestas",
+     "desc": "Cresta de presión: hilera de placas de hielo inclinadas (blancas y azules, canto roto) a lo largo de X. Origen en la base; en reposo asoman `asoma` m y el resto queda bajo el hielo, así que subir position.y (hasta 2 m) las saca como placas que se montan. `hacia` (±1) = lado Z del barco: se inclinan hacia él. partes.placa0..N."
+    }
+   ],
+   "piezas": [
+    "barcos.js",
+    "hielo-bloques.js",
+    "hielo-borde.js",
+    "hielo-canal.js",
+    "hielo-crestas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "b3df808a5aa5",
+   "fecha": "2026-12-09"
+  },
+  "hisarlik-cdb1": {
+   "id": "hisarlik-cdb1",
+   "plato": "hisarlik",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-cdb1",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+   "idioma_video": "es-MX",
+   "que_es": "Hisarlik (Turquía), 1871-1873: la colina partida por la zanja de Schliemann y el campamento de la excavación delante.",
+   "objetos": [
+    {
+     "nombre": "hisarlik-camara",
+     "desc": "Cámara de fotos de cajón con fuelle sobre trípode de madera (1,6 m), objetivo de latón hacia +Z, paño negro detrás y bandeja de magnesio (partes.fogonazo) en alto."
+    },
+    {
+     "nombre": "troya_capas",
+     "desc": "Colina en corte (ancho × alto × fondo; por defecto 24 × 13,5 × 16 m) con 9 capas de tierra de colores, muros de sillares asomando en cada una, ceniza negra entre capas y hierba arriba. La cara del corte mira a +Z. `zanja`: un canal de `anchoZanja` m a lo largo de Z en x = 0 que baja hasta el techo de la capa 2 (el fondo de la zanja en y = 2·alto/9). `oro`: tesoro que brilla en el fondo de la zanja (partes.oro). partes.brillo1..brillo9: marco que emite alrededor de cada capa en la cara del corte, OCULTOS en reposo (visible = true desde el plano). La capa 6 (Troya VI, la de Aquiles) va algo más roja."
+    },
+    {
+     "nombre": "troya_caballo",
+     "desc": "Caballo de madera de Troya sobre plataforma con 4 ruedas (unos 6 m de largo y 6 de alto). De perfil: la cabeza hacia +X, se ve de costado desde +Z."
+    },
+    {
+     "nombre": "troya_cesto",
+     "desc": "Cesto de ropa sucia gigante de mimbre (1,6 m de ancho, 1,5 de alto, 1 de fondo) ABIERTO por delante (+Z) para ver la ropa apilada en capas de colores: abajo lo viejo y gris, arriba una camiseta roja (partes.hoy)."
+    }
+   ],
+   "piezas": [
+    "hisarlik-camara.js",
+    "troya-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "fd2ce87df270",
+   "fecha": "2026-12-09"
+  },
+  "interior-507c": {
+   "id": "interior-507c",
+   "plato": "interior",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «interior»: dentro de la pagoda. Pozo de madera de 6,4 × 6,4 m y 14,5 de alto con cuatro pisos de vigas rojas que\ndejan un hueco de 2 × 2 m en el centro; por el hueco cuelga el tronco gigante, con la punta a 0,15 m del suelo.\nPlanos 1, 8, 9, 10, 11, 16. Luz interior_calido: farolillos y la luz que entra por la puerta (delante, z = +3,2).\nIds: 'tronco' (partes.tronco), 'pisos' (partes.viga1..viga4). Funciones en ../piezas/interior-tronco.js.",
+   "objetos": [
+    {
+     "nombre": "interior-tronco",
+     "desc": "Tronco gigante (10 m, radio 0,4) colgado de dos cadenas hasta un gancho a 13,7 m; su punta queda a 0,15 m del suelo. partes.tronco (pivote en el gancho)."
+    },
+    {
+     "nombre": "interior-pisos",
+     "desc": "Pozo de la pagoda: cuatro pisos de vigas rojas con hueco central de 2 × 2 m, galerías, barandillas, pilares y viga maestra. partes.viga1..viga4."
+    },
+    {
+     "nombre": "interior-farolillo",
+     "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga). Emite y da luz cálida."
+    }
+   ],
+   "piezas": [
+    "interior-tronco.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "c086433431e2",
+   "fecha": "2026-12-09"
+  },
+  "invernadero-1f87": {
+   "id": "invernadero-1f87",
+   "plato": "invernadero",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «invernadero»: el vivero del jardinero famoso. Césped con flores y una nave de cristal (x −4..4, z −7..3, cumbrera\na 5 m) con la puerta al frente (z = 3) y, dentro, filas de arbolitos altísimos y flaquísimos en macetas de barro a los\ndos lados de un pasillo central libre (x = 0). Planos 4 (fuera → dentro, `dia`), 12 y 13 (dentro, `atardecer`).\n\nPiezas con id: `nave` (partes hoja_izq / hoja_der: la puerta, abierta en reposo; `cierra(nave, k)` en\n../piezas/invernadero-nave.js), `flaco` (el arbolito que dobla el pájaro; partes planta / arriba / copa) y `pajaro`\n(oculto en reposo; partes alas / ala_cerca / ala_lejos; `bate(pajaro, t)` en ../piezas/invernadero-pajaro.js).",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "invernadero_nave",
+     "desc": "Nave de invernadero de cristal (8 × 10 m, paredes de 3 m, cumbrera a 5) con montantes blancos, zócalo de ladrillo, puerta de dos hojas al frente (+Z; partes.hoja_izq / hoja_der) y cartel sobre la puerta."
+    },
+    {
+     "nombre": "invernadero_pajaro",
+     "desc": "Pajarito redondo de 0,3 m (azul celeste, pecho amarillo, pico naranja) de perfil mirando a +X, con el origen en las patas. partes.alas (ala_cerca, ala_lejos) para batir."
+    },
+    {
+     "nombre": "invernadero_regadera",
+     "desc": "Regadera de jardín de 0,4 m con asa arriba y caño largo hacia +X rematado en alcachofa."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "invernadero-nave.js",
+    "invernadero-pajaro.js",
+    "invernadero-regadera.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "de22497ee48b",
+   "fecha": "2026-12-09"
+  },
+  "invierno-3e9a": {
+   "id": "invierno-3e9a",
+   "plato": "invierno",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3e9a",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató `invierno` (planos 13-20): el MISMO barranco que `barranco` (piezas/barranco-geo.js), nevado. Luz propia: día de\ninvierno gris-azul, frío pero con color (planos 13-15); los planos 16-20 le ponen 'noche'.\nLa lluvia helada (id `lluvia`) está oculta en reposo: la sacan los planos 17-20 (`piezas.lluvia.visible = true`).",
+   "objetos": [
+    {
+     "nombre": "barranco_acantilado",
+     "desc": "Un acantilado del barranco (lado −1 izquierda, +1 derecha): tapa de hierba o nieve en y = 0 con el borde en x = ±15 y paredes de roca en estratos hasta y = −22. Se pone en [0, 0, 0]."
+    },
+    {
+     "nombre": "barranco_pino",
+     "desc": "Pino de cuatro pisos de conos (7 m). `nieve: true` le pone un capuchón de nieve en cada piso."
+    },
+    {
+     "nombre": "barranco_pena",
+     "desc": "Peña facetada (1 m con `tam`); `nieve: true` le pone un capuchón de nieve; `musgo` una mancha verde."
+    },
+    {
+     "nombre": "barranco_rollo",
+     "desc": "Rollo de cuerda en el suelo (0,7 m de diámetro, 0,3 de alto)."
+    },
+    {
+     "nombre": "barranco_carambanos",
+     "desc": "Fila de carámbanos colgando (a lo largo de Z, `largo` m; `en` = la línea de donde cuelgan). `huecos`: [[z0, z1], ...] sin carámbanos."
+    },
+    {
+     "nombre": "invierno_farol",
+     "desc": "Farol de aceite colgado de un gancho (`en` = el gancho; cuelga 0,6 m). Emite y da luz cálida. partes.llama."
+    },
+    {
+     "nombre": "invierno_lluvia",
+     "desc": "Lluvia helada: rayas azuladas que caen (caja ancho×alto×fondo; `en` = centro de la base). Se anima sola."
+    },
+    {
+     "nombre": "medalla",
+     "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+    },
+    {
+     "nombre": "puente-colgante",
+     "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+    }
+   ],
+   "piezas": [
+    "barranco-geo.js",
+    "invierno-farol.js",
+    "invierno-lluvia.js",
+    "medalla.js",
+    "puente-colgante.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "7cfe6e5728b8",
+   "fecha": "2026-12-09"
+  },
+  "laboratorio-f0f6": {
+   "id": "laboratorio-f0f6",
+   "plato": "laboratorio",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-f0f6",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «laboratorio»: el laboratorio de fisiología donde miden a Bronce (planos 2, 6 y 10). Se mira desde +Z.",
+   "objetos": [
+    {
+     "nombre": "laboratorio_ecg",
+     "desc": "Monitor de pared con el electrocardiograma (pulso), calor y agua; barra de barrido que corre sola (partes.barrido) y piloto que late (partes.latido). Espalda en z = 0, base en y = 0."
+    },
+    {
+     "nombre": "laboratorio_cinta",
+     "desc": "Cinta de correr de laboratorio (2 × 0,8 m a lo largo de Z, frente con consola hacia −Z), barandillas y consola que emite."
+    },
+    {
+     "nombre": "laboratorio_soporte",
+     "desc": "Pie con ruedas y monitor pequeño de constantes (1,7 m), con cables que caen hacia +X. Pantalla a +Z."
+    }
+   ],
+   "piezas": [
+    "laboratorio-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "c99300effd1f",
+   "fecha": "2026-12-09"
+  },
+  "lago-3aea": {
+   "id": "lago-3aea",
+   "plato": "lago",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3aea",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él ensució su propio hielo: le echó aserrín a cada bloque, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «lago» (planos 1, 6, 7): un lago helado en invierno, de día. El chico y su molde a la derecha, el ingeniero y su\nagujero en el hielo a la izquierda; detrás, el lago helado, pinos y montañas nevadas.",
+   "objetos": [
+    {
+     "nombre": "muro_hielo",
+     "desc": "Muro de hielo de dos mitades (8 × 2,6 m): bloques de vidrio a la izquierda (partes v0..v15, vidrio), bloques café de aserrín a la derecha (cafe), grieta, bandera y balas (ocultas). Mira a +Z."
+    },
+    {
+     "nombre": "bloque_hielo",
+     "desc": "Bloque suelto de hielo (1 × 0,62 × 0,9 m): `tipo` \"vidrio\" (transparente que brilla) o \"cafe\" (con aserrín)."
+    }
+   ],
+   "piezas": [
+    "muro-hielo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "3a7455073ac1",
+   "fecha": "2026-12-09"
+  },
+  "llanura-3aea": {
+   "id": "llanura-3aea",
+   "plato": "llanura",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3aea",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él ensució su propio hielo: le echó aserrín a cada bloque, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «llanura» (plano 16): llanura nevada al amanecer frente al fuerte; el ejército enemigo avanza hacia la cámara (+Z).",
+   "objetos": [
+    {
+     "nombre": "llanura_roca_nevada",
+     "desc": "Roca facetada con un gorro de nieve encima."
+    },
+    {
+     "nombre": "muro_hielo",
+     "desc": "Muro de hielo de dos mitades (8 × 2,6 m): bloques de vidrio a la izquierda (partes v0..v15, vidrio), bloques café de aserrín a la derecha (cafe), grieta, bandera y balas (ocultas). Mira a +Z."
+    },
+    {
+     "nombre": "bloque_hielo",
+     "desc": "Bloque suelto de hielo (1 × 0,62 × 0,9 m): `tipo` \"vidrio\" (transparente que brilla) o \"cafe\" (con aserrín)."
+    }
+   ],
+   "piezas": [
+    "llanura-roca-nevada.js",
+    "muro-hielo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "0d003f51e3c7",
+   "fecha": "2026-12-09"
+  },
+  "malecon-1f87": {
+   "id": "malecon-1f87",
+   "plato": "malecon",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "malecon: el mismo paseo en la noche del huracán (planos 19-22). Árboles plantados en los alcorques:\nlos del aprendiz (t1-t3, bajos y gordos), los del famoso (f1, f2, altos y flacos) y el gigante, que cae sobre el auto.",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "malecon_lluvia",
+     "desc": "Lluvia: `n` trazos inclinados que caen solos dentro de `zona` [x0, z0, x1, z1] (de y = 0 a `alto`). Sin tinta."
+    },
+    {
+     "nombre": "malecon_faro",
+     "desc": "Faro de rayas rojas y blancas (alto ~13 m) sobre su roca. La linterna emite; con `noche` brilla fuerte y su haz gira solo (partes.haz)."
+    },
+    {
+     "nombre": "malecon_velero",
+     "desc": "Velero pequeño (6 m de eslora, a lo largo de X) con vela blanca triangular; se mece solo. Ponlo en la cota del agua."
+    },
+    {
+     "nombre": "malecon_barandilla",
+     "desc": "Barandilla de hierro de `largo` m a lo largo de X (alto 1,05) sobre una albardilla de piedra; postes cada `paso` m."
+    },
+    {
+     "nombre": "malecon_salvavidas",
+     "desc": "Salvavidas rojo y blanco (0,7 m) colgado de un soporte de madera con su poste (1,5 m). Mira a +Z."
+    },
+    {
+     "nombre": "malecon_bolardo",
+     "desc": "Bolardo de fundición (0,8 m) con su anillo dorado."
+    },
+    {
+     "nombre": "malecon_alcorque",
+     "desc": "Alcorque a ras de suelo: círculo de tierra de `radio` con su anillo de piedra. `monton` añade un montón de tierra al lado; `pala` clava una pala."
+    },
+    {
+     "nombre": "malecon_paseo",
+     "desc": "Paseo marítimo: suelo de baldosa en ondas de x0..x1 y de `borde` (z del muro) a `hasta`, arriba en y = 0; muro al mar hasta y = `mar`; escollera al pie."
+    },
+    {
+     "nombre": "malecon_escollera",
+     "desc": "Escollera: fila de rocas grandes a lo largo de X al pie del muro (`largo` m), apoyadas en y = 0 del grupo."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "malecon-lluvia.js",
+    "malecon-mar.js",
+    "malecon-mobiliario.js",
+    "malecon-paseo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "2e87ff64ba1e",
+   "fecha": "2026-12-09"
+  },
+  "malecon_base-1f87": {
+   "id": "malecon_base-1f87",
+   "plato": "malecon_base",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "Lo común de malecon_dia y malecon: el paseo marítimo (z −6..6) con barandilla en z = −6, el mar detrás (más bajo,\ncon su muro y su escollera), farolas cada 6 m en z = −5,5 y la fila de alcorques en z = −3 (x = −9, −6, −3, 0, 3, 6).",
+   "objetos": [
+    {
+     "nombre": "malecon_faro",
+     "desc": "Faro de rayas rojas y blancas (alto ~13 m) sobre su roca. La linterna emite; con `noche` brilla fuerte y su haz gira solo (partes.haz)."
+    },
+    {
+     "nombre": "malecon_velero",
+     "desc": "Velero pequeño (6 m de eslora, a lo largo de X) con vela blanca triangular; se mece solo. Ponlo en la cota del agua."
+    },
+    {
+     "nombre": "malecon_barandilla",
+     "desc": "Barandilla de hierro de `largo` m a lo largo de X (alto 1,05) sobre una albardilla de piedra; postes cada `paso` m."
+    },
+    {
+     "nombre": "malecon_salvavidas",
+     "desc": "Salvavidas rojo y blanco (0,7 m) colgado de un soporte de madera con su poste (1,5 m). Mira a +Z."
+    },
+    {
+     "nombre": "malecon_bolardo",
+     "desc": "Bolardo de fundición (0,8 m) con su anillo dorado."
+    },
+    {
+     "nombre": "malecon_alcorque",
+     "desc": "Alcorque a ras de suelo: círculo de tierra de `radio` con su anillo de piedra. `monton` añade un montón de tierra al lado; `pala` clava una pala."
+    },
+    {
+     "nombre": "malecon_paseo",
+     "desc": "Paseo marítimo: suelo de baldosa en ondas de x0..x1 y de `borde` (z del muro) a `hasta`, arriba en y = 0; muro al mar hasta y = `mar`; escollera al pie."
+    },
+    {
+     "nombre": "malecon_escollera",
+     "desc": "Escollera: fila de rocas grandes a lo largo de X al pie del muro (`largo` m), apoyadas en y = 0 del grupo."
+    }
+   ],
+   "piezas": [
+    "malecon-mar.js",
+    "malecon-mobiliario.js",
+    "malecon-paseo.js"
+   ],
+   "foto": "",
+   "motor": "3a894e72ccb1",
+   "huella": "77958753ec88",
+   "fecha": "2026-12-09"
+  },
+  "malecon_dia-1f87": {
+   "id": "malecon_dia-1f87",
+   "plato": "malecon_dia",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "malecon_dia: el paseo marítimo a pleno sol, con la fila de alcorques todavía vacíos (plano 2).\nCarretilla con tierra, sacos y vallas de obra: van a plantar.",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "malecon_faro",
+     "desc": "Faro de rayas rojas y blancas (alto ~13 m) sobre su roca. La linterna emite; con `noche` brilla fuerte y su haz gira solo (partes.haz)."
+    },
+    {
+     "nombre": "malecon_velero",
+     "desc": "Velero pequeño (6 m de eslora, a lo largo de X) con vela blanca triangular; se mece solo. Ponlo en la cota del agua."
+    },
+    {
+     "nombre": "malecon_barandilla",
+     "desc": "Barandilla de hierro de `largo` m a lo largo de X (alto 1,05) sobre una albardilla de piedra; postes cada `paso` m."
+    },
+    {
+     "nombre": "malecon_salvavidas",
+     "desc": "Salvavidas rojo y blanco (0,7 m) colgado de un soporte de madera con su poste (1,5 m). Mira a +Z."
+    },
+    {
+     "nombre": "malecon_bolardo",
+     "desc": "Bolardo de fundición (0,8 m) con su anillo dorado."
+    },
+    {
+     "nombre": "malecon_alcorque",
+     "desc": "Alcorque a ras de suelo: círculo de tierra de `radio` con su anillo de piedra. `monton` añade un montón de tierra al lado; `pala` clava una pala."
+    },
+    {
+     "nombre": "malecon_paseo",
+     "desc": "Paseo marítimo: suelo de baldosa en ondas de x0..x1 y de `borde` (z del muro) a `hasta`, arriba en y = 0; muro al mar hasta y = `mar`; escollera al pie."
+    },
+    {
+     "nombre": "malecon_escollera",
+     "desc": "Escollera: fila de rocas grandes a lo largo de X al pie del muro (`largo` m), apoyadas en y = 0 del grupo."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "malecon-mar.js",
+    "malecon-mobiliario.js",
+    "malecon-paseo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "561d16fef1ee",
+   "fecha": "2026-12-09"
+  },
+  "mar-7f10": {
+   "id": "mar-7f10",
+   "plato": "mar",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-7f10",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él forró de cobre la panza de su barco, como una olla gigante.",
+   "idioma_video": "es-MX",
+   "que_es": "El mar del Caribe: el roble delante (izquierda) y el de cobre detrás (derecha). Luz por plano: dia, atardecer, noche.",
+   "objetos": [
+    {
+     "nombre": "navio",
+     "desc": "Velero del cuento (7 m; proa a +X; de costado desde +Z) en dos mitades: partes.popa y partes.proa giran en Z sobre la quilla (x = 0) para partirlo. `forro`: color del casco forrado (null = madera). `agujeros`: casco agujereado. `tabla: true`: solo un trozo de casco de cerca."
+    }
+   ],
+   "piezas": [
+    "navio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "aeab110af3b3",
+   "fecha": "2026-12-09"
+  },
+  "mar-9800": {
+   "id": "mar-9800",
+   "plato": "mar",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-9800",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «mar»: el Atlántico abierto con el convoy (planos 2, 3, 6, 17). Proas a +X; la cámara mira desde +Z.\nvecina en el centro (0, 0, 0); heroe delante y a la derecha (14, 0, 10); los mercantes al fondo.\nFlotación de las corbetas en y = 0, cubierta en y = 2.",
+   "objetos": [
+    {
+     "nombre": "erizo",
+     "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+    },
+    {
+     "nombre": "bombita",
+     "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+    },
+    {
+     "nombre": "corbeta",
+     "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+    },
+    {
+     "nombre": "submarino",
+     "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+    },
+    {
+     "nombre": "haz",
+     "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+    },
+    {
+     "nombre": "mar_cresta",
+     "desc": "Cresta de ola con espuma blanca (2,4 m de largo, 0,5 de alto) que cabecea sola; para el mar abierto."
+    },
+    {
+     "nombre": "mar_estela",
+     "desc": "Espuma de un barco en marcha (proa a +X; `en` = centro del barco): bigote de proa, espuma del costado y estela en V de `largo` m detrás de la popa."
+    },
+    {
+     "nombre": "mar_gaviota",
+     "desc": "Gaviota en vuelo de 1,4 m de envergadura (`en` = el cuerpo, en el aire; vuela hacia +X). Aletea sola (partes.ala_i, ala_d)."
+    },
+    {
+     "nombre": "mar_humo",
+     "desc": "Penacho de humo de chimenea (`en` = boca de la chimenea): 7 bolas grises que suben y se alejan hacia −X, latiendo despacio."
+    }
+   ],
+   "piezas": [
+    "flota.js",
+    "mar-cresta.js",
+    "mar-estela.js",
+    "mar-gaviota.js",
+    "mar-humo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "d2e0b0973c07",
+   "fecha": "2026-12-09"
+  },
+  "mit-d06b": {
+   "id": "mit-d06b",
+   "plato": "mit",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-d06b",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+   "idioma_video": "en",
+   "que_es": "Plató «mit»: el despacho del Doctor Rendezvous en una universidad de los sesenta. Planos 4, 5, 13, 15.",
+   "objetos": [
+    {
+     "nombre": "espacio-nave",
+     "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+    },
+    {
+     "nombre": "espacio-tierra",
+     "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+    },
+    {
+     "nombre": "espacio-orbita",
+     "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+    },
+    {
+     "nombre": "espacio-embudo",
+     "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+    },
+    {
+     "nombre": "mit-pizarra",
+     "desc": "Pizarra de tiza de pared (2,4 × 1,3 m) con RENDEZVOUS, una bola y dos aros. Trasera en z=0, origen en su borde inferior."
+    },
+    {
+     "nombre": "mit-tesis",
+     "desc": "Torre de papel de la tesis (0,45 × 0,34 m de planta y 1,9 m de alto), resmas blancas torcidas con alguna carpeta."
+    },
+    {
+     "nombre": "mit-cohete",
+     "desc": "Maqueta de cohete blanco y rojo sobre peana (0,6 m)."
+    }
+   ],
+   "piezas": [
+    "espacio.js",
+    "mit-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "a5af948fa1b3",
+   "fecha": "2026-12-09"
+  },
+  "museo-f0f6": {
+   "id": "museo-f0f6",
+   "plato": "museo",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-f0f6",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «museo»: la cámara de piedra donde está, en su pedestal, la armadura micénica de Dendra (y la cola de camarón\nde la comparación en el pedestal de al lado). Luz interior_calido (planos 3, 4, 5, 17) y noche (13, 14, la pone el acto).",
+   "objetos": [
+    {
+     "nombre": "dendra",
+     "desc": "Armadura micénica de Dendra sobre su soporte (1,9 m): casco de colmillos, gola, hombreras, coraza y cuatro aros de faldar solapados atados con cuero (partes.aro0..3, hombro_izq/der). `ondula` las hace resbalar unas sobre otras; `dobla` en grados. tipo \"camaron\": cola de camarón de 1,4 m (partes.seg0..5) que se curva."
+    }
+   ],
+   "piezas": [
+    "dendra.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e96f258aa29f",
+   "fecha": "2026-12-09"
+  },
+  "orbita-d06b": {
+   "id": "orbita-d06b",
+   "plato": "orbita",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-d06b",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+   "idioma_video": "en",
+   "que_es": "El espacio, 1965. Tres zonas:\nprincipal (origen): la Tierra grande abajo (radio 150, su punto más alto en y = −12), las cuatro naves, la Luna lejos.\nmaqueta (x = 200): Tierra pequeña con dos aros de órbita y una navecita.\nluna (x = −200): suelo de la Luna (se pisa en y = 0) con rocas, y la Tierra en el cielo.\nLuz: `luzNoche` (la del plató) y `luzAmanecer` (planos 16-17: el sol asoma por el borde de la Tierra). Se exportan para\nusarlas en los planos: luz: { de: luzNoche, a: luzAmanecer, desde: 'p177', hasta: 'p186' }.",
+   "objetos": [
+    {
+     "nombre": "espacio-nave",
+     "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+    },
+    {
+     "nombre": "espacio-tierra",
+     "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+    },
+    {
+     "nombre": "espacio-orbita",
+     "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+    },
+    {
+     "nombre": "espacio-embudo",
+     "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+    }
+   ],
+   "piezas": [
+    "espacio.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "8ba6c3a358e8",
+   "fecha": "2026-12-09"
+  },
+  "pajar-cd48": {
+   "id": "pajar-cd48",
+   "plato": "pajar",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-cd48",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «pajar»: dentro del granero del campeón. Tablones rojos, muro de pacas verdes al fondo y el termómetro de sonda\nclavado en una pila de pacas delante, con la esfera por encima de las cabezas. Planos 11 (medio campeón → detalle), 12 y 15.",
+   "objetos": [
+    {
+     "nombre": "granero",
+     "desc": "Granero rojo de techo quebrado con portón de dos hojas, o pila de pacas de heno, o termómetro de sonda con cartel (tipo)."
+    },
+    {
+     "nombre": "pajar-vigas",
+     "desc": "Armazón de vigas de un granero por dentro: postes junto a las paredes laterales, tirantes a lo ancho y jabalcones en diagonal."
+    }
+   ],
+   "piezas": [
+    "granero.js",
+    "pajar-vigas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "54b85ad04662",
+   "fecha": "2026-12-09"
+  },
+  "parque-a352": {
+   "id": "parque-a352",
+   "plato": "parque",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-a352",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "",
+   "objetos": [
+    {
+     "nombre": "parque_reflejo",
+     "desc": "Reflejo de luz sobre agua de noche: tiras emisivas cortadas a lo largo de X, pegadas al suelo."
+    }
+   ],
+   "piezas": [
+    "parque-reflejo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "2923b52dc1a3",
+   "fecha": "2026-12-09"
+  },
+  "patio-1f87": {
+   "id": "patio-1f87",
+   "plato": "patio",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "patio (primavera): el vivero del aprendiz al amanecer (plano 1) y de día (planos 5-8). Lo común, en patio_base.js.\nMarcas: terremoto, alcalde_puerta, alcalde, valla_alcalde. Piezas con id: heroe, reloj, porton (partes.hoja), caseta,\nfila<f>_<n> (los 12 arbolitos). Multitud `mirones` tras la valla (solo para el plano 8).",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "patio-alcorque",
+     "desc": "Círculo de tierra removida al pie de un arbolito (radio 0,4), pegado al suelo, con su caballón."
+    },
+    {
+     "nombre": "patio-regadera",
+     "desc": "Regadera de cinc (0,45 m de alto) con asa y pitorro hacia +X."
+    },
+    {
+     "nombre": "patio-pala",
+     "desc": "Pala de jardín (1,2 m) clavada en la tierra, algo inclinada."
+    },
+    {
+     "nombre": "patio-manguera",
+     "desc": "Manguera verde enrollada en el suelo (rollo de 0,5 m) con un tramo suelto que serpentea hacia +X `largo` m."
+    },
+    {
+     "nombre": "patio-girasol",
+     "desc": "Girasol de verano (alto 1,8 m) con la flor mirando a +Z y un poco abajo."
+    },
+    {
+     "nombre": "patio-caseta",
+     "desc": "Caseta de tablones (3 × 2,4 m; pared 2,6, cumbrera 3,9) con puerta, ventana con jardinera, farol y hastial libre para un reloj. `luces` enciende la ventana."
+    },
+    {
+     "nombre": "patio-porton",
+     "desc": "Entrada de vivero: postes a ±ancho/2, letrero arriba (texto a las dos caras) y cancela de estacas (partes.hoja; `abierta` en grados, hacia −Z)."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "patio-aperos.js",
+    "patio-caseta.js",
+    "patio-porton.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "64b122164e58",
+   "fecha": "2026-12-09"
+  },
+  "patio_base-1f87": {
+   "id": "patio_base-1f87",
+   "plato": "patio_base",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "Lo común de los platós `patio` (primavera) y `patio_verano`: el vivero del aprendiz, a las afueras del pueblo.\nValla de estacas al fondo (z = −5, x −8..8) con la entrada en x 4,5–6 (letrero VIVERO), caseta de madera a la izquierda\ncon el reloj (`id: 'reloj'`) en el hastial, tres filas de 4 arbolitos (x −3..3; z −1,5 / −2,8 / −4) y el `heroe`.\nZona de actuación libre: x −1,5..3, z −1..2, y el camino de la puerta [5,2, −5,6] a la marca `alcalde` [1,9, 1,0].",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "patio-alcorque",
+     "desc": "Círculo de tierra removida al pie de un arbolito (radio 0,4), pegado al suelo, con su caballón."
+    },
+    {
+     "nombre": "patio-regadera",
+     "desc": "Regadera de cinc (0,45 m de alto) con asa y pitorro hacia +X."
+    },
+    {
+     "nombre": "patio-pala",
+     "desc": "Pala de jardín (1,2 m) clavada en la tierra, algo inclinada."
+    },
+    {
+     "nombre": "patio-manguera",
+     "desc": "Manguera verde enrollada en el suelo (rollo de 0,5 m) con un tramo suelto que serpentea hacia +X `largo` m."
+    },
+    {
+     "nombre": "patio-girasol",
+     "desc": "Girasol de verano (alto 1,8 m) con la flor mirando a +Z y un poco abajo."
+    },
+    {
+     "nombre": "patio-caseta",
+     "desc": "Caseta de tablones (3 × 2,4 m; pared 2,6, cumbrera 3,9) con puerta, ventana con jardinera, farol y hastial libre para un reloj. `luces` enciende la ventana."
+    },
+    {
+     "nombre": "patio-porton",
+     "desc": "Entrada de vivero: postes a ±ancho/2, letrero arriba (texto a las dos caras) y cancela de estacas (partes.hoja; `abierta` en grados, hacia −Z)."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "patio-aperos.js",
+    "patio-caseta.js",
+    "patio-porton.js"
+   ],
+   "foto": "",
+   "motor": "3a894e72ccb1",
+   "huella": "8c2a7c7f9d92",
+   "fecha": "2026-12-09"
+  },
+  "patio_verano-1f87": {
+   "id": "patio_verano-1f87",
+   "plato": "patio_verano",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "patio_verano: el mismo vivero en verano, con los arbolitos bajos y de tronco gordísimo. Atardecer (planos 14-15) y\nnoche (16-17). Lo común, en patio_base.js. Marcas e ids como en patio.js (sin multitud).",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "patio-alcorque",
+     "desc": "Círculo de tierra removida al pie de un arbolito (radio 0,4), pegado al suelo, con su caballón."
+    },
+    {
+     "nombre": "patio-regadera",
+     "desc": "Regadera de cinc (0,45 m de alto) con asa y pitorro hacia +X."
+    },
+    {
+     "nombre": "patio-pala",
+     "desc": "Pala de jardín (1,2 m) clavada en la tierra, algo inclinada."
+    },
+    {
+     "nombre": "patio-manguera",
+     "desc": "Manguera verde enrollada en el suelo (rollo de 0,5 m) con un tramo suelto que serpentea hacia +X `largo` m."
+    },
+    {
+     "nombre": "patio-girasol",
+     "desc": "Girasol de verano (alto 1,8 m) con la flor mirando a +Z y un poco abajo."
+    },
+    {
+     "nombre": "patio-caseta",
+     "desc": "Caseta de tablones (3 × 2,4 m; pared 2,6, cumbrera 3,9) con puerta, ventana con jardinera, farol y hastial libre para un reloj. `luces` enciende la ventana."
+    },
+    {
+     "nombre": "patio-porton",
+     "desc": "Entrada de vivero: postes a ±ancho/2, letrero arriba (texto a las dos caras) y cancela de estacas (partes.hoja; `abierta` en grados, hacia −Z)."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "patio-aperos.js",
+    "patio-caseta.js",
+    "patio-porton.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "49f95eda00bf",
+   "fecha": "2026-12-09"
+  },
+  "plaza-1f87": {
+   "id": "plaza-1f87",
+   "plato": "plaza",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-1f87",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Cada mañana sacudía sus propios árboles, como si quisiera arrancarlos.",
+   "idioma_video": "es-MX",
+   "que_es": "plaza — el concurso de viveros en la plaza del pueblo (planos 3, 9, 10 y 11).\nTarima con atril y pancarta al fondo-centro; exposición (dos arbolitos y la vara) a la izquierda; podio y puesto\nde vivero (con el cartel CERRADO) a la derecha; público a los dos lados; casas alrededor y banderines cruzados.",
+   "objetos": [
+    {
+     "nombre": "arbolito",
+     "desc": "Arbolito de vivero (alto total `alto` m, tronco de radio `grosor`, copa de bolas de radio `copa`), con maceta opcional. partes.planta (base), partes.arriba (rotura), partes.copa."
+    },
+    {
+     "nombre": "plaza_cerrado",
+     "desc": "Letrero de tablas con CERRADO (1,7 × 0,52 m) colgado de dos cordeles; origen en el centro del letrero, mira a +Z."
+    },
+    {
+     "nombre": "plaza_puesto",
+     "desc": "Puesto de vivero (2,6 × 1,3 m; alto 2,5): mostrador, toldo de rayas, rótulo y plantas en maceta. Se compra por +Z; el frente del toldo (faldón) en z = fondo/2 + 0,33, de y 1,76 a 2,0."
+    },
+    {
+     "nombre": "plaza_vara",
+     "desc": "Vara de medir de 4 m (rayas rojas y blancas cada 0,5 m) sobre una base de 0,36 m. partes.vara (pivote en la base)."
+    }
+   ],
+   "piezas": [
+    "arbolito.js",
+    "plaza-cerrado.js",
+    "plaza-puesto.js",
+    "plaza-vara.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "94d8ac02ef46",
+   "fecha": "2026-12-09"
+  },
+  "plaza-3e9a": {
+   "id": "plaza-3e9a",
+   "plato": "plaza",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3e9a",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «plaza» (planos 2 y 3): la plaza en fiesta de un pueblo de montaña, de día.\nTarima al centro-fondo (tablero a y = 0,9) con la pancarta «¡UN SOLO PUENTE!» detrás; la gente delante, de espaldas,\nmirando a la tarima; a la derecha, donde acaba el adoquín, el camino de tierra que sale del pueblo con el cartel\nflecha «ADIÓS».",
+   "objetos": [
+    {
+     "nombre": "plaza_pancarta",
+     "desc": "Pancarta de fiesta de dos líneas (ancho × altoTela) entre dos mástiles de `alto` m; la tela cuelga con su borde de arriba a `alto` − 0,15. Mira a +Z."
+    }
+   ],
+   "piezas": [
+    "plaza-pancarta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "68139a4c9f9d",
+   "fecha": "2026-12-09"
+  },
+  "plaza-507c": {
+   "id": "plaza-507c",
+   "plato": "plaza",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «plaza»: la plaza del pueblo con las dos torres de la competición (piedra a la izquierda, pagoda a la derecha).\nPlanos 6, 7, 13, 14, 15, 18-25. Luz `dia`; los planos la cambian a `atardecer` y `noche` (antorchas y braseros dan los\ncharcos cálidos). Libre: z de −4 a +3 delante de las torres (actores) y el suelo delante de la torre de piedra\n(x −8..−3, z −4,5..+5), donde acaba tendida su mitad de arriba.",
+   "objetos": [
+    {
+     "nombre": "pagoda",
+     "desc": "Pagoda de madera de cinco tejados (~17 m) con campanillas en los aleros y un tronco colgado por dentro que no toca el suelo (se ve por la puerta del piso bajo). partes.piso0..4, campana<i>_<k>, tronco, remate."
+    },
+    {
+     "nombre": "plaza_sillares",
+     "desc": "Montón de sillares de piedra apilados (1,6 × 1,2 m, 1,1 de alto) con un cubo de argamasa y su paleta al lado."
+    },
+    {
+     "nombre": "plaza_tablones",
+     "desc": "Pila de tablones cruzados (2,6 m) con un caballete y una teja roja suelta apoyada."
+    },
+    {
+     "nombre": "torre_piedra",
+     "desc": "Torre cuadrada de sillares de cuatro cuerpos (16,8 m) con puerta en arco al frente (+Z) y un lazo de oro en la puerta. partes.nivel0..3, arriba (se parte a 8 m), cinta."
+    }
+   ],
+   "piezas": [
+    "pagoda.js",
+    "plaza-sillares.js",
+    "plaza-tablones.js",
+    "torre-piedra.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "75c74e4dfe8f",
+   "fecha": "2026-12-09"
+  },
+  "plaza-d2d2": {
+   "id": "plaza-d2d2",
+   "plato": "plaza",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-d2d2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «plaza»: plaza de pueblo de montaña nevada, de día, con el concurso de ahorro de agua.\nPodio (kit) en [0,0,-2]: puesto 1 centro (0,9 m), 2 a la izquierda (x -0,9; 0,6 m), 3 a la derecha (x +0,9; 0,4 m).",
+   "objetos": [
+    {
+     "nombre": "plaza_muneco",
+     "desc": "Muñeco de nieve (1,5 m) con bufanda y cubo de sombrero. Mira a +Z."
+    },
+    {
+     "nombre": "tuberia",
+     "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+    }
+   ],
+   "piezas": [
+    "plaza-muneco.js",
+    "tuberia.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "4759c9396da4",
+   "fecha": "2026-12-09"
+  },
+  "pueblo-507c": {
+   "id": "pueblo-507c",
+   "plato": "pueblo",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «pueblo» (plano 12): la calle mayor del pueblo, casas a los dos lados, puestos y banderines, los vecinos\nriéndose del chico en medio; al fondo, por encima de los tejados, la pagoda (z = −40).\nLa calle va a lo largo de Z (el fondo en −Z); el chico en [0, 0, 0] con un claro de unos 2 m alrededor.",
+   "objetos": [
+    {
+     "nombre": "pagoda",
+     "desc": "Pagoda de madera de cinco tejados (~17 m) con campanillas en los aleros y un tronco colgado por dentro que no toca el suelo (se ve por la puerta del piso bajo). partes.piso0..4, campana<i>_<k>, tronco, remate."
+    }
+   ],
+   "piezas": [
+    "pagoda.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "990adaa14060",
+   "fecha": "2026-12-09"
+  },
+  "puerto-27d4": {
+   "id": "puerto-27d4",
+   "plato": "puerto",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-27d4",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «puerto»: el muelle del pueblo a pleno día. Muelle de tablones a lo largo de X (cubierta en y = 0, borde en\nz = 1,5); el agua del puerto 0,4 m más abajo, para que se vea el canto con sus pilotes. Amarrados al borde, el navío\nalto y afilado del maestro (derecha) y la sopera redonda del chico (izquierda). Enfrente, la otra orilla con el pueblo\nde casas de colores y el faro; al fondo, las montañas. Planos 4–7 y 10 (cámara en +Z mirando a −Z).",
+   "objetos": [
+    {
+     "nombre": "sopera",
+     "desc": "Barco redondo como una sopera (9 × 5,3 m): casco de cuenco sin quilla, crema con franja azul, fondo rojo bajo la flotación (y = 0), asas de sopera a proa (+X) y popa, caseta-tapa con pomo y un palo corto con vela y banderín naranja."
+    },
+    {
+     "nombre": "navio",
+     "desc": "Navío alto, estrecho y afilado de costados rectos (11 × 2,7 m; borda a 2,4 m sobre la flotación y = 0), de roble oscuro con franja azul y fondo rojo, dos palos altos con velas blancas, bauprés a proa (+X). partes.proa / partes.popa giran en Z para partirlo por la mitad; `roto` 0..1."
+    },
+    {
+     "nombre": "puerto_ancla",
+     "desc": "Ancla negra de 1,7 m de pie (los brazos en el plano XY, se ve entera desde +Z), con argolla y cepo de madera."
+    },
+    {
+     "nombre": "puerto_faro",
+     "desc": "Faro troncocónico de franjas blanca y roja (13 m) con balconcillo, linterna que brilla y cúpula."
+    },
+    {
+     "nombre": "puerto_gaviotas",
+     "desc": "Bandada de n gaviotas blancas de 1 m de envergadura que aletean y planean despacio en una zona del cielo."
+    },
+    {
+     "nombre": "puerto_muelle",
+     "desc": "Muelle de tablones a lo largo de X (cubierta en y = 0, borde hacia −Z en z = borde), canto de viga, pilotes con verdín y pantalán opcional."
+    },
+    {
+     "nombre": "puerto_noray",
+     "desc": "Noray de hierro (0,5 m) con cabo de amarre que va hasta `cabo` (relativo) colgando `caida` m."
+    },
+    {
+     "nombre": "puerto_orilla",
+     "desc": "Orilla de enfrente: muro de sillares de `alto` m sobre el agua (cara a +Z) y tierra detrás (franja de adoquín y hierba)."
+    },
+    {
+     "nombre": "puerto_rollo",
+     "desc": "Rollo de cabo enrollado en el suelo (`radio` 0,45 m, unas vueltas apiladas)."
+    }
+   ],
+   "piezas": [
+    "barcos.js",
+    "puerto-ancla.js",
+    "puerto-faro.js",
+    "puerto-gaviotas.js",
+    "puerto-muelle.js",
+    "puerto-noray.js",
+    "puerto-orilla.js",
+    "puerto-rollo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "10f761a68743",
+   "fecha": "2026-12-09"
+  },
+  "radio-9800": {
+   "id": "radio-9800",
+   "plato": "radio",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-9800",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él llenó la proa de su barco con bombas que, si fallaban, ni siquiera explotaban.",
+   "idioma_video": "es-MX",
+   "que_es": "La sala de radio y sonar de la corbeta vecina (planos 5 y 14). Interior pequeño de chapa pintada; se mira de frente (+Z).",
+   "objetos": [
+    {
+     "nombre": "erizo",
+     "desc": "Lanzador antisubmarino «erizo» (Hedgehog): base verde oliva de 1,3 × 1,1 m con 24 bombitas en 4 filas inclinadas hacia +X. partes.bombas (ocúltalas para «ya disparado\")."
+    },
+    {
+     "nombre": "bombita",
+     "desc": "Una bomba del erizo suelta (0,6 m; la punta hacia +X; el centro en el origen), con su anillo amarillo y aletas."
+    },
+    {
+     "nombre": "corbeta",
+     "desc": "Corbeta escolta gris de la Segunda Guerra (18 × 3,2 m; flotación en y = 0, cubierta a y = 2; proa a +X): puente blanco, chimenea con franja, mástil, número en el costado. `erizo` monta el erizo en la proa (partes.erizo, en x = 5,6); `cargas` pone una rampa de barriles negros en la popa (partes.cargas)."
+    },
+    {
+     "nombre": "submarino",
+     "desc": "Submarino gris oscuro (14 m; proa a +X; `en` = centro del casco, radio 1,1) con torre, periscopio y franja."
+    },
+    {
+     "nombre": "haz",
+     "desc": "Haz del sonar: cono translúcido cian (vértice en el origen, se abre hacia +X; `largo` 14, `radio` 4). partes.haz gira en Z (negativo = más abajo)."
+    },
+    {
+     "nombre": "radio_aparato",
+     "desc": "Radio militar antigua (0,6 × 0,45 × 0,35 m por defecto) con diales, perillas y medidor que emite. Frente a +Z."
+    },
+    {
+     "nombre": "radio_auriculares",
+     "desc": "Cascos de radio antiguos de 25 cm tumbados sobre una mesa, con cable hacia −Z."
+    },
+    {
+     "nombre": "radio_microfono",
+     "desc": "Micrófono antiguo de pie: base, barra de `alto` m y cápsula en su aro (partes.cabeza). Frente a +Z."
+    },
+    {
+     "nombre": "radio_ojo",
+     "desc": "Ojo de buey de latón (0,5 m) con mar y cielo pintados detrás del cristal. Trasera en z = 0, origen en el centro."
+    },
+    {
+     "nombre": "radio_salvavidas",
+     "desc": "Salvavidas de 0,7 m blanco con 4 franjas rojas, de pared. Trasera en z = 0, origen en el centro."
+    },
+    {
+     "nombre": "radio_sonar",
+     "desc": "Consola de sonar de 0,7 × 0,9 m con pantalla redonda verde y barrido que gira (partes.barrido). Espalda en z = 0."
+    },
+    {
+     "nombre": "radio_tuberias",
+     "desc": "Haz de 3 tuberías a lo largo de X (`largo`) colgadas del techo; una baja `baja` m en x = `xBaja` con volante rojo."
+    }
+   ],
+   "piezas": [
+    "flota.js",
+    "radio-aparato.js",
+    "radio-auriculares.js",
+    "radio-microfono.js",
+    "radio-ojo.js",
+    "radio-salvavidas.js",
+    "radio-sonar.js",
+    "radio-tuberias.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "7d76aadf9cae",
+   "fecha": "2026-12-09"
+  },
+  "rio-3e9a": {
+   "id": "rio-3e9a",
+   "plato": "rio",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3e9a",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató `rio` (plano 21): el fondo del barranco de noche, con lluvia helada. El río corre a lo largo de Z por el centro\n(x de −4,5 a 4,5; el agua en y = 0,024) entre dos paredes de roca de 22 m (la cara a ±9,5 m en el pie y a ±14,6 arriba).\nArriba, entre los bordes nevados con pinos, la luna y una franja de tormenta con su rayo.\nEl portal del puente del maestro (id `portal`, con la medalla dentro) reposa medio hundido en `agua`: el plano lo trae\ncayendo desde arriba con alFotograma.",
+   "objetos": [
+    {
+     "nombre": "medalla",
+     "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+    },
+    {
+     "nombre": "rio_brillos",
+     "desc": "Reflejos de luna sobre el agua: trazos que emiten en una banda `ancho` × `largo` (eje Z), encima del agua."
+    },
+    {
+     "nombre": "rio_espuma",
+     "desc": "Espuma y ondas de una salpicadura: anillos rotos de espuma alrededor del origen, encima del agua. partes.anillo1 / anillo2."
+    },
+    {
+     "nombre": "rio_gotas",
+     "desc": "Anillos de gotas de lluvia sobre el agua (zona `ancho` × `largo`, centrada), encima del agua."
+    },
+    {
+     "nombre": "rio_placa",
+     "desc": "Placa de hielo o escarcha irregular pegada al suelo (`ancho` × `fondo`), con grietas."
+    },
+    {
+     "nombre": "rio_roca",
+     "desc": "Roca mojada con escarcha encima y carámbanos cortos (`tam` m)."
+    },
+    {
+     "nombre": "rio_lluvia",
+     "desc": "Lluvia helada: rayas finas azuladas que caen (pura de t) en `zona` [x0,z0,x1,z1] hasta `alto` m."
+    },
+    {
+     "nombre": "rio_pared",
+     "desc": "Pared de roca de barranco de `alto` m a lo largo de Z, con repisas nevadas y carámbanos. `lado` -1 izquierda / 1 derecha."
+    },
+    {
+     "nombre": "rio_portal",
+     "desc": "Portal rojo arrancado del puente del maestro con la medalla clavada en el travesaño (2,4 m; postes a ±0,9). Mira a +Z."
+    },
+    {
+     "nombre": "rio_tabla",
+     "desc": "Tablón suelto y partido (1,3 × 0,3 m) con escarcha y un cabo de cuerda, tumbado (origen en su cara de abajo). A lo largo de X."
+    },
+    {
+     "nombre": "rio_tormenta",
+     "desc": "Frente de nubarrones a lo ancho de X (`ancho` m), para poner en lo alto; con un rayo (partes.rayo)."
+    }
+   ],
+   "piezas": [
+    "medalla.js",
+    "rio-agua.js",
+    "rio-hielo.js",
+    "rio-lluvia.js",
+    "rio-pared.js",
+    "rio-portal.js",
+    "rio-tabla.js",
+    "rio-tormenta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "10712dc21577",
+   "fecha": "2026-12-09"
+  },
+  "sala-d2d2": {
+   "id": "sala-d2d2",
+   "plato": "sala",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-d2d2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «sala»: la sala-cocina grande y moderna del vecino perfecto (9 × 7 × 3,2 m).\nPared del fondo (z = −3,5), de izquierda a derecha: nevera y muebles bajo la ventana grande (con el termómetro por fuera),\nel fregadero, el medidor, los tubos de cobre (con el estallido oculto delante) y el radiador. En el centro, la mesa con\nla copa; a la derecha, el sofá; a la izquierda delante, los invitados de la fiesta.",
+   "objetos": [
+    {
+     "nombre": "sala_cocina",
+     "desc": "Muebles bajos de cocina moderna con encimera (largo × 0,6 m, 0,89 de alto); espalda en z = 0. `nevera` añade una nevera alta a la izquierda."
+    },
+    {
+     "nombre": "tuberia",
+     "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+    }
+   ],
+   "piezas": [
+    "sala-cocina.js",
+    "tuberia.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "502d62aa57a0",
+   "fecha": "2026-12-09"
+  },
+  "salida-e836": {
+   "id": "salida-e836",
+   "plato": "salida",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-e836",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él desinfló sus propias llantas cinco minutos antes de una carrera por el desierto.",
+   "idioma_video": "es-MX",
+   "que_es": "La línea de salida de la carrera, en el borde del desierto, con el primer tramo de asfalto a lo largo de X.",
+   "objetos": [
+    {
+     "nombre": "camioneta",
+     "desc": "Camioneta pickup de rally 4,6 m, morro a +X; `desinflada` 0..1 aplasta las llantas."
+    }
+   ],
+   "piezas": [
+    "camioneta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "9d9c7d322858",
+   "fecha": "2026-12-09"
+  },
+  "salon-507c": {
+   "id": "salon-507c",
+   "plato": "salon",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «salon»: el salón del señor del pueblo (planos 2 y 3). Luz interior_calido.\nSala de 10 × 12 m (paredes en x = ±5, fondo en z = −6, frente en z = +6), trono dorado sobre una tarima al fondo, tapiz\ncon la torre detrás, alfombra roja hasta el frente, columnas rojas y el portón abierto en la pared izquierda (z = +3),\npor donde se ve el pueblo. El fondo va en arena, rojo y oro: nada morado (el señor viste de morado).",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "a43b7ad73f95",
+   "fecha": "2026-12-09"
+  },
+  "taller-507c": {
+   "id": "taller-507c",
+   "plato": "taller",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-507c",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+   "idioma_video": "en",
+   "que_es": "Plató «taller»: el patio de obras del pueblo, partido en dos. A la izquierda (x < 0) el del maestro cantero (sillares,\ncarretilla, cubo de argamasa, yunque); a la derecha (x > 0) el del carpintero (tablones, vigas, cajas, tocón con hacha,\ntejadillo a medio hacer). Fondo: valla y casas. Planos 4 (americano contrapicado del maestro) y 5 (entero/medio del chico).",
+   "objetos": [
+    {
+     "nombre": "taller_sillares",
+     "desc": "Montón de sillares de piedra en pirámide (capas de bloques de 0,6 × 0,4 × 0,4 m). `capas` 1..4; `semilla` cambia el desorden."
+    },
+    {
+     "nombre": "taller_tablones",
+     "desc": "Pila de tablones de 3 m a lo largo de X sobre dos durmientes, con dos tablones apoyados delante. `capas` de 4 tablas."
+    },
+    {
+     "nombre": "taller_vigas",
+     "desc": "Tres vigas cuadradas de 4 m a lo largo de X, apiladas en dos alturas sobre tacos."
+    },
+    {
+     "nombre": "taller_caballete",
+     "desc": "Caballete de carpintero (1,2 m, 0,7 de alto) con un tablón encima y un serrucho. A lo largo de X."
+    },
+    {
+     "nombre": "taller_tejadillo",
+     "desc": "Tejadillo de madera a medio hacer (3 × 2,4 m; alero delante a 2,5 m, atrás a 3 m): cuatro postes, vigas, cabios y medio tejado cubierto de tablas. Mira a +Z. partes.tablas (lo ya cubierto)."
+    },
+    {
+     "nombre": "taller_recortes",
+     "desc": "Recortes de tabla y virutas tirados por el suelo en un corro de `radio` m (pegados al suelo)."
+    },
+    {
+     "nombre": "taller_cascotes",
+     "desc": "Esquirlas y lascas de piedra por el suelo en un corro de `radio` m."
+    }
+   ],
+   "piezas": [
+    "taller-obra.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "3c182e2c0d3a",
+   "fecha": "2026-12-09"
+  },
+  "torno-3e9a": {
+   "id": "torno-3e9a",
+   "plato": "torno",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-3e9a",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «torno» (plano 4): el borde del acantilado del lado del maestro, de día. Su puente (puenteM) arranca en x = 0 y\ncruza el barranco hacia +X hasta x = 30. Detrás del portal rojo, en tierra firme, el torno de madera (id `torno`, en\nx = −4,6) con sus dos cables que van tensos al puente, y la soga de la rueda grande de la que tiran seis caballos en\ntres parejas hacia −X.",
+   "objetos": [
+    {
+     "nombre": "puente-colgante",
+     "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+    },
+    {
+     "nombre": "torno_acantilado",
+     "desc": "Acantilado: tierra con hierba en y = 0 y cara de roca en estratos hasta y = −hondo, borde en x = 0 (cara +1 → +X)."
+    },
+    {
+     "nombre": "torno_caballo",
+     "desc": "Caballo de tiro de dibujos (2,3 m de largo, 1,6 a la cruz), de perfil mirando a −X, tirando: las patas andan solas (anima, desfase por semilla). color: marron | blanco | negro | ruano. partes.cuerpo, pata_*, cola."
+    },
+    {
+     "nombre": "torno_cabrestante",
+     "desc": "Torno de madera de 1,6 m: eje a lo largo de Z (y = 0,9), rueda grande con soga en el centro y dos carretes con cable a z = ±0,6. partes.tambor gira (anima, `vel`)."
+    }
+   ],
+   "piezas": [
+    "puente-colgante.js",
+    "torno-acantilado.js",
+    "torno-caballo.js",
+    "torno-cabrestante.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "68163ab4bbce",
+   "fecha": "2026-12-09"
+  },
+  "trono-27d4": {
+   "id": "trono-27d4",
+   "plato": "trono",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-27d4",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Salón del trono: sala cálida de sillares, alfombra roja hasta el trono, mapa del norte helado en la pared del fondo\n(a la izquierda) y el cofre del premio abierto y lleno de oro a la derecha del rey. Plano 2.",
+   "objetos": [
+    {
+     "nombre": "trono_mapa",
+     "desc": "Mapa grande del norte helado enmarcado para la pared (2,4 × 1,7 m): mar azul, costas, banquisa blanca arriba, ruta y cruz roja. Trasera en z=0, origen en su centro."
+    }
+   ],
+   "piezas": [
+    "trono-mapa.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e3c3b77155a1",
+   "fecha": "2026-12-09"
+  },
+  "troya-cdb1": {
+   "id": "troya-cdb1",
+   "plato": "troya",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-cdb1",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+   "idioma_video": "es-MX",
+   "que_es": "La Troya del mito (planos 2, 3 y 15): murallas de sillares con su puerta, dos torres, templo en la acrópolis,\ncasas asomando por encima del lienzo, el caballo de madera a la derecha. Luz: dia (2, 3); noche (15, ardiendo).",
+   "objetos": [
+    {
+     "nombre": "troya_capas",
+     "desc": "Colina en corte (ancho × alto × fondo; por defecto 24 × 13,5 × 16 m) con 9 capas de tierra de colores, muros de sillares asomando en cada una, ceniza negra entre capas y hierba arriba. La cara del corte mira a +Z. `zanja`: un canal de `anchoZanja` m a lo largo de Z en x = 0 que baja hasta el techo de la capa 2 (el fondo de la zanja en y = 2·alto/9). `oro`: tesoro que brilla en el fondo de la zanja (partes.oro). partes.brillo1..brillo9: marco que emite alrededor de cada capa en la cara del corte, OCULTOS en reposo (visible = true desde el plano). La capa 6 (Troya VI, la de Aquiles) va algo más roja."
+    },
+    {
+     "nombre": "troya_caballo",
+     "desc": "Caballo de madera de Troya sobre plataforma con 4 ruedas (unos 6 m de largo y 6 de alto). De perfil: la cabeza hacia +X, se ve de costado desde +Z."
+    },
+    {
+     "nombre": "troya_cesto",
+     "desc": "Cesto de ropa sucia gigante de mimbre (1,6 m de ancho, 1,5 de alto, 1 de fondo) ABIERTO por delante (+Z) para ver la ropa apilada en capas de colores: abajo lo viejo y gris, arriba una camiseta roja (partes.hoy)."
+    }
+   ],
+   "piezas": [
+    "troya-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "03c917026a71",
+   "fecha": "2026-12-09"
+  },
+  "troya-f0f6": {
+   "id": "troya-f0f6",
+   "plato": "troya",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-f0f6",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
+   "idioma_video": "es-MX",
+   "que_es": "troya — la llanura de la Ilíada, delante de Troya. Luz `dia` (planos 1, 7, 8, 9) y `atardecer` (11, 12, 15, 16, 18).\nTroya (muralla + torres) al fondo en z ≈ −30; campamento griego a la izquierda; carro a la derecha; rocas en primer término.\nMarcas libres de piezas: bronce, risas, tropa (12 marines), carro, roca (la roca con id `roca`, a la que sube Bronce), meta.",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e1b61bd0055e",
+   "fecha": "2026-12-09"
+  },
+  "zanja-cdb1": {
+   "id": "zanja-cdb1",
+   "plato": "zanja",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-cdb1",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «zanja»: dentro de la zanja de Schliemann, en el fondo (y = 3). Planos 7 (dia), 9-10 (atardecer), 12 (noche).\nLas paredes de capas a x = ±3 (de y = 3 a 13,8), la zanja a lo largo de Z de z = 5 a z = -25; el oro en [0, 3.05, -10].",
+   "objetos": [
+    {
+     "nombre": "troya_capas",
+     "desc": "Colina en corte (ancho × alto × fondo; por defecto 24 × 13,5 × 16 m) con 9 capas de tierra de colores, muros de sillares asomando en cada una, ceniza negra entre capas y hierba arriba. La cara del corte mira a +Z. `zanja`: un canal de `anchoZanja` m a lo largo de Z en x = 0 que baja hasta el techo de la capa 2 (el fondo de la zanja en y = 2·alto/9). `oro`: tesoro que brilla en el fondo de la zanja (partes.oro). partes.brillo1..brillo9: marco que emite alrededor de cada capa en la cara del corte, OCULTOS en reposo (visible = true desde el plano). La capa 6 (Troya VI, la de Aquiles) va algo más roja."
+    },
+    {
+     "nombre": "troya_caballo",
+     "desc": "Caballo de madera de Troya sobre plataforma con 4 ruedas (unos 6 m de largo y 6 de alto). De perfil: la cabeza hacia +X, se ve de costado desde +Z."
+    },
+    {
+     "nombre": "troya_cesto",
+     "desc": "Cesto de ropa sucia gigante de mimbre (1,6 m de ancho, 1,5 de alto, 1 de fondo) ABIERTO por delante (+Z) para ver la ropa apilada en capas de colores: abajo lo viejo y gris, arriba una camiseta roja (partes.hoy)."
+    },
+    {
+     "nombre": "zanja-tablas",
+     "desc": "Pila de tablones sueltos (largo 2,4 m a lo largo de X), algo desordenados."
+    },
+    {
+     "nombre": "zanja-puntal",
+     "desc": "Puntal de madera que cruza la zanja a lo ancho (eje X) a la altura de `en`, con una tabla vertical contra cada pared."
+    },
+    {
+     "nombre": "zanja-herramienta",
+     "desc": "Pico (\"pico\") o pala (\"pala\") de mango de madera, inclinado `inclina` grados (positivo: la punta de arriba hacia -X)."
+    }
+   ],
+   "piezas": [
+    "troya-piezas.js",
+    "zanja-utiles.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "413fdf78cc63",
+   "fecha": "2026-12-09"
+  }
+ }
+}

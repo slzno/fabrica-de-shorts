@@ -1,0 +1,29 @@
+{
+ "id": "sala-d2d2",
+ "plato": "sala",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-d2d2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «sala»: la sala-cocina grande y moderna del vecino perfecto (9 × 7 × 3,2 m).\nPared del fondo (z = −3,5), de izquierda a derecha: nevera y muebles bajo la ventana grande (con el termómetro por fuera),\nel fregadero, el medidor, los tubos de cobre (con el estallido oculto delante) y el radiador. En el centro, la mesa con\nla copa; a la derecha, el sofá; a la izquierda delante, los invitados de la fiesta.",
+ "objetos": [
+  {
+   "nombre": "sala_cocina",
+   "desc": "Muebles bajos de cocina moderna con encimera (largo × 0,6 m, 0,89 de alto); espalda en z = 0. `nevera` añade una nevera alta a la izquierda."
+  },
+  {
+   "nombre": "tuberia",
+   "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+  }
+ ],
+ "piezas": [
+  "sala-cocina.js",
+  "tuberia.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "502d62aa57a0",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "barranco-3e9a",
+ "plato": "barranco",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3e9a",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató `barranco` (planos 1, 5-12): el barranco en verano. La geografía es la misma que la de `invierno`\n(piezas/barranco-geo.js). Los dos puentes cruzan a lo largo de X: el del aprendiz (puenteA, «U» de 8 m) delante en\nz = +5; el del maestro (puenteM, recto, con su cordel rojo) detrás en z = −5. Luz 'dia' (11-12: 'atardecer').",
+ "objetos": [
+  {
+   "nombre": "barranco_acantilado",
+   "desc": "Un acantilado del barranco (lado −1 izquierda, +1 derecha): tapa de hierba o nieve en y = 0 con el borde en x = ±15 y paredes de roca en estratos hasta y = −22. Se pone en [0, 0, 0]."
+  },
+  {
+   "nombre": "barranco_pino",
+   "desc": "Pino de cuatro pisos de conos (7 m). `nieve: true` le pone un capuchón de nieve en cada piso."
+  },
+  {
+   "nombre": "barranco_pena",
+   "desc": "Peña facetada (1 m con `tam`); `nieve: true` le pone un capuchón de nieve; `musgo` una mancha verde."
+  },
+  {
+   "nombre": "barranco_rollo",
+   "desc": "Rollo de cuerda en el suelo (0,7 m de diámetro, 0,3 de alto)."
+  },
+  {
+   "nombre": "barranco_carambanos",
+   "desc": "Fila de carámbanos colgando (a lo largo de Z, `largo` m; `en` = la línea de donde cuelgan). `huecos`: [[z0, z1], ...] sin carámbanos."
+  },
+  {
+   "nombre": "barranco_ropa",
+   "desc": "Ropa tendida con pinzas sobre la barandilla de un puente colgante (camisa, calzones a rayas, dos calcetines). partes: camisa, calzones, calcetin1, calcetin2."
+  },
+  {
+   "nombre": "medalla",
+   "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+  },
+  {
+   "nombre": "puente-colgante",
+   "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+  }
+ ],
+ "piezas": [
+  "barranco-geo.js",
+  "barranco-ropa.js",
+  "medalla.js",
+  "puente-colgante.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "8159223143f1",
+ "fecha": "2026-12-09"
+}

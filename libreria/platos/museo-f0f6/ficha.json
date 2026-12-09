@@ -1,0 +1,24 @@
+{
+ "id": "museo-f0f6",
+ "plato": "museo",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-f0f6",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «museo»: la cámara de piedra donde está, en su pedestal, la armadura micénica de Dendra (y la cola de camarón\nde la comparación en el pedestal de al lado). Luz interior_calido (planos 3, 4, 5, 17) y noche (13, 14, la pone el acto).",
+ "objetos": [
+  {
+   "nombre": "dendra",
+   "desc": "Armadura micénica de Dendra sobre su soporte (1,9 m): casco de colmillos, gola, hombreras, coraza y cuatro aros de faldar solapados atados con cuero (partes.aro0..3, hombro_izq/der). `ondula` las hace resbalar unas sobre otras; `dobla` en grados. tipo \"camaron\": cola de camarón de 1,4 m (partes.seg0..5) que se curva."
+  }
+ ],
+ "piezas": [
+  "dendra.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "e96f258aa29f",
+ "fecha": "2026-12-09"
+}

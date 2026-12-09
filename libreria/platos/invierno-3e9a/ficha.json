@@ -1,0 +1,60 @@
+{
+ "id": "invierno-3e9a",
+ "plato": "invierno",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3e9a",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató `invierno` (planos 13-20): el MISMO barranco que `barranco` (piezas/barranco-geo.js), nevado. Luz propia: día de\ninvierno gris-azul, frío pero con color (planos 13-15); los planos 16-20 le ponen 'noche'.\nLa lluvia helada (id `lluvia`) está oculta en reposo: la sacan los planos 17-20 (`piezas.lluvia.visible = true`).",
+ "objetos": [
+  {
+   "nombre": "barranco_acantilado",
+   "desc": "Un acantilado del barranco (lado −1 izquierda, +1 derecha): tapa de hierba o nieve en y = 0 con el borde en x = ±15 y paredes de roca en estratos hasta y = −22. Se pone en [0, 0, 0]."
+  },
+  {
+   "nombre": "barranco_pino",
+   "desc": "Pino de cuatro pisos de conos (7 m). `nieve: true` le pone un capuchón de nieve en cada piso."
+  },
+  {
+   "nombre": "barranco_pena",
+   "desc": "Peña facetada (1 m con `tam`); `nieve: true` le pone un capuchón de nieve; `musgo` una mancha verde."
+  },
+  {
+   "nombre": "barranco_rollo",
+   "desc": "Rollo de cuerda en el suelo (0,7 m de diámetro, 0,3 de alto)."
+  },
+  {
+   "nombre": "barranco_carambanos",
+   "desc": "Fila de carámbanos colgando (a lo largo de Z, `largo` m; `en` = la línea de donde cuelgan). `huecos`: [[z0, z1], ...] sin carámbanos."
+  },
+  {
+   "nombre": "invierno_farol",
+   "desc": "Farol de aceite colgado de un gancho (`en` = el gancho; cuelga 0,6 m). Emite y da luz cálida. partes.llama."
+  },
+  {
+   "nombre": "invierno_lluvia",
+   "desc": "Lluvia helada: rayas azuladas que caen (caja ancho×alto×fondo; `en` = centro de la base). Se anima sola."
+  },
+  {
+   "nombre": "medalla",
+   "desc": "Medalla de oro con estrella y cinta en V, de cara a +Z (`en` = centro del disco). `radio` 0,25 m."
+  },
+  {
+   "nombre": "puente-colgante",
+   "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+  }
+ ],
+ "piezas": [
+  "barranco-geo.js",
+  "invierno-farol.js",
+  "invierno-lluvia.js",
+  "medalla.js",
+  "puente-colgante.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "7cfe6e5728b8",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "taller-507c",
+ "plato": "taller",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-507c",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
+ "idioma_video": "en",
+ "que_es": "Plató «taller»: el patio de obras del pueblo, partido en dos. A la izquierda (x < 0) el del maestro cantero (sillares,\ncarretilla, cubo de argamasa, yunque); a la derecha (x > 0) el del carpintero (tablones, vigas, cajas, tocón con hacha,\ntejadillo a medio hacer). Fondo: valla y casas. Planos 4 (americano contrapicado del maestro) y 5 (entero/medio del chico).",
+ "objetos": [
+  {
+   "nombre": "taller_sillares",
+   "desc": "Montón de sillares de piedra en pirámide (capas de bloques de 0,6 × 0,4 × 0,4 m). `capas` 1..4; `semilla` cambia el desorden."
+  },
+  {
+   "nombre": "taller_tablones",
+   "desc": "Pila de tablones de 3 m a lo largo de X sobre dos durmientes, con dos tablones apoyados delante. `capas` de 4 tablas."
+  },
+  {
+   "nombre": "taller_vigas",
+   "desc": "Tres vigas cuadradas de 4 m a lo largo de X, apiladas en dos alturas sobre tacos."
+  },
+  {
+   "nombre": "taller_caballete",
+   "desc": "Caballete de carpintero (1,2 m, 0,7 de alto) con un tablón encima y un serrucho. A lo largo de X."
+  },
+  {
+   "nombre": "taller_tejadillo",
+   "desc": "Tejadillo de madera a medio hacer (3 × 2,4 m; alero delante a 2,5 m, atrás a 3 m): cuatro postes, vigas, cabios y medio tejado cubierto de tablas. Mira a +Z. partes.tablas (lo ya cubierto)."
+  },
+  {
+   "nombre": "taller_recortes",
+   "desc": "Recortes de tabla y virutas tirados por el suelo en un corro de `radio` m (pegados al suelo)."
+  },
+  {
+   "nombre": "taller_cascotes",
+   "desc": "Esquirlas y lascas de piedra por el suelo en un corro de `radio` m."
+  }
+ ],
+ "piezas": [
+  "taller-obra.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "3c182e2c0d3a",
+ "fecha": "2026-12-09"
+}

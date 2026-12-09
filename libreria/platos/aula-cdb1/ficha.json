@@ -1,0 +1,28 @@
+{
+ "id": "aula-cdb1",
+ "plato": "aula",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-cdb1",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él cavó una zanja de diecisiete metros en una colina, buscando una ciudad de un poema.",
+ "idioma_video": "es-MX",
+ "que_es": "Aula de universidad del siglo XIX (plano 5): tres profesores con birrete ante la pizarra «TROYA = MITO».",
+ "objetos": [
+  {
+   "nombre": "aula_pizarra",
+   "desc": "Pizarra de tiza de pared (4,2 × 1,5 m) con marco de madera, repisa con tizas y borrador y un texto grande en tiza. Espalda en z = 0, origen en su borde inferior. Mira a +Z."
+  },
+  {
+   "nombre": "aula_globo",
+   "desc": "Globo terráqueo de mesa (0,6 m) con pie dorado y meridiano."
+  }
+ ],
+ "piezas": [
+  "aula-piezas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "96f1df79d62c",
+ "fecha": "2026-12-09"
+}

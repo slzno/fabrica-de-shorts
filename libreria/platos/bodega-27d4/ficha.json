@@ -1,0 +1,49 @@
+{
+ "id": "bodega-27d4",
+ "plato": "bodega",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-27d4",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «bodega»: dentro del navío del maestro, atrapado en el hielo, de noche en invierno (planos 13 y 14).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles cálidos y una escotilla por la que entra la luz\nfría de la luna y la nieve.\n\nPieza con id que la historia mueve:\ntablas   la pared de tablas del fondo (piezas/bodega-tablas.js). En alFotograma:\npiezas.tablas.userData.dobla(k)   k 0..1 (0 recta · 0,3 «un dedo», ~14 cm · 1 «una mano», ~45 cm y rajada)\nEl centro de la panza está en [0, 1.35, -2.39] en reposo y llega a z ≈ -1.95 con k = 1 (marca `panza`).\nMarcas: maestro [-1, 0, 0.6] · tablas [0, 0, -2.45] · panza [0, 1.35, -2.0] (donde mete la mano)\n· maestro_pared [-0.75, 0, -1.55] (de pie junto a la panza, para meter el dedo y la mano).",
+ "objetos": [
+  {
+   "nombre": "bodega_cuaderna",
+   "desc": "Cuaderna de barco: costillas curvas en las dos paredes (x = ±ancho/2) y bao bajo el techo (alto)."
+  },
+  {
+   "nombre": "bodega_escotilla",
+   "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo."
+  },
+  {
+   "nombre": "bodega_farol",
+   "desc": "Farol de barco de latón colgado de una cadena (origen = punto del techo). Luz cálida. partes.farol."
+  },
+  {
+   "nombre": "bodega_hamaca",
+   "desc": "Hamaca de lona colgada a lo largo de Z (largo 1,9 m) con manta roja enrollada y cabos a dos ganchos."
+  },
+  {
+   "nombre": "bodega_rollo",
+   "desc": "Rollo de cabo en el suelo (0,7 m de diámetro, 3 vueltas) con un chicote suelto hacia +X."
+  },
+  {
+   "nombre": "bodega_tablas",
+   "desc": "Pared de 8 tablas de roble con clavos (3,5 × 3 m) entre dos cuadernas; userData.dobla(k) la curva hacia +Z (0 recta, 0,3 un dedo, 1 una mano rajada)."
+  }
+ ],
+ "piezas": [
+  "bodega-cuaderna.js",
+  "bodega-escotilla.js",
+  "bodega-farol.js",
+  "bodega-hamaca.js",
+  "bodega-rollo.js",
+  "bodega-tablas.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "966f5e6afaef",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "campo-a352",
+ "plato": "campo",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-a352",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un tanque con el blindaje acostado, como un tobogán, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "campo · frontera y campo de batalla, 1941 (planos 8-13, 15, 17, 18). Luz por plano: amanecer, dia, noche, atardecer.\nEl T-34 en el origen con el morro a +X; el cañón antitanque en x = 11 apuntando a −X. Eje del disparo despejado\n(x 0..11, z −1..3). La frontera queda a 30 m hacia −X, con la columna alemana en el camino (z = −6).",
+ "objetos": [
+  {
+   "nombre": "campo_caseta",
+   "desc": "Garita de frontera de madera (1,4 m de lado, 2,6 de alto) con tejadillo, puerta abierta y esquinas a rayas; mira a +Z."
+  },
+  {
+   "nombre": "tanque",
+   "desc": "Tanque de 6 m de largo (morro a +X, se ve de costado desde +Z). frente: \"inclinado\" (placa a 60°) o \"derecho\" (caja). Partes: torreta, canon, rayas, trayecto."
+  },
+  {
+   "nombre": "tanque-proyectil",
+   "desc": "Proyectil de cañón (0,55 m de largo, punta a +X) con estela de luz opcional hacia −X."
+  }
+ ],
+ "piezas": [
+  "campo-caseta.js",
+  "tanque.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "d9e0ceccc2ca",
+ "fecha": "2026-12-09"
+}

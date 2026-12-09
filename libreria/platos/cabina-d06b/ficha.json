@@ -1,0 +1,53 @@
+{
+ "id": "cabina-d06b",
+ "plato": "cabina",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-d06b",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "He hit the brakes to catch a spaceship that was already ahead of him.",
+ "idioma_video": "en",
+ "que_es": "Plató «cabina»: dentro de la Gemini 4 (junio de 1965). Sala estrecha de 3,4 × 3 × 2,4; la pared del fondo (cara interior\nen z = -1,5) tiene la ventana; fuera, en el espacio negro-azul, la etapa vacía del cohete (`etapa_fuera`).\nPlanos 6 y 9.",
+ "objetos": [
+  {
+   "nombre": "cabina-panel",
+   "desc": "Consola de mandos de cápsula de 1965 (2,8 × 1,08 × 0,6 m) con pilotos, interruptores, relojes y pantallitas. Frente a +Z. partes.palanca."
+  },
+  {
+   "nombre": "cabina-techo",
+   "desc": "Panel de techo de cápsula con interruptores, pilotos y una luz fría. El origen es el punto del techo."
+  },
+  {
+   "nombre": "cabina-asiento",
+   "desc": "Asiento eyectable vacío de cápsula (0,7 × 1,25 m) con arneses amarillos. Mira a +Z."
+  },
+  {
+   "nombre": "cabina-tubos",
+   "desc": "Mazos de cables y tubos de colores por las paredes y el techo de la cabina (sala 3,4 × 3 × 2,4)."
+  },
+  {
+   "nombre": "espacio-nave",
+   "desc": "Nave: cápsula Gemini (5,6 m, negra con adaptador blanco), o la etapa vacía del cohete (8 m, plata con bandas) o la otra Gemini (azul). Morro a +X."
+  },
+  {
+   "nombre": "espacio-tierra",
+   "desc": "La Tierra vista desde la órbita: esfera azul con continentes verdes y nubes. El origen es su punto más alto."
+  },
+  {
+   "nombre": "espacio-orbita",
+   "desc": "Aro de órbita que brilla, tumbado en el plano XZ alrededor de `en` (radio en m)."
+  },
+  {
+   "nombre": "espacio-embudo",
+   "desc": "Embudo de los deseos (2,4 m de ancho, borde a 1,6 m) sobre su pie, con una moneda dorada que baja en espiral cada vez más rápido."
+  }
+ ],
+ "piezas": [
+  "cabina-panel.js",
+  "espacio.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "8f084142a3d4",
+ "fecha": "2026-12-09"
+}

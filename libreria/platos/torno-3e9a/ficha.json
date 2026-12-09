@@ -1,0 +1,39 @@
+{
+ "id": "torno-3e9a",
+ "plato": "torno",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-3e9a",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «torno» (plano 4): el borde del acantilado del lado del maestro, de día. Su puente (puenteM) arranca en x = 0 y\ncruza el barranco hacia +X hasta x = 30. Detrás del portal rojo, en tierra firme, el torno de madera (id `torno`, en\nx = −4,6) con sus dos cables que van tensos al puente, y la soga de la rueda grande de la que tiran seis caballos en\ntres parejas hacia −X.",
+ "objetos": [
+  {
+   "nombre": "puente-colgante",
+   "desc": "Puente colgante de tablas y cuerdas sobre un barranco (largo 30 m a lo largo de X, anclajes en y = 0, cuelga `flecha`). userData.forma(g, { flecha, vaiven, vibra, hielo, rotura, t })."
+  },
+  {
+   "nombre": "torno_acantilado",
+   "desc": "Acantilado: tierra con hierba en y = 0 y cara de roca en estratos hasta y = −hondo, borde en x = 0 (cara +1 → +X)."
+  },
+  {
+   "nombre": "torno_caballo",
+   "desc": "Caballo de tiro de dibujos (2,3 m de largo, 1,6 a la cruz), de perfil mirando a −X, tirando: las patas andan solas (anima, desfase por semilla). color: marron | blanco | negro | ruano. partes.cuerpo, pata_*, cola."
+  },
+  {
+   "nombre": "torno_cabrestante",
+   "desc": "Torno de madera de 1,6 m: eje a lo largo de Z (y = 0,9), rueda grande con soga en el centro y dos carretes con cable a z = ±0,6. partes.tambor gira (anima, `vel`)."
+  }
+ ],
+ "piezas": [
+  "puente-colgante.js",
+  "torno-acantilado.js",
+  "torno-caballo.js",
+  "torno-cabrestante.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "68163ab4bbce",
+ "fecha": "2026-12-09"
+}

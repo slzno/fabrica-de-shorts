@@ -1,0 +1,24 @@
+{
+ "id": "trono-27d4",
+ "plato": "trono",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-27d4",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Salón del trono: sala cálida de sillares, alfombra roja hasta el trono, mapa del norte helado en la pared del fondo\n(a la izquierda) y el cofre del premio abierto y lleno de oro a la derecha del rey. Plano 2.",
+ "objetos": [
+  {
+   "nombre": "trono_mapa",
+   "desc": "Mapa grande del norte helado enmarcado para la pared (2,4 × 1,7 m): mar azul, costas, banquisa blanca arriba, ruta y cruz roja. Trasera en z=0, origen en su centro."
+  }
+ ],
+ "piezas": [
+  "trono-mapa.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "e3c3b77155a1",
+ "fecha": "2026-12-09"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "calle-d2d2",
+ "plato": "calle",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-d2d2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «calle»: calle de pueblo de montaña nevada. A la izquierda la casita vieja del Llorón (gris azulada, ventanas\nencendidas, valla de madera vieja); a la derecha la casa grande y nueva del vecino (crema, dos pisos, valla blanca,\ncarámbanos en el alero). Planos 3 (dia), 9 (atardecer) y 14 (noche).",
+ "objetos": [
+  {
+   "nombre": "calle_carambanos",
+   "desc": "Fila de carámbanos de hielo colgando (a lo largo de X, `largo` m); `en` es el borde de donde cuelgan."
+  },
+  {
+   "nombre": "calle_muneco",
+   "desc": "Muñeco de nieve de 1,4 m mirando a +Z, con bufanda."
+  },
+  {
+   "nombre": "calle_pino",
+   "desc": "Pino nevado de dibujos (alto 5 m) con nieve en cada piso."
+  }
+ ],
+ "piezas": [
+  "calle-carambanos.js",
+  "calle-muneco.js",
+  "calle-pino.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "c0bc42b50af2",
+ "fecha": "2026-12-09"
+}
