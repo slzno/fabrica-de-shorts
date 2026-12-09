@@ -30,7 +30,7 @@ TEXTO_MINIATURA = ("Haz la miniatura de este vídeo largo: tres variantes (A, B 
                    "sección «La miniatura de un largo» de la skill short-animado: fotos limpias con `herramientas/miniatura.py "
                    "foto`, `miniatura.json`, `herramientas/miniatura.py montar` y mirar `renders/miniaturas-hoja.jpg` hasta que a "
                    "168 px se lea el texto y se entienda la cara. No toques el máster, la voz, el sonido ni la descripción.")
-DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
+DURACIONES = (62, 58, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
 DURACIONES_H = (180, 240)          # en horizontal (16:9, YouTube normal): 3 y 4 minutos
 
 from nucleo import (AJUSTES, DATOS, HERRAMIENTAS, MODELOS, PYTHON, RAIZ, VIDEOS, WINDOWS, corre, escribe_json, lee_json, lineas_json,
@@ -173,7 +173,7 @@ class Trabajos:
                 args += ["--nicho", idea["nicho"].strip()[:200]]
             if (idea.get("voz") or "").strip():
                 args += ["--voz", idea["voz"].strip()]
-            # la duración: 58, 62 o 65 s (las dos últimas, de más de un minuto para TikTok); la idea, o lo último elegido
+            # la duración: 62 (por defecto, el dueño, 09-12-2026), 58 o 65 s; la idea, o lo último elegido
             # el formato: vertical (9:16) u horizontal (16:9, largo); la idea, o lo último elegido
             formato = idea.get("formato") or AJUSTES.get("produccion", "formato") or "vertical"
             if formato not in ("vertical", "horizontal"):

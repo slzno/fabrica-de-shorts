@@ -38,6 +38,10 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   el mismo vídeo con otra voz y otros subtítulos, y lleva el número de su original. Al terminar, `herramientas/publicar.py`
   deja la copia en `publicar/` como `001 - <el mejor título>.mp4`, con un `001 - descripcion.txt` de los dos idiomas y las
   etiquetas de YouTube en EN y ES. El número se da al terminar el máster y nunca se repite (`numeros.json`).
+- **Fábulas de cuatro tipos, turnándose** (el dueño, 09-12-2026): el mecanismo es real y la historia, inventada y sin
+  nombres ni años en la voz (un caso histórico o un mito se cuenta como fábula; el caso real va en la investigación y en
+  la descripción). Los tipos (`raro`, `tu`, `engaño`, `porque`, biblia § 3.1 bis) se turnan: nunca el del vídeo
+  anterior; la carta dice los últimos. Y al menos dos aprietos antes del giro.
 - **Lo que se construye se guarda y se reutiliza** (el dueño, 09-12-2026): al terminar cada vídeo, `fabrica.py` guarda sus
   platós y objetos en `libreria/` (con su foto y su ficha), y al planear se busca ahí antes de construir uno nuevo. Un
   plató usado y mejorado vuelve como versión nueva de su ficha. La librería va en el repositorio: se sube a GitHub.
@@ -56,9 +60,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   repaso` cada 5 minutos, que destruye lo que se ha quedado sin dueño).
 - **Aquí el intérprete es `python`** (en Windows `python3` no ejecuta nada), y las órdenes se lanzan desde la raíz de la fábrica.
 - La música y los efectos piden atribución: va en la descripción (`renders/descripcion.txt`), nunca en el vídeo.
-- **La duración la elige quien encarga** (`fabrica.py nuevo --duracion`, y el selector del panel): **58 s** por defecto
-  (de 55 a 59,5: nunca 60, corto en todas las plataformas), o **62 / 65 s para TikTok** (de 61 en adelante: solo paga
-  los vídeos de más de un minuto). El mínimo y el tope van en el `encargo.json` (`duracion_min`, `duracion_max`) y los
+- **La duración la elige quien encarga** (`fabrica.py nuevo --duracion`, y el selector del panel): **62 s** por defecto
+  (de 61 a 63,5, como los más vistos de la referencia; el dueño, 09-12-2026), **58 s** (de 55 a 59,5: nunca 60, corto en
+  todas las plataformas) o **65 s**. El mínimo y el tope van en el `encargo.json` (`duracion_min`, `duracion_max`) y los
   hacen cumplir la voz (`voz.py`), la mezcla y el control de calidad; las palabras del guion salen de ahí (la carta).
 - **Dos formatos, a elegir al crear** (el panel, `fabrica.py nuevo --formato`): **vertical 9:16** (1080×1920, los shorts de
   siempre) u **horizontal 16:9** (1920×1080, de 3 o 4 minutos, para YouTube normal: la historia en tramos, capítulos en la

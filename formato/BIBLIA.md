@@ -7,10 +7,10 @@ repositorio).
 
 ## 1. El formato en cuatro líneas
 
-- Un short vertical de **55 a 59,5 s** (nunca 60: así se publica en todas las plataformas; o, si el encargo lo pide para
-  monetizar en TikTok, de **61 s en adelante**, § 2) que cuenta **una historia con un
-  mecanismo real escondido**: alguien hace algo que parece
-  una tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
+- Un short vertical de **61 a 63,5 s** por defecto (62 s, como los que mejor van de la referencia; o de 55 a 59,5 si el
+  encargo pide 58, para publicar en todas las plataformas, § 2) que cuenta **una fábula con un mecanismo real escondido**,
+  en uno de **cuatro tipos de historia que se van turnando** (§ 3.1 bis): casi siempre alguien hace algo que parece una
+  tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
 - Personajes de dibujo plano (cabeza blanca y redonda, cuerpo de tubo, brazos de palo) dentro de mundos 3D de dibujos con
   mucho color. Cada frase se ve, literalmente, y la imagen cambia casi cada segundo.
@@ -27,9 +27,10 @@ repositorio).
 | Palabras por frase | 9 | **15** | 22 |
 | La voz empieza en el segundo | 0,0 | **0,0** | 0,0 |
 
-- Los que mejor van duran de **58 a 67 s**. Los de 31 a 41 s (explicaciones sin historia) son, con diferencia, los que peor
+- Los que mejor van duran de **58 a 67 s**; sus diez más vistos, de **61 a 68 s** con 220-247 palabras (revisado el
+  09-12-2026). Por eso **la duración por defecto es 62 s** (el dueño, 09-12-2026), con 58 s a elegir. Los de 31 a 41 s (explicaciones sin historia) son, con diferencia, los que peor
   fueron.
-- **Aquí, por debajo de 60 s siempre**: a 64 s no hay garantía en todas las plataformas (Snapchat Spotlight, y YouTube con
+- **Con 58 s, por debajo de 60 siempre**: a 64 s no hay garantía en todas las plataformas (Snapchat Spotlight, y YouTube con
   una reclamación de Content ID de la música). No cuesta nada: la mitad de los de la referencia duran 60 s o menos y van
   igual de bien.
 - **Salvo para TikTok** (el dueño, 05-12-2026): su programa de creadores solo paga los vídeos de **más de un minuto**, así
@@ -53,8 +54,36 @@ Tiene que tener las cuatro cosas. Si falta una, se busca otra historia.
    ser verdad y poder explicarse con una comparación de andar por casa.
 4. **Un remate con ironía**: el mecanismo actúa en el último segundo, casi siempre sobre el que se reía.
 
+**Fábula, no documental** (el dueño, 09-12-2026): lo verdadero es **el mecanismo**, y la historia se inventa a su
+alrededor, verosímil y sin nombres. «Él», «el emperador», «un pueblo», «una fábrica»; ni nombres propios, ni años, ni
+«en la Segunda Guerra Mundial» en la voz, salvo que el nombre sea el chiste. Un caso histórico se cuenta como fábula
+inspirada en él (los personajes y las escenas, inventados; el mecanismo, el real) y el caso de verdad, con su nombre, su
+fecha y sus fuentes, va en `investigacion.md` y en la descripción. Un guion que empieza como una clase («En 1965…»,
+«Heinrich Schliemann cavó…») no vale. Lo mismo con un mito (Troya, Aquiles): se cuenta como fábula o leyenda, nunca como
+si hubiera pasado, y el mecanismo real puede ser el de la leyenda (un caballo hueco, un talón sin proteger).
+
 Lo que no funcionó en la referencia: la explicación pura sin personaje ni conflicto (cómo funciona algo, sin nadie que lo
 haga), la ficción triste sin mecanismo real, y lo muy corto.
+
+### 3.1 bis Los cuatro tipos de historia, turnándose
+
+La referencia no cuenta siempre la misma historia: alterna estos cuatro. Aquí también: **nunca el mismo tipo dos vídeos
+seguidos**, y ninguno más de la mitad de las veces (la carta de cada vídeo dice cuáles se han usado últimamente). El
+tipo se apunta en la primera línea de `investigacion.md` después del título: `Tipo: raro | tu | engaño | porque`.
+
+| Tipo | Qué es | Ejemplos propios (no de la referencia) |
+|---|---|---|
+| **raro** · el raro que tenía razón | Alguien hace algo absurdo, se ríen de él, el rival hace lo sensato y va ganando, y el mecanismo le da la vuelta | Un herrero que mete las espadas en orina; un capitán que pinta el barco a rayas |
+| **tu** · tú dentro de un sistema raro | Segunda persona: «Imagina que…», «Ganas un premio y vas a cobrarlo…». Una ley, una costumbre o un truco de un sitio real, que vives paso a paso hasta entender la trampa | El país donde no te pueden despedir y te pasan al cuarto sin trabajo; el hotel donde el piso 4 no existe |
+| **engaño** · un engaño o un crimen con giro | Alguien hace algo raro y nadie entiende para qué; el giro revela el plan (una estafa, una venganza, un negocio). Puede no tener ciencia: el mecanismo es el plan, y es de verdad posible | El que vendía relojes parados a propósito; la viuda que no desenterró al que tocaba la campana |
+| **porque** · ¿por qué pasa esto? | Algo que pasa una y otra vez sin explicación, la gente prueba arreglos que lo empeoran, y el mecanismo (psicología, física) lo explica al final | Todos chocan contra el único árbol de la carretera; en el ascensor nadie habla |
+
+En los cuatro hay las cuatro cosas del § 3.1 (en **tu** y **porque**, «alguien que se ríe» puede ser quien te dice que es
+normal, o la gente que propone el arreglo equivocado), y en los cuatro el narrador es el mismo.
+
+**Al menos dos aprietos antes del giro** (como los diez más vistos de la referencia): la tensión se repite y crece, no
+sube una sola vez. La señal llega y no pasa nada, y todos se ríen más; luego llega entera. La policía se ríe; cierran con
+llave y aun así sigue pasando; él mismo se pone a vigilar y le pasa a él. Cada aprieto, con su burla o su golpe nuevo.
 
 ### 3.2 El gancho: la primera frase
 
@@ -76,14 +105,14 @@ Si tienes tu propio estudio de ganchos, va en `referencias/ganchos.md`.
 Reglas del gancho: nada de preguntas («¿Sabías que…?», «¿Cómo…?»), nada de «Hoy te cuento», ningún nombre propio que haya
 que conocer, ninguna fecha delante. Y lo que promete se cumple antes de que acabe el vídeo.
 
-### 3.3 La estructura, frase a frase (para unos 58 s y 210 palabras)
+### 3.3 La estructura, frase a frase (para unos 58 s y 210 palabras; con 62 s, unas 228, y la escalada un poco más larga)
 
 | Tramo | Segundos | Qué pasa | Marcas habituales |
 |---|---|---|---|
 | Gancho | 0 a 4 | El acto absurdo | — |
 | Situación | 4 a 12 | Quién, dónde, qué se juega; presente, detalles concretos | **«Verás,»** («You see,») abre aquí en 14 de 31 |
 | La burla | 12 a 20 | Alguien se ríe o le grita, **con una frase dicha en personaje** | Una pregunta con chiste: «¿Estamos luchando o rallando queso?» |
-| Escalada | 20 a 40 | De 3 a 5 golpes, cada uno un poco más grande; el rival hace lo sensato y va ganando; pasa el tiempo | «Pero se pone más raro», «Entonces», «Mientras tanto» |
+| Escalada | 20 a 40 | De 3 a 5 golpes, cada uno un poco más grande, con **al menos dos aprietos** (§ 3.1 bis); el rival hace lo sensato y va ganando; pasa el tiempo | «Pero se pone más raro», «Entonces», «Mientras tanto» |
 | La pregunta | 38 a 44 | Un hueco abierto, una sola vez | «Espera, ¿qué?», «¿Y qué hay ahí dentro?», «¿Cómo es posible?» |
 | El mecanismo | 44 a 56 | La explicación real, con una comparación cotidiana | «Verás,» o «Pues» + «¿Alguna vez has soplado un plato de sopa?» |
 | Remate | 56 a 60 | La consecuencia irónica, corta, y fin | Acaba en la palabra que la remata |
@@ -102,15 +131,19 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
   compuesto.
 - **Concreto**: 82 agujeros, 39 pies, 15 minutos, «un traje blanco», «una silla de playa». Una cifra exacta hace creíble lo
   absurdo. De una a tres cifras por vídeo, no más.
-- **Sin nombres** casi siempre: «él», «su jefe», «el capitán», «el tipo rico», «su colega». Un nombre solo si es un chiste
-  (un pistolero al que llaman «el Lento»).
+- **Sin nombres ni fechas**: «él», «su jefe», «el capitán», «el tipo rico», «su colega». Un nombre solo si es un chiste
+  (un pistolero al que llaman «el Lento»). Ni años ni guerras con nombre en la voz: «hace siglos», «en una guerra», «en
+  un país donde…» (§ 3.1, «Fábula, no documental»).
+- **No siempre el aprendiz**: «el aprendiz del que se ríe el pueblo y gana al famoso» ya se ha contado muchas veces. El
+  que hace lo raro puede ser un viejo, una niña, un ladrón, un cocinero, un soldado, tú mismo; y quien se ríe, un rey, un
+  vecino, un jefe, la policía.
 - **Diálogo en personaje**: dos o tres frases cortas dichas por alguien de la historia, sin «dijo» delante cuando se entiende.
   Son donde van los chistes, y dan aire a la voz.
 - **Uno o dos chistes de exageración**: «ese caballo perdió una carrera contra el carro de la leche, y el carro lo llevaba él».
 - **Nunca se describe lo que ya se ve**, y nunca se explica el remate.
-- **Verdad**: el mecanismo y el hecho central son reales y se han comprobado en dos fuentes. La historia que lo envuelve
-  puede ser una fábula (personajes sin nombre, escenas inventadas), pero no afirma como hecho histórico lo que no lo es: nada
-  de «así se inventó…» si no fue así. Fechas, cifras y nombres propios, solo los comprobados.
+- **Verdad**: el mecanismo es real y se ha comprobado en dos fuentes. La historia que lo envuelve es una fábula
+  (personajes sin nombre, escenas inventadas), y no afirma como hecho histórico lo que no lo es: nada de «así se
+  inventó…» si no fue así. Las cifras que salgan, comprobadas; el caso real, con nombres y fechas, en la investigación.
 
 ### 3.5 El ritmo de la voz
 
@@ -236,9 +269,10 @@ cosas en primer término. Los detalles, en la skill (sección «Horizontal y lar
 
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
-- [ ] De 200 a 215 palabras (195 a 210 en Latinoamérica), o las de la carta si el encargo es más largo; el vídeo dura
-  lo que dice su encargo (de 55 a 59,5 s, o de 61 en adelante para TikTok) y acaba en la última palabra.
-- [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate.
+- [ ] Las palabras que dice la carta (con 58 s, de 200 a 215; 195 a 210 en Latinoamérica); el vídeo dura lo que dice su
+  encargo (de 61 a 63,5 s por defecto, o de 55 a 59,5 con 58) y acaba en la última palabra.
+- [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate, y al menos dos aprietos antes del giro.
+- [ ] Su tipo (§ 3.1 bis) no es el del vídeo anterior; ni nombres propios ni años en la voz (es una fábula).
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] La cámara nunca quieta y con un encuadre nuevo cada 1-2 s: al menos un movimiento que conecta dos sitios,
   2 o 3 planos detalle del objeto del chiste, y un giro que revela el mecanismo (§ 5.3).

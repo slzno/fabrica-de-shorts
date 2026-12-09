@@ -280,7 +280,7 @@ async function entra() {
   S.borrador.voz = S.borrador.voz || (p.voces || {})[S.borrador.idioma] || "";
   S.borrador.seguido = !p.revisar;
   S.borrador.formato = S.borrador.formato || p.formato || "vertical";
-  S.borrador.duracion = S.borrador.duracion || p.duracion || 58;
+  S.borrador.duracion = S.borrador.duracion || p.duracion || 62;
   if (location.search) history.replaceState(null, "", "/" + location.hash);
   pintaApp();
   conecta();
@@ -437,7 +437,7 @@ function faltan() {
 }
 
 // la duración de los vídeos nuevos (panel/trabajos.py DURACIONES; fabrica.py les pone mínimo y tope)
-const DURACIONES = [[58, "58 s · todas las plataformas"], [62, "62 s · TikTok (más de 1 min)"], [65, "65 s · TikTok, más largo"]];
+const DURACIONES = [[62, "62 s · el de siempre (más de 1 min)"], [58, "58 s · menos de 1 min, todas las plataformas"], [65, "65 s · más largo"]];
 // en horizontal (16:9), los largos para YouTube
 const DURACIONES_H = [[180, "3 min · YouTube"], [240, "4 min · YouTube"]];
 const FORMATOS = [["vertical", "Vertical 9:16 · Shorts, TikTok, Reels"], ["horizontal", "Horizontal 16:9 · YouTube (3-4 min)"]];
@@ -509,7 +509,7 @@ function pintaCompositor() {
 function resumenMas() {
   const b = S.borrador, el = $("#resumenMas"); if (!el) return;
   const voz = b.voz || (S.ini.voces?.[b.idioma] || [])[0] || "";
-  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${b.seguido ? "directo" : "con revisión"}`;
+  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 62) + " s"} · ${b.seguido ? "directo" : "con revisión"}`;
 }
 // se guarda lo que se elige, para la próxima vez
 let _recuerda = null, _pendiente = {};
@@ -739,7 +739,7 @@ function actualizaEstimacion() {
 async function generar() {
   const b = S.borrador;
   const ideas = b.ideas.map((t, i) => [t.trim(), b.nichos[i]]).filter(([t]) => t).map(([texto, n]) => ({ texto, idioma: b.idioma, modelo: b.modelo,
-    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion" }));
+    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 62, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion" }));
   const g = $("#generar");
   g.disabled = true; g.innerHTML = `<span class="giro"></span>Creando…`; $("#errComp").textContent = "";
   try {

@@ -58,8 +58,8 @@ no se negocia (la verdad con fuentes, la duración del encargo, los subtítulos 
 donde choque con el resto de la skill, manda esto:
 
 - **Puerta 1.** Con idea o fuente: una ronda de búsquedas (varias en un mismo mensaje) y a escribir; el hecho central y cada
-  cifra, con dos fuentes igual. Con solo un nicho: tres historias pensadas por ti (sin subagentes que las busquen), la mejor
-  con los cuatro requisitos y a por ella.
+  cifra, con dos fuentes igual. Con solo un nicho: tres historias pensadas por ti (sin subagentes que las busquen), de
+  **tipos distintos** (biblia § 3.1 bis) y ninguna del tipo del último vídeo, la mejor con los cuatro requisitos y a por ella.
 - **Puerta 2.** El `verificador`, con este encargo añadido: «modo rápido: solo el hecho central, las cifras, las fechas y los
   nombres; como mucho diez búsquedas». Mientras trabaja, adelanta la puerta 4 (lee `motor/API.md` y esboza el plan).
 - **Puerta 4.** **De 12 a 18 planos** (ninguno de más de 5 s), **3 o 4 platós**, **primero de la librería** si los hay
@@ -103,11 +103,20 @@ historia), **o el objeto del chiste**, no vale: busca otra, aunque el encargo se
 la idea del encargo pide justo una historia ya hecha, cuéntala desde otro hecho real distinto y dilo en el informe.
 Apunta en `investigacion.md` con cuáles la has comparado.
 
+**El tipo de historia se turna** (biblia § 3.1 bis: `raro`, `tu`, `engaño`, `porque`): tu carta dice los tipos de los
+últimos vídeos. **Nunca el del último**, y si uno ya ocupa la mitad de los recientes, otro. Si la idea pide algo que solo
+cabe en un tipo, ese, aunque se repita (y lo dices en el informe).
+
+**Es una fábula, no un documental** (biblia § 3.1): el mecanismo es el real; la historia, los personajes y las escenas,
+inventados y sin nombres. Un caso histórico o un mito (Troya, una batalla, un invento con nombre y fecha) se cuenta como
+fábula inspirada en él, y el caso de verdad, con sus nombres, fechas y fuentes, va aquí y en la descripción.
+
 Con la historia elegida, comprueba el hecho central, el mecanismo y cada cifra en **dos fuentes independientes** y escribe
-`V/investigacion.md`: la historia en cinco líneas; los cuatro requisitos, uno por uno (el acto absurdo, quién se ríe, el
+`V/investigacion.md`: el título en la primera línea y **`Tipo: <raro|tu|engaño|porque>`** en la segunda; la historia en cinco líneas; los cuatro requisitos, uno por uno (el acto absurdo, quién se ríe, el
 mecanismo y su comparación cotidiana, el remate); lo comprobado con sus enlaces; y lo que es leyenda o no está claro.
 
 **No pasa si**: la historia, su hecho central o su mecanismo, o el objeto del chiste ya los contó otro vídeo de la fábrica;
+es del mismo tipo que el vídeo anterior (salvo que la idea solo quepa en ese); falta la línea `Tipo:`;
 falta alguno de los cuatro requisitos (se busca otra historia, aunque la idea viniera dada: se cuenta desde
 otro lado o se cambia, y se dice en el informe), o el hecho central tiene una sola fuente.
 
@@ -128,7 +137,8 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
 **No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 190 a 220;
 en español de Latinoamérica, de 185 a 212); la primera frase no
 se entiende sola o no es un hecho paradójico; falta la burla en boca de un personaje, la pregunta, el mecanismo con su
-comparación o el remate; la última frase no es el remate; o el verificador dice «no se sostiene».
+comparación o el remate; hay menos de **dos aprietos** antes del giro (biblia § 3.1 bis); la voz dice un nombre propio o un
+año que no es el chiste (es una fábula); la última frase no es el remate; o el verificador dice «no se sostiene».
 
 ## Puerta 3 · La voz (deja `V/voz/voz.wav` y `V/voz/palabras.json`)
 

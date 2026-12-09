@@ -1,7 +1,7 @@
 """La fábrica de shorts: del encargo al vídeo, con un agente de Claude que lo hace todo.
 
     python fabrica.py nuevo <nombre> --idioma es-ES|es-MX|en --nicho "<de qué>" [--idea "<la idea>"] [--fuente <url o fichero>]
-                                     [--duracion 58|62|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
+                                     [--duracion 62|58|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
                                      [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
                                      [--formato vertical|horizontal]   9:16 (por defecto) o 16:9; horizontal con --duracion 180 o 240
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
@@ -121,7 +121,7 @@ def nuevo() -> int:
         video.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ruta, video / f"fuente{ruta.suffix or '.txt'}")
         texto_fuente = f"fuente{ruta.suffix or '.txt'}"
-    objetivo = float(_arg("--duracion", "58") or 58)
+    objetivo = float(_arg("--duracion", "62") or 62)
     d_min, d_max = duraciones(objetivo)
     encargo = {"nombre": nombre, "idioma": idioma, "idioma_nombre": IDIOMAS[idioma], "nicho": _arg("--nicho") or "",
                "idea": _arg("--idea") or "", "fuente_url": fuente if fuente and not texto_fuente else "",
@@ -278,6 +278,13 @@ def palabras_para(e: dict) -> tuple[int, int, int]:
     return round(dmin * 3.45 * lento), round(dmax * 3.7 * lento), round(min(obj, dmax - 0.5) * 3.6 * lento)
 
 
+def _creado_de(v: Path) -> str:
+    try:
+        return json.loads((v / "encargo.json").read_text(encoding="utf-8")).get("creado") or ""
+    except (OSError, ValueError):
+        return ""
+
+
 def _historias(excepto: str = "") -> list[dict]:
     """Las historias de todos los vídeos de la fábrica, los de `videos/` y los que ya no están (se borraron del panel): de
     cada uno, el título de su investigación y su primera frase. Se guardan en historias.jsonl, que solo crece, para que
@@ -309,7 +316,12 @@ def _historias(excepto: str = "") -> list[dict]:
             gancho = next((x.strip() for x in guion.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()), "")
         if not (titulo or gancho):
             continue
-        h = {"nombre": v.name, "titulo": titulo[:160], "gancho": gancho[:200]}
+        tipo = ""                              # el tipo de historia (biblia § 3.1 bis), en la línea «Tipo:» de la investigación
+        if inv.is_file():
+            m = re.search(r"(?im)^\W*tipo\W*:\W*(raro|tu|tú|engaño|engano|porque)\b", inv.read_text(encoding="utf-8", errors="replace")[:3000])
+            tipo = {"tú": "tu", "engano": "engaño"}.get(m.group(1).lower(), m.group(1).lower()) if m else ""
+        h = {"nombre": v.name, "titulo": titulo[:160], "gancho": gancho[:200], "tipo": tipo,
+             "creado": (vistas.get(v.name) or {}).get("creado") or _creado_de(v)}
         if vistas.get(v.name) != h:
             vistas[v.name], cambio = h, True
     if cambio:
@@ -367,6 +379,14 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                        "central o su mecanismo, ni el objeto del chiste, tampoco contada desde otro lado, con otros personajes o "
                        "en otro idioma. Elige una que no se parezca a ninguna de estas (la puerta 1 lo comprueba):"]
         lineas += [f"- {h['titulo'] or h['nombre']}" + (f" — «{h['gancho']}»" if h.get("gancho") else "") for h in hechas]
+        recientes = sorted(hechas, key=lambda h: h.get("creado") or "")[-6:]
+        tipos = [h.get("tipo") or "raro" for h in recientes]       # los de antes de la línea «Tipo:» eran todos «raro»
+        lineas += ["", "**El tipo de historia se turna** (biblia § 3.1 bis: `raro`, `tu`, `engaño`, `porque`). Los de los "
+                       f"últimos vídeos, del más viejo al más nuevo: {', '.join(tipos)}. **Este no puede ser `{tipos[-1]}`**"
+                       + (f", y mejor ninguno de los que ya ocupan la mitad ({', '.join(sorted({t for t in tipos if tipos.count(t) * 2 >= len(tipos)}))})"
+                          if any(tipos.count(t) * 2 >= len(tipos) for t in tipos) else "")
+                       + ". Y es una fábula: el mecanismo real, la historia inventada, sin nombres ni años en la voz "
+                         "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan."]
     if continuar:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]
