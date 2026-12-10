@@ -1170,6 +1170,30 @@
    "huella": "0d003f51e3c7",
    "fecha": "2026-12-09"
   },
+  "longxi-ec44": {
+   "id": "longxi-ec44",
+   "plato": "longxi",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-ec44",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+   "idioma_video": "es-MX",
+   "que_es": "Longxi: pueblo de chozas de adobe en un valle de la frontera oeste (China Han, s. II), entre dos cerros que se derrumban.",
+   "objetos": [
+    {
+     "nombre": "longxi_grieta",
+     "desc": "Grieta oscura en zigzag pegada al suelo, a lo largo de X (`largo` 24 m, `ancho` 1,2). partes.raja: visible + scale.z (0→1) la abren."
+    }
+   ],
+   "piezas": [
+    "longxi-grieta.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "1aaacdf1e591",
+   "fecha": "2026-12-10"
+  },
   "malecon-1f87": {
    "id": "malecon-1f87",
    "plato": "malecon",
@@ -1684,6 +1708,35 @@
    "motor": "3a894e72ccb1",
    "huella": "64b122164e58",
    "fecha": "2026-12-09"
+  },
+  "patio-ec44": {
+   "id": "patio-ec44",
+   "plato": "patio",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-ec44",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+   "idioma_video": "es-MX",
+   "que_es": "Patio del palacio imperial Han (China, siglo II): el plató principal (planos 4 a 17).\nLosas claras; al fondo el pabellón de columnas rojas y tejado de tejas oscuras sobre su terraza con escalinata; muros\nrojos con albardilla de tejas; a la izquierda el portón del muro (marca `puerta`); a la derecha la tarima del ministro\ncon su sillón, la mesita y la copa (`taza`). La jarra de los dragones en el centro (y su gemela en corte, oculta).",
+   "objetos": [
+    {
+     "nombre": "jarra_dragones",
+     "desc": "Sismoscopio de bronce: jarra de 1,9 m de diámetro con ocho dragones (bola en la boca) y ocho sapos con la boca abierta. partes.bola0..7 (bola0 a +Z), partes.columna (con corte: true)."
+    },
+    {
+     "nombre": "patio-pabellon",
+     "desc": "Pabellón chino: terraza de piedra con escalinata, columnas rojas, celosías y tejado de tejas de faldones curvos con esquinas levantadas y farolillos rojos. cuerpo: false = solo el tejado (albardilla de muro, tejadillo)."
+    }
+   ],
+   "piezas": [
+    "jarra-dragones.js",
+    "patio-pabellon.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "16e75d1f1bd6",
+   "fecha": "2026-12-10"
   },
   "patio_base-1f87": {
    "id": "patio_base-1f87",
@@ -2277,6 +2330,35 @@
    "huella": "3c182e2c0d3a",
    "fecha": "2026-12-09"
   },
+  "taller-ec44": {
+   "id": "taller-ec44",
+   "plato": "taller",
+   "version": 1,
+   "de": "actua-como-guionista-director-youtube-ec44",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+   "idioma_video": "es-MX",
+   "que_es": "La forja de bronce del astrónomo (China Han), de noche: el horno al fondo a la izquierda, la jarra recién fundida en medio.",
+   "objetos": [
+    {
+     "nombre": "jarra_dragones",
+     "desc": "Sismoscopio de bronce: jarra de 1,9 m de diámetro con ocho dragones (bola en la boca) y ocho sapos con la boca abierta. partes.bola0..7 (bola0 a +Z), partes.columna (con corte: true)."
+    },
+    {
+     "nombre": "taller_horno",
+     "desc": "Horno de fundir de adobe con boca encendida, chimenea, crisol al rojo y fuelle (2,3 m; mira a +Z). partes.llama."
+    }
+   ],
+   "piezas": [
+    "jarra-dragones.js",
+    "taller-horno.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "b1f9d545983a",
+   "fecha": "2026-12-10"
+  },
   "torno-3e9a": {
    "id": "torno-3e9a",
    "plato": "torno",
@@ -2318,29 +2400,31 @@
   },
   "trono-27d4": {
    "id": "trono-27d4",
-   "plato": "trono",
-   "version": 1,
+   "plato": "salon",
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-27d4",
-   "mejorado_en": [],
+   "mejorado_en": [
+    "actua-como-guionista-director-youtube-ec44"
+   ],
    "usado_en": [
     "actua-como-guionista-director-youtube-ec44"
    ],
    "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
    "idioma_video": "es-MX",
-   "que_es": "Salón del trono: sala cálida de sillares, alfombra roja hasta el trono, mapa del norte helado en la pared del fondo\n(a la izquierda) y el cofre del premio abierto y lleno de oro a la derecha del rey. Plano 2.",
+   "que_es": "Salón del trono del emperador Han (China, siglo II): paredes de laca roja con zócalo oscuro, columnas rojas, tapiz negro\ncon el sol dorado detrás del trono, estandartes amarillos y rojos, farolillos de papel colgando. A la izquierda del\ntrono, en la pared del fondo, un mapa de China (`cuadro` tipo mapa, id `mapa`) para que el emperador lo mire. Plano 3.",
    "objetos": [
     {
-     "nombre": "trono_mapa",
-     "desc": "Mapa grande del norte helado enmarcado para la pared (2,4 × 1,7 m): mar azul, costas, banquisa blanca arriba, ruta y cruz roja. Trasera en z=0, origen en su centro."
+     "nombre": "salon-farolillo",
+     "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga). Emite y da luz cálida."
     }
    ],
    "piezas": [
-    "trono-mapa.js"
+    "salon-farolillo.js"
    ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "e3c3b77155a1",
-   "fecha": "2026-12-09"
+   "huella": "c64d4cb56c89",
+   "fecha": "2026-12-10"
   },
   "troya-cdb1": {
    "id": "troya-cdb1",

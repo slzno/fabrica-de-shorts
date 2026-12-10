@@ -1,0 +1,24 @@
+{
+ "id": "longxi-ec44",
+ "plato": "longxi",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-ec44",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+ "idioma_video": "es-MX",
+ "que_es": "Longxi: pueblo de chozas de adobe en un valle de la frontera oeste (China Han, s. II), entre dos cerros que se derrumban.",
+ "objetos": [
+  {
+   "nombre": "longxi_grieta",
+   "desc": "Grieta oscura en zigzag pegada al suelo, a lo largo de X (`largo` 24 m, `ancho` 1,2). partes.raja: visible + scale.z (0→1) la abren."
+  }
+ ],
+ "piezas": [
+  "longxi-grieta.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "1aaacdf1e591",
+ "fecha": "2026-12-10"
+}

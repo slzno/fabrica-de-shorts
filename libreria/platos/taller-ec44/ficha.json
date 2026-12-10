@@ -1,0 +1,29 @@
+{
+ "id": "taller-ec44",
+ "plato": "taller",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-ec44",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+ "idioma_video": "es-MX",
+ "que_es": "La forja de bronce del astrónomo (China Han), de noche: el horno al fondo a la izquierda, la jarra recién fundida en medio.",
+ "objetos": [
+  {
+   "nombre": "jarra_dragones",
+   "desc": "Sismoscopio de bronce: jarra de 1,9 m de diámetro con ocho dragones (bola en la boca) y ocho sapos con la boca abierta. partes.bola0..7 (bola0 a +Z), partes.columna (con corte: true)."
+  },
+  {
+   "nombre": "taller_horno",
+   "desc": "Horno de fundir de adobe con boca encendida, chimenea, crisol al rojo y fuelle (2,3 m; mira a +Z). partes.llama."
+  }
+ ],
+ "piezas": [
+  "jarra-dragones.js",
+  "taller-horno.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "b1f9d545983a",
+ "fecha": "2026-12-10"
+}

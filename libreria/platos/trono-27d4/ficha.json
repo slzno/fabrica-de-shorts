@@ -1,26 +1,28 @@
 {
  "id": "trono-27d4",
- "plato": "trono",
- "version": 1,
+ "plato": "salon",
+ "version": 2,
  "de": "actua-como-guionista-director-youtube-27d4",
- "mejorado_en": [],
+ "mejorado_en": [
+  "actua-como-guionista-director-youtube-ec44"
+ ],
  "usado_en": [
   "actua-como-guionista-director-youtube-ec44"
  ],
  "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
  "idioma_video": "es-MX",
- "que_es": "Salón del trono: sala cálida de sillares, alfombra roja hasta el trono, mapa del norte helado en la pared del fondo\n(a la izquierda) y el cofre del premio abierto y lleno de oro a la derecha del rey. Plano 2.",
+ "que_es": "Salón del trono del emperador Han (China, siglo II): paredes de laca roja con zócalo oscuro, columnas rojas, tapiz negro\ncon el sol dorado detrás del trono, estandartes amarillos y rojos, farolillos de papel colgando. A la izquierda del\ntrono, en la pared del fondo, un mapa de China (`cuadro` tipo mapa, id `mapa`) para que el emperador lo mire. Plano 3.",
  "objetos": [
   {
-   "nombre": "trono_mapa",
-   "desc": "Mapa grande del norte helado enmarcado para la pared (2,4 × 1,7 m): mar azul, costas, banquisa blanca arriba, ruta y cruz roja. Trasera en z=0, origen en su centro."
+   "nombre": "salon-farolillo",
+   "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga). Emite y da luz cálida."
   }
  ],
  "piezas": [
-  "trono-mapa.js"
+  "salon-farolillo.js"
  ],
  "foto": "foto.jpg",
  "motor": "3a894e72ccb1",
- "huella": "e3c3b77155a1",
- "fecha": "2026-12-09"
+ "huella": "c64d4cb56c89",
+ "fecha": "2026-12-10"
 }

@@ -1,0 +1,29 @@
+{
+ "id": "patio-ec44",
+ "plato": "patio",
+ "version": 1,
+ "de": "actua-como-guionista-director-youtube-ec44",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
+ "idioma_video": "es-MX",
+ "que_es": "Patio del palacio imperial Han (China, siglo II): el plató principal (planos 4 a 17).\nLosas claras; al fondo el pabellón de columnas rojas y tejado de tejas oscuras sobre su terraza con escalinata; muros\nrojos con albardilla de tejas; a la izquierda el portón del muro (marca `puerta`); a la derecha la tarima del ministro\ncon su sillón, la mesita y la copa (`taza`). La jarra de los dragones en el centro (y su gemela en corte, oculta).",
+ "objetos": [
+  {
+   "nombre": "jarra_dragones",
+   "desc": "Sismoscopio de bronce: jarra de 1,9 m de diámetro con ocho dragones (bola en la boca) y ocho sapos con la boca abierta. partes.bola0..7 (bola0 a +Z), partes.columna (con corte: true)."
+  },
+  {
+   "nombre": "patio-pabellon",
+   "desc": "Pabellón chino: terraza de piedra con escalinata, columnas rojas, celosías y tejado de tejas de faldones curvos con esquinas levantadas y farolillos rojos. cuerpo: false = solo el tejado (albardilla de muro, tejadillo)."
+  }
+ ],
+ "piezas": [
+  "jarra-dragones.js",
+  "patio-pabellon.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "16e75d1f1bd6",
+ "fecha": "2026-12-10"
+}
