@@ -374,6 +374,8 @@ class Panel(BaseHTTPRequestHandler):
         if m:
             return self.fichero(v / "renders" / f"miniatura-{m.group(1).upper()}.jpg", "image/jpeg",
                                 f"{n}-miniatura-{m.group(1).upper()}.jpg" if descargar else None)
+        if tipo == "portada":                                       # la portada de un short, para TikTok
+            return self.fichero(v / "renders" / "portada.jpg", "image/jpeg", f"{n}-portada.jpg" if descargar else None)
         return self.error("no existe", 404)
 
     def eventos(self):

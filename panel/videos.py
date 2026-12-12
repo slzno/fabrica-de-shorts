@@ -103,7 +103,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["miniatura", "version", "horizontal", "camara", "duplicar", "borrar"],
+    "terminado": ["miniatura", "portada", "version", "horizontal", "camara", "duplicar", "borrar"],
 }
 
 
@@ -136,6 +136,9 @@ def _accion_vale(a: str, v: Path, e: dict) -> bool:
     recop = e.get("tipo") == "recopilacion"
     if a == "miniatura":                     # «Crear miniatura»: solo en un largo que aún no la tiene
         return _es_largo(e) and not (v / "renders" / "miniatura-A.jpg").is_file()
+    if a == "portada":                       # «Crear portada»: solo en un short vertical que aún no la tiene
+        return (not recop and (e.get("formato") or "vertical") == "vertical"
+                and not (v / "renders" / "portada.jpg").is_file())
     if a == "version":
         return not recop and not e.get("version_de") and not e.get("horizontal_de") and not _version_de(v, e)[1]
     if a == "horizontal":
@@ -829,6 +832,8 @@ class Estados:
             "formato": e.get("formato") or "vertical", "partes": e.get("partes") or [], "largo": _es_largo(e),
             "miniaturas": [f"/api/videos/{v.name}/archivo/miniatura-{x.lower()}?t={int(mtime(v / 'renders' / f'miniatura-{x}.jpg'))}"
                            for x in "ABC" if (v / "renders" / f"miniatura-{x}.jpg").is_file()],
+            "portada": (f"/api/videos/{v.name}/archivo/portada?t={int(mtime(v / 'renders' / 'portada.jpg'))}"
+                        if (v / "renders" / "portada.jpg").is_file() else None),
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],

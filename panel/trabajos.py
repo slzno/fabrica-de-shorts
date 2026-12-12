@@ -30,6 +30,10 @@ TEXTO_MINIATURA = ("Haz la miniatura de este vídeo largo: tres variantes (A, B 
                    "sección «La miniatura de un largo» de la skill short-animado: fotos limpias con `herramientas/miniatura.py "
                    "foto`, `miniatura.json`, `herramientas/miniatura.py montar` y mirar `renders/miniaturas-hoja.jpg` hasta que a "
                    "168 px se lea el texto y se entienda la cara. No toques el máster, la voz, el sonido ni la descripción.")
+TEXTO_PORTADA = ("Haz la portada de este short para TikTok con la sección «La portada de un short» de la skill short-animado: "
+                 "una foto limpia con `herramientas/miniatura.py foto`, `portada.json`, `herramientas/miniatura.py portada` y "
+                 "mirar `renders/portada-hoja.jpg` hasta que en la cuadrícula se lea el título y se entienda la cosa absurda. "
+                 "No toques el máster, la voz, el sonido ni la descripción.")
 DURACIONES = (62, 58, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
 DURACIONES_H = (180, 240)          # en horizontal (16:9, YouTube normal): 3 y 4 minutos
 
@@ -597,6 +601,8 @@ class Trabajos:
             self.feedback(n, TEXTO_CAMARA)
         elif que == "miniatura":
             self.feedback(n, TEXTO_MINIATURA)
+        elif que == "portada":
+            self.feedback(n, TEXTO_PORTADA)
         elif que == "horizontal":                       # la copia en 16:9, con repaso de encuadres (herramientas/version.py)
             r = corre([PYTHON, RAIZ / "fabrica.py", "horizontal", n], timeout=180)
             primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()

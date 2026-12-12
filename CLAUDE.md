@@ -57,6 +57,10 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
 - **Miniatura, solo en los largos** (el dueño, 09-12-2026): los horizontales de 3-4 minutos y las recopilaciones llevan tres
   variantes (A, B, C) de 1280×720 para «Probar y comparar» de YouTube (`herramientas/miniatura.py`, la sección «La miniatura
   de un largo» de la skill); los shorts y sus copias en 16:9, no. A un largo terminado sin ella, el botón «Crear miniatura».
+- **Portada de TikTok, en cada short** (el dueño, 11-12-2026): los shorts verticales (y sus versiones) llevan una portada de
+  1080×1920 con un título grande de 2-4 palabras (`herramientas/miniatura.py portada`, la sección «La portada de un short»
+  de la skill), para que la cuadrícula del perfil diga de qué va cada historia. A un short terminado sin ella, el botón
+  «Crear portada»; `publicar.py` la deja como `001 - portada (ES).jpg`.
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).
 - **Lo que cuesta dinero se apunta**: la voz (caracteres) y las máquinas (`python herramientas/manos.py gasto`).
   Ninguna máquina alquilada se queda viva: `python herramientas/manos.py limpiar` al acabar (y el panel corre `manos.py

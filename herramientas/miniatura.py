@@ -9,6 +9,20 @@ ni las copias en 16:9 de un short.
                                                         de la de una de sus historias (`--de`, en una recopilación): quedan
                                                         en <vídeo>/miniatura/<escena>/fotos/mini/t012.40.jpg
     python herramientas/miniatura.py falta <vídeo>      sale con 0 si es un largo sin miniatura (lo usa el panel)
+    python herramientas/miniatura.py portada <vídeo>    la portada de un short para TikTok: lee <vídeo>/portada.json y deja
+                                                        renders/portada.jpg (1080x1920) y renders/portada-hoja.jpg (cómo se
+                                                        ve en la cuadrícula del perfil y en grande)
+    python herramientas/miniatura.py falta-portada <vídeo>   sale con 0 si es un short vertical sin portada (lo usa el panel)
+
+portada.json (lo escribe Claude; la receta, en la skill «La portada de un short»; el dueño, 11-12-2026: en la cuadrícula
+de TikTok los fotogramas sueltos no decían de qué iba cada historia y quien entraba al perfil no seguía):
+
+    {"fondo": {"imagen": "miniatura/<escena>/fotos/mini/t031.20.jpg"},   una foto limpia (`foto`), o {"t": 12.4} del máster
+     "encuadre": {"x": 0.5, "y": 0.45, "zoom": 1.2},
+     "texto": "¡UN PUENTE|FLOJO!", "color": "#FFE600"}
+
+`texto`: de 2 a 4 palabras, el objeto del chiste dicho como algo absurdo; va arriba, dentro del recorte 3:4 que enseña la
+cuadrícula del perfil (y lejos de abajo, donde TikTok pone sus botones y el texto del vídeo).
 
 miniatura.json (lo escribe Claude; la receta, en la skill «La miniatura de un largo»):
 
@@ -203,13 +217,98 @@ def montar(nombre: str) -> list[Path]:
     return hechas
 
 
+# ------------------------------------------------------------------------------------------------ la portada de un short
+
+PW, PH = 1080, 1920
+CUADRICULA = (240, 1680)          # lo que enseña la cuadrícula del perfil de TikTok: el centro 3:4 (1080x1440)
+
+
+def es_short(e: dict) -> bool:
+    """Un short vertical (original o versión en otro idioma); ni las copias en 16:9 ni los largos ni las recopilaciones."""
+    return e.get("tipo") != "recopilacion" and (e.get("formato") or "vertical") == "vertical"
+
+
+def tiene_portada(v: Path) -> bool:
+    return (v / "renders" / "portada.jpg").is_file()
+
+
+def _compone_portada(v: Path, var: dict, destino: Path, tmp: Path) -> None:
+    fondo = tmp / "fondo.png"
+    _fondo(v, var, fondo)
+    enc = var.get("encuadre") or {}
+    z = min(2.2, max(1.0, float(enc.get("zoom", 1.0))))
+    cx, cy = float(enc.get("x", 0.5)), float(enc.get("y", 0.5))
+    filtros = [f"scale={PW*2}:{PH*2}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={PW*2}:{PH*2}",
+               f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):min(max(ih*{cy}-ih/{z}/2\\,0)\\,ih-ih/{z})",
+               f"scale={PW}:{PH}:flags=lanczos",
+               "eq=contrast=1.1:saturation=1.3:brightness=0.01", "unsharp=5:5:0.8",
+               # una sombra arriba para que el título se lea sobre cualquier cielo
+               f"drawbox=x=0:y={CUADRICULA[0]}:w=iw:h=520:color=black@0.28:t=fill"]
+    texto = " ".join(str(var.get("texto") or "").split())
+    if not texto:
+        raise Falla("portada.json no trae texto (de 2 a 4 palabras)")
+    lineas = _lineas(texto)
+    color = str(var.get("color") or "#FFE600").lstrip("#")
+    larga = max(len(x) for x in lineas)
+    z_txt = int(min(230 if len(lineas) == 1 else 200, 0.9 * PW / (max(larga, 3) * 0.64)))
+    y0 = CUADRICULA[0] + 70
+    for i, l in enumerate(lineas):
+        fc = color if i == len(lineas) - 1 else "FFFFFF"
+        filtros.append(f"drawtext=fontfile='{_esc(str(FUENTE))}':text='{_esc(l)}':fontsize={z_txt}:fontcolor=0x{fc}"
+                       f":borderw={max(8, z_txt // 12)}:bordercolor=black:shadowx=0:shadowy={max(5, z_txt // 20)}"
+                       f":shadowcolor=black@0.6:x=(w-text_w)/2:y={int(y0 + i * z_txt * 1.04)}")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fondo), "-vf", ",".join(filtros), "-frames:v", "1",
+                        "-q:v", "2", str(destino)], capture_output=True, text=True)
+    if r.returncode != 0 or not destino.is_file():
+        raise Falla("no se pudo componer la portada: " + (r.stderr or "")[-300:])
+
+
+def _hoja_portada(v: Path, portada: Path) -> Path:
+    """Cómo se ve: en la cuadrícula del perfil (el recorte 3:4 a 166x221, entre dos grises como sus vecinas) y entera a
+    270x480. Si en la cuadrícula no se lee el título, no sirve."""
+    destino = v / "renders" / "portada-hoja.jpg"
+    y, h = CUADRICULA[0], CUADRICULA[1] - CUADRICULA[0]
+    fil = (f"[0:v]split[a][b];[a]crop={PW}:{h}:0:{y},scale=166:221:flags=area,pad=206:500:20:20:0x121212[c];"
+           f"[b]scale=270:480:flags=lanczos,pad=290:500:10:10:0x121212[g];[c][g]hstack[o]")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(portada), "-filter_complex", fil, "-map", "[o]",
+                        "-frames:v", "1", "-q:v", "3", str(destino)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise Falla("no se pudo hacer la hoja de la portada: " + (r.stderr or "")[-200:])
+    return destino
+
+
+def portada(nombre: str) -> Path:
+    v = VIDEOS / nombre
+    f = v / "portada.json"
+    if not f.is_file():
+        raise Falla(f"falta {f.relative_to(RAIZ)} (la receta, en la skill: «La portada de un short»)")
+    var = json.loads(f.read_text(encoding="utf-8"))
+    (v / "renders").mkdir(exist_ok=True)
+    d = v / "renders" / "portada.jpg"
+    with tempfile.TemporaryDirectory() as t:
+        _compone_portada(v, var, d, Path(t))
+    _hoja_portada(v, d)
+    return d
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 2 or argv[0] not in ("montar", "falta", "foto"):
+    if len(argv) < 2 or argv[0] not in ("montar", "falta", "foto", "portada", "falta-portada"):
         print(__doc__)
         return 2
     v = VIDEOS / argv[1]
     if argv[0] == "falta":
         return 0 if es_largo(_encargo(v)) and not tiene(v) else 1
+    if argv[0] == "falta-portada":
+        return 0 if es_short(_encargo(v)) and not tiene_portada(v) else 1
+    if argv[0] == "portada":
+        try:
+            d = portada(argv[1])
+        except Falla as e:
+            print(f"✗ {e}")
+            return 1
+        print(f"✓ {d.relative_to(RAIZ)}")
+        print(f"  mírala en la cuadrícula: {(v / 'renders' / 'portada-hoja.jpg').relative_to(RAIZ)}")
+        return 0
     if argv[0] == "foto":
         a = {k: argv[i + 1] for i, k in enumerate(argv) if k in ("--at", "--de") and i + 1 < len(argv)}
         if "--at" not in a:

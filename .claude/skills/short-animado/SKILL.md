@@ -339,7 +339,8 @@ python herramientas/hoja.py V/renders/<nombre>.mp4 --fps 2 -o V/renders/hojas
 python herramientas/manos.py limpiar                 # ninguna máquina se queda viva
 ```
 
-Mira las hojas del máster una última vez. Completa `V/renders/descripcion.txt` (después de la última `mezcla.py`, que lo
+Mira las hojas del máster una última vez. En un short vertical, haz también **la portada de TikTok** (la sección «La
+portada de un short»: `V/portada.json` y `python herramientas/miniatura.py portada V`). Completa `V/renders/descripcion.txt` (después de la última `mezcla.py`, que lo
 reescribe con los créditos), todo en el idioma del vídeo, con este orden y estos encabezados tal cual:
 
 ```
@@ -372,7 +373,7 @@ así, que aquí nadie contesta:
   `python .claude/skills/yt-package/title.py V/tmp/titulos.txt` (con `python`, no `python3`) y quédate con los tres
   mejores para «Títulos posibles»: menos de 60 caracteres, y lo esencial (el sujeto y lo raro) dentro de los primeros
   40, que es lo que se ve en el móvil. Sus listas de palabras vagas están en inglés: en otro idioma, aplica la idea (un
-  número, un nombre o una fecha antes que un adjetivo). **Miniatura, no**: los Shorts no la usan (los largos, sí: «La miniatura de un largo»).
+  número, un nombre o una fecha antes que un adjetivo). **Miniatura de YouTube, no**: los Shorts no la usan (los largos, sí: «La miniatura de un largo»). **Portada, sí**: la de TikTok (la sección «La portada de un short»).
 - **Descripción** (`yt-seo`): las dos líneas dicen lo que el vídeo da con las palabras que alguien buscaría. Escribe las
   **tres búsquedas** que este vídeo debería ganar y comprueba que el título elegido y esas dos líneas llevan sus
   palabras; apúntalas en `V/INFORME.md`. Las **etiquetas**, hasta 15: variantes, nombres reales y lo que la gente
@@ -459,6 +460,26 @@ el resto de la skill, manda esto:
   ```
 
 - **La miniatura** (puerta 8 de un largo): la sección «La miniatura de un largo».
+- **La portada** (puerta 8 de un short vertical, original o versión): la sección «La portada de un short».
+
+## La portada de un short (shorts verticales y sus versiones; las copias en 16:9 y los largos, no)
+
+En TikTok, quien entra al perfil decide si seguir mirando la cuadrícula. Con fotogramas sueltos («propósito.», «medalla.»)
+no sabe de qué va cada historia y se va (el dueño, 11-12-2026). Cada short lleva una **portada de 1080×1920 con un título
+grande**, que se sube en TikTok con «Editar portada».
+
+1. **El fondo, una foto limpia** (el máster lleva los subtítulos quemados): `python herramientas/miniatura.py foto <nombre>
+   --at <s>`. El momento en que **se ve la cosa absurda** entera (el puente colgando, la llave goteando, el muro café),
+   mejor con el raro al lado; no el desastre final, que es el giro y no se regala.
+2. **`V/portada.json`** (la forma, en `herramientas/miniatura.py`): **de 2 a 4 palabras** que digan la cosa absurda como
+   un escándalo («¡UN PUENTE FLOJO!», «LA LLAVE QUE GOTEA», «¿MURO DE CHOCOLATE?»), en el idioma del vídeo; con «|» se
+   elige el corte, y la última línea va en `color` (amarillo `#FFE600`, rojo `#FF3B3B` o verde `#7CFF4F`). El título va
+   arriba, solo: que el objeto quede en el centro (`encuadre` con `y` de 0.45 a 0.6 y `zoom` de 1 a 1.5).
+3. `python herramientas/miniatura.py portada <nombre>` y **mira `renders/portada-hoja.jpg`**: a la izquierda, cómo sale
+   en la cuadrícula del perfil (el recorte 3:4, pequeño); a la derecha, entera. Si en la pequeña no se lee el título o no
+   se entiende la cosa, cambia el texto o el encuadre y vuelve a montar.
+4. `publicar.py` la deja en `publicar/` con su número e idioma (`001 - portada (ES).jpg`), y el panel la enseña para
+   descargarla.
 
 ## La miniatura de un largo (horizontales de 3-4 minutos y recopilaciones; los shorts y sus copias en 16:9, no)
 
