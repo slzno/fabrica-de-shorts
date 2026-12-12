@@ -1,0 +1,24 @@
+{
+ "id": "calle-1516",
+ "plato": "calle",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-1516",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,\nrótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).",
+ "objetos": [
+  {
+   "nombre": "calle_hospital",
+   "desc": "Fachada de hospital antiguo (17 × 9,5 m) con pórtico, rellano a 0,9 m, hueco de puerta en arco y rótulo. Mira a +Z."
+  }
+ ],
+ "piezas": [
+  "calle-hospital.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "e47d1e778c26",
+ "fecha": "2026-12-11"
+}

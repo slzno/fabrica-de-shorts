@@ -179,14 +179,18 @@
   },
   "bodega-27d4": {
    "id": "bodega-27d4",
-   "plato": "bodega",
-   "version": 1,
+   "plato": "camarote",
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-27d4",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "datos-este-video-duracion-58-28e2"
+   ],
+   "usado_en": [
+    "datos-este-video-duracion-58-28e2"
+   ],
    "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «bodega»: dentro del navío del maestro, atrapado en el hielo, de noche en invierno (planos 13 y 14).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles cálidos y una escotilla por la que entra la luz\nfría de la luna y la nieve.\n\nPieza con id que la historia mueve:\ntablas   la pared de tablas del fondo (piezas/bodega-tablas.js). En alFotograma:\npiezas.tablas.userData.dobla(k)   k 0..1 (0 recta · 0,3 «un dedo», ~14 cm · 1 «una mano», ~45 cm y rajada)\nEl centro de la panza está en [0, 1.35, -2.39] en reposo y llega a z ≈ -1.95 con k = 1 (marca `panza`).\nMarcas: maestro [-1, 0, 0.6] · tablas [0, 0, -2.45] · panza [0, 1.35, -2.0] (donde mete la mano)\n· maestro_pared [-0.75, 0, -1.55] (de pie junto a la panza, para meter el dedo y la mano).",
+   "que_es": "Plató «camarote»: el camarote del capitán dentro de su barco varado en una playa tropical, de noche (planos 9, 12, 13, 16).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles y velas cálidos y una escotilla por la que entra\nla luz fría de la luna. Puerta en la pared derecha (x = 3, z = 1,5). La pared de tablas del fondo queda recta.\n\nMarcas: capitan [-0.6, 0, 0.6] (de rodillas junto a la mesa) · mesa [0.4, 0, -0.4] · puerta [2.3, 0, 1.5] (recién entrado)\nPiezas con id:\nmesa       mesa baja (1,4 × 0,8, alto 0,7) en [0.4, 0, -0.4]; tablero a y = 0.7\nalmanaque  libro abierto con tablas de lunitas, sobre la mesa en [0.3, 0.7, -0.45]\nreloj      reloj_arena (alto 0.4) en [0.88, 0.7, -0.5]; partes arriba/abajo/chorro. Se anima con\nimport { arenaReloj } from '../piezas/eclipse.js';  arenaReloj(piezas.reloj, k)  (k 0..1, lo caído).\nPara voltearlo: rotation.z = π (gira sobre su base: súbelo 0,4 m o gíralo sobre su centro a 0,2 m).\nvela       vela encendida en la esquina delantera de la mesa [-0.12, 0.7, -0.08] (primer término del plano 12)\ncofre      cofre cerrado verde junto a la pared izquierda [-2.5, 0, 0.45]; partes.tapa\npuerta     puerta_interior en la pared derecha [2.97, 0, 1.5]; partes.hoja (abre con rotation.y)\nfarol      farol colgado a la izquierda",
    "objetos": [
     {
      "nombre": "bodega_cuaderna",
@@ -194,7 +198,7 @@
     },
     {
      "nombre": "bodega_escotilla",
-     "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo."
+     "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo. `invierno: false` quita carámbanos y nieve."
     },
     {
      "nombre": "bodega_farol",
@@ -211,6 +215,22 @@
     {
      "nombre": "bodega_tablas",
      "desc": "Pared de 8 tablas de roble con clavos (3,5 × 3 m) entre dos cuadernas; userData.dobla(k) la curva hacia +Z (0 recta, 0,3 un dedo, 1 una mano rajada)."
+    },
+    {
+     "nombre": "luna_eclipse",
+     "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+    },
+    {
+     "nombre": "tierra",
+     "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+    },
+    {
+     "nombre": "reloj_arena",
+     "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+    },
+    {
+     "nombre": "almanaque",
+     "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
     }
    ],
    "piezas": [
@@ -219,12 +239,13 @@
     "bodega-farol.js",
     "bodega-hamaca.js",
     "bodega-rollo.js",
-    "bodega-tablas.js"
+    "bodega-tablas.js",
+    "eclipse.js"
    ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "966f5e6afaef",
-   "fecha": "2026-12-09"
+   "huella": "99ee5ced3656",
+   "fecha": "2026-12-11"
   },
   "bodega-7f10": {
    "id": "bodega-7f10",
@@ -303,6 +324,30 @@
    "huella": "8f084142a3d4",
    "fecha": "2026-12-09"
   },
+  "calle-1516": {
+   "id": "calle-1516",
+   "plato": "calle",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-1516",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,\nrótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).",
+   "objetos": [
+    {
+     "nombre": "calle_hospital",
+     "desc": "Fachada de hospital antiguo (17 × 9,5 m) con pórtico, rellano a 0,9 m, hueco de puerta en arco y rótulo. Mira a +Z."
+    }
+   ],
+   "piezas": [
+    "calle-hospital.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "e47d1e778c26",
+   "fecha": "2026-12-11"
+  },
   "calle-d2d2": {
    "id": "calle-d2d2",
    "plato": "calle",
@@ -336,6 +381,55 @@
    "motor": "3a894e72ccb1",
    "huella": "c0bc42b50af2",
    "fecha": "2026-12-09"
+  },
+  "campamento-77b2": {
+   "id": "campamento-77b2",
+   "plato": "campamento",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-77b2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "campamento — el hospital de campaña de una guerra antigua (exterior). Planos 2, 6, 11 y 17.\nViejo a la izquierda (x −4,5), elegante a la derecha (x 4,6), camino de tierra entre las dos a lo largo de Z.",
+   "objetos": [
+    {
+     "nombre": "campamento_camilla",
+     "desc": "Camilla de lona entre dos varas sobre caballetes bajos (2,1 m a lo largo de X; lona a 0,45 m). `mancha`: color de una mancha en la lona o null."
+    },
+    {
+     "nombre": "campamento_puerta_luz",
+     "desc": "El hueco de entrada de una tienda (pieza `tienda`) iluminado por dentro: trapecio que emite y luz cálida. Ponlo en la entrada de la tienda (z = radio + 0,02). `alto` = alto del hueco (1,38 en una tienda normal). partes.hueco."
+    },
+    {
+     "nombre": "med-herida",
+     "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+    },
+    {
+     "nombre": "med-frasco",
+     "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+    },
+    {
+     "nombre": "med-venda",
+     "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+    },
+    {
+     "nombre": "med-serrucho",
+     "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+    },
+    {
+     "nombre": "med-bota",
+     "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+    }
+   ],
+   "piezas": [
+    "campamento-piezas.js",
+    "medicina.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "08d85c1c3b7b",
+   "fecha": "2026-12-11"
   },
   "campamento-e836": {
    "id": "campamento-e836",
@@ -454,6 +548,54 @@
    "huella": "f532e4a0874e",
    "fecha": "2026-12-09"
   },
+  "casa-daf9": {
+   "id": "casa-daf9",
+   "plato": "casa",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-daf9",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Tu abuela te mete un tubito de plata en la nariz y te sopla polvo de costras de viruela.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «casa»: dentro de la choza de adobe de la abuela (aldea china antigua). Sala de 7 × 6 × 3 m.\nLa cámara mira desde +Z. Zona de actuación libre: x de −1 a 1,6, z de 0,3 a 2.\nEl cuarto de atrás: x de 1,6 a 3,5 y z de −3 a −1, cerrado por dos tabiques de tablones; su puerta mira a cámara.",
+   "objetos": [
+    {
+     "nombre": "casa_farolillo",
+     "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga; cuelga `alto` m). Emite y da luz cálida."
+    },
+    {
+     "nombre": "casa_tabique",
+     "desc": "Tabique de tablones verticales (`largo` × `alto`, 0,1 de grueso) a lo largo de X, centrado, con postes en los extremos y viga arriba. `puerta: true` abre un hueco de 1 × 2,1 m en `xPuerta` donde encaja «puerta_interior» (ponla en el mismo punto). Mira a +Z."
+    },
+    {
+     "nombre": "casa_tranca",
+     "desc": "Tranca: dos soportes de hierro en U a ±`ancho`/2 y una barra de madera de `ancho` + 0,3 m a lo largo de X. El origen es el centro de la barra (ponla a 1 m de alto, por delante de la puerta). partes.barra: en reposo está echada en sus soportes; position.y = +0,6 la deja levantada para que «caiga»."
+    },
+    {
+     "nombre": "casa_vigas",
+     "desc": "Vigas de madera a lo largo de X bajo el techo (ancho × fondo de la sala; a `alto` m), con dos ristras de guindillas rojas y una de ajos colgando. Ponla en [0, 0, 0]."
+    },
+    {
+     "nombre": "frasquito",
+     "desc": "Frasquito de porcelana blanca y azul con tapón rojo y cordón (0,22 m; usa `escala` para detalles). `abierto` quita el tapón y enseña polvo gris dentro. partes.tapon."
+    },
+    {
+     "nombre": "tubito",
+     "desc": "Tubito de plata para soplar (0,32 m a lo largo de X, centrado), con boquilla ancha en −X y punta fina en +X que brilla."
+    }
+   ],
+   "piezas": [
+    "casa-farolillo.js",
+    "casa-tabique.js",
+    "casa-tranca.js",
+    "casa-vigas.js",
+    "frasquito.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "4a42cfe1d355",
+   "fecha": "2026-12-11"
+  },
   "casa_te-507c": {
    "id": "casa_te-507c",
    "plato": "casa_te",
@@ -516,6 +658,53 @@
    "motor": "3a894e72ccb1",
    "huella": "86add4ac3827",
    "fecha": "2026-12-09"
+  },
+  "cocina-1516": {
+   "id": "cocina-1516",
+   "plato": "cocina",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-1516",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «cocina» (plano 15): mesa de cocina con tabla de cortar, pollo crudo, lechuga y cuchillo. Sin personajes.\nMira a +Z. Pared del fondo de azulejos azules en z = −1,8; la mesa en el centro (tablero a 0,75; tabla a 0,78).",
+   "objetos": [
+    {
+     "nombre": "cocina_cuchillo",
+     "desc": "Cuchillo de cocinero grande (0,52 m), de pie con el filo abajo; hoja a +X, mango a −X; origen en el filo junto al mango."
+    },
+    {
+     "nombre": "cocina_estufa",
+     "desc": "Estufa de leña de hierro con tubo, fuego que asoma por la puerta y tetera roja encima (0,8 × 0,6 m). Mira a +Z."
+    },
+    {
+     "nombre": "cocina_lechuga",
+     "desc": "Lechuga entera de 0,3 m de ancho: hojas abiertas verdes y corazón verde pálido; origen en la base."
+    },
+    {
+     "nombre": "cocina_bodegon",
+     "desc": "Tomates, una cebolla, una ensaladera azul y un salero para llenar una mesa (0,6 × 0,4 m)."
+    },
+    {
+     "nombre": "cocina_pollo",
+     "desc": "Pollo crudo entero desplumado (0,36 × 0,2 m), rosa pálido, muslos hacia +Z; origen en la base."
+    },
+    {
+     "nombre": "cocina_bandeja",
+     "desc": "Bandeja de corcho blanco amarilla de supermercado (0,42 × 0,3 m) con etiqueta de precio; vacía."
+    }
+   ],
+   "piezas": [
+    "cocina-cuchillo.js",
+    "cocina-estufa.js",
+    "cocina-lechuga.js",
+    "cocina-pollo.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "a00a55bd6e80",
+   "fecha": "2026-12-11"
   },
   "cocina-d2d2": {
    "id": "cocina-d2d2",
@@ -726,6 +915,61 @@
    "huella": "010a61f75491",
    "fecha": "2026-12-09"
   },
+  "elegante-77b2": {
+   "id": "elegante-77b2",
+   "plato": "elegante",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-77b2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "La tienda del doctor elegante: hospital de campaña por dentro, lona blanca impecable con franjas azules,\ntres catres en fila contra el fondo con una pierna vendada en cada uno. Planos 4 (interior_frio) y 9 (atardecer).",
+   "objetos": [
+    {
+     "nombre": "elegante-biombo",
+     "desc": "Biombo de tres hojas (cada una 0,6 × 1,75 m) de tela blanca con marco de madera, en zigzag; mira a +Z."
+    },
+    {
+     "nombre": "elegante-palangana",
+     "desc": "Palangana de loza blanca con franja azul sobre un trípode de hierro (0,85 m), con agua limpia y una toalla doblada colgando."
+    },
+    {
+     "nombre": "elegante-rollos",
+     "desc": "Pila de rollos de venda blanca (n rollos de 0,09 m de radio), unos tumbados en pirámide y uno de pie con la punta suelta."
+    },
+    {
+     "nombre": "med-herida",
+     "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+    },
+    {
+     "nombre": "med-frasco",
+     "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+    },
+    {
+     "nombre": "med-venda",
+     "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+    },
+    {
+     "nombre": "med-serrucho",
+     "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+    },
+    {
+     "nombre": "med-bota",
+     "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+    }
+   ],
+   "piezas": [
+    "elegante-biombo.js",
+    "elegante-palangana.js",
+    "elegante-rollos.js",
+    "medicina.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "df6814f7cba3",
+   "fecha": "2026-12-11"
+  },
   "escalinata-1f87": {
    "id": "escalinata-1f87",
    "plato": "escalinata",
@@ -742,6 +986,59 @@
    "motor": "3a894e72ccb1",
    "huella": "9f33be64fe81",
    "fecha": "2026-12-09"
+  },
+  "espacio-28e2": {
+   "id": "espacio-28e2",
+   "plato": "espacio",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-28e2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él amenazó a toda una isla con apagarles la luna, y les dio la fecha.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató espacio: el Sol, la Tierra y la Luna en fila (planos 14 y 15). Sin suelo; telón de estrellas propio.\nMarcas: sol [-45, 0, -10] · tierra [0, 0, 0] · luna [16, 0, 0] (dentro de la sombra) · luna_fuera [16, 4, 0] (fuera).\nPiezas con id:\nsol     espacio_sol (radio 10) en la marca sol.\ntierra  `tierra` de piezas/eclipse.js, radio 5, rayos 15: partes.aro (aro naranja), partes.rayos (rayos rojos hacia +X).\nluna    `luna_eclipse`, radio 1,4: se deja LLENA en montar; el acto la cambia con faseLuna(luna, 0..1, roja)\n(import { faseLuna } from '../piezas/eclipse.js'). Las fotos del banco se hicieron con faseLuna(luna, 1, true).\nsombra  espacio_sombra: cono translúcido de la Tierra hacia +X hasta x = 30.\nPlano 14: la luna viaja con alFotograma de luna_fuera a luna; la cámara la sigue.",
+   "objetos": [
+    {
+     "nombre": "luna_eclipse",
+     "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+    },
+    {
+     "nombre": "tierra",
+     "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+    },
+    {
+     "nombre": "reloj_arena",
+     "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+    },
+    {
+     "nombre": "almanaque",
+     "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
+    },
+    {
+     "nombre": "espacio_sol",
+     "desc": "El Sol de dibujos (en = su centro, `radio` m): bola amarilla que emite con resplandor y dos coronas translúcidas."
+    },
+    {
+     "nombre": "espacio_estrellas",
+     "desc": "Telón de estrellas y nebulosas que emite (plano de `ancho` × `alto` m que mira a +Z; en = su centro)."
+    },
+    {
+     "nombre": "espacio_sombra",
+     "desc": "Cono de sombra translúcido que sale de `en` hacia +X (`largo` m, de `radio` a `radio2`)."
+    },
+    {
+     "nombre": "espacio_polvo",
+     "desc": "Estrellas cercanas en 3D (bolitas que emiten) repartidas en la caja `zona` [x0, y0, z0, x1, y1, z1]."
+    }
+   ],
+   "piezas": [
+    "eclipse.js",
+    "espacio-cosmos.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "95cd0579adc3",
+   "fecha": "2026-12-11"
   },
   "fabrica-a352": {
    "id": "fabrica-a352",
@@ -856,6 +1153,86 @@
    "motor": "3a894e72ccb1",
    "huella": "6a355ed46909",
    "fecha": "2026-12-09"
+  },
+  "herida-77b2": {
+   "id": "herida-77b2",
+   "plato": "herida",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-77b2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "La herida en macro, a escala de bicho: carne viva rosa, charcos de tejido muerto, larvas gigantes comiendo,\nbacterias verdes, y a la derecha (x ≈ +8) la zona bajo la venda (techo de tela a 1,3 m).",
+   "objetos": [
+    {
+     "nombre": "herida-bacteria",
+     "desc": "Una bacteria de dibujos: bola verde lima (radio 0,1 m) con puntitos, ojitos que miran a +Z, cuatro patitas y un flagelo; da saltitos (anima)."
+    },
+    {
+     "nombre": "herida-bacterias",
+     "desc": "Corro de `n` bacterias (radios 0,08-0,15) repartidas en un círculo de `radio` m, cada una con su saltito. partes.b0, b1… (escóndelas o escálalas para que desaparezcan o se multipliquen)."
+    },
+    {
+     "nombre": "herida-gusano",
+     "desc": "Larva de mosca gigante (1 m) a lo largo de X, la cabeza en +X: segmentos crema, boca oscura con dos ganchos negros. Se ondula y mueve la cabeza (anima). `jugo` 0..1: gota/chorrito verde en la boca. partes.cabeza, partes.jugo, partes.s0..s8 (segmentos)."
+    },
+    {
+     "nombre": "herida-mancha",
+     "desc": "Charco de tejido muerto (radio 1,5 m): borde irregular morado y corazón negro abultado, brillos húmedos. `negra` 0..1 = tamaño del corazón negro (partes.negra se escala; partes.morada es el borde)."
+    },
+    {
+     "nombre": "herida-bulto",
+     "desc": "Bulto de carne viva (0,4 m de ancho): una cúpula rosada aplastada con otra menor encima. Para sembrar el suelo de la herida."
+    },
+    {
+     "nombre": "herida-pelo",
+     "desc": "Pelo de la piel a escala de bicho: tronco oscuro curvado de `alto` m que sale de un poro rosado."
+    },
+    {
+     "nombre": "herida-vena",
+     "desc": "Vena o capilar a ras de suelo, a lo largo de X (`largo` m): tubo rojo-violeta serpenteante medio hundido, con ramitas."
+    },
+    {
+     "nombre": "herida-gota",
+     "desc": "Gota de pus o suero amarilla y brillante (0,25 m) posada en el suelo."
+    },
+    {
+     "nombre": "herida-venda",
+     "desc": "Venda vista desde dentro a escala de bicho: techo de tiras de tela blanca con trama (`ancho` en X × `fondo` en Z) a `alto` m, cruzado con vueltas en diagonal; baja hasta el suelo por el fondo y por la derecha (+X), abierto por la izquierda (−X) y por delante (+Z) con hilos colgando. El origen es el centro del suelo cubierto."
+    },
+    {
+     "nombre": "med-herida",
+     "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+    },
+    {
+     "nombre": "med-frasco",
+     "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+    },
+    {
+     "nombre": "med-venda",
+     "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+    },
+    {
+     "nombre": "med-serrucho",
+     "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+    },
+    {
+     "nombre": "med-bota",
+     "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+    }
+   ],
+   "piezas": [
+    "herida-bacteria.js",
+    "herida-gusano.js",
+    "herida-mancha.js",
+    "herida-venda.js",
+    "medicina.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "3a2f785dee38",
+   "fecha": "2026-12-11"
   },
   "hielo-27d4": {
    "id": "hielo-27d4",
@@ -1172,27 +1549,24 @@
   },
   "longxi-ec44": {
    "id": "longxi-ec44",
-   "plato": "longxi",
-   "version": 1,
+   "plato": "aldea",
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-ec44",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "datos-este-video-duracion-58-daf9"
+   ],
+   "usado_en": [
+    "datos-este-video-duracion-58-daf9"
+   ],
    "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
    "idioma_video": "es-MX",
-   "que_es": "Longxi: pueblo de chozas de adobe en un valle de la frontera oeste (China Han, s. II), entre dos cerros que se derrumban.",
-   "objetos": [
-    {
-     "nombre": "longxi_grieta",
-     "desc": "Grieta oscura en zigzag pegada al suelo, a lo largo de X (`largo` 24 m, `ancho` 1,2). partes.raja: visible + scale.z (0→1) la abren."
-    }
-   ],
-   "piezas": [
-    "longxi-grieta.js"
-   ],
+   "que_es": "Aldea de chozas de adobe y paja en un valle, entre dos cerros: la choza de la abuela y, enfrente, la de la vecina,\ncon un patio entre las dos, el pozo, el camino de entrada con el carro y, a lo lejos en el valle, el pueblo de al lado.\nCerros: montana facetada de radio R y alto H; la ladera hacia el pueblo baja casi en línea recta.",
+   "objetos": [],
+   "piezas": [],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "1aaacdf1e591",
-   "fecha": "2026-12-10"
+   "huella": "445b261b5c41",
+   "fecha": "2026-12-11"
   },
   "malecon-1f87": {
    "id": "malecon-1f87",
@@ -1654,6 +2028,23 @@
    "huella": "2923b52dc1a3",
    "fecha": "2026-12-09"
   },
+  "parteras-1516": {
+   "id": "parteras-1516",
+   "plato": "parteras",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-1516",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+   "idioma_video": "es-MX",
+   "que_es": "La sala de las parteras (planos 3, 9 y 14): cálida, amarilla, con flores y sol por la ventana de la derecha.\nContrasta con la sala fría de los doctores. Sala 10 × 7 × 3,6; camas contra la pared del fondo; puerta a la izquierda.",
+   "objetos": [],
+   "piezas": [],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "ebb13f19d6c6",
+   "fecha": "2026-12-11"
+  },
   "patio-1f87": {
    "id": "patio-1f87",
    "plato": "patio",
@@ -1848,6 +2239,42 @@
    "huella": "49f95eda00bf",
    "fecha": "2026-12-09"
   },
+  "playa-28e2": {
+   "id": "playa-28e2",
+   "plato": "playa",
+   "version": 1,
+   "de": "datos-este-video-duracion-58-28e2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él amenazó a toda una isla con apagarles la luna, y les dio la fecha.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «playa»: playa de arena dorada en una isla tropical. El mar al fondo (−Z, la orilla en z = −10) y el pueblo de\nchozas a la derecha (+X). El barco del capitán, podrido y varado en la arena a la izquierda (−X).\nPlanos 1-8, 10, 11, 17, 18. Luz por plano (la pone el acto): dia (por defecto), atardecer, noche, noche roja, amanecer.\n\nMarcas: capitan [0,0,2] · jefe [2.4,0,1.6] · isla [4.5,0,-0.5] (centro de la multitud) · marineros [-3,0,1.2]\n· barco [-7,0,-3] · bote [-5,0,-18] (en el agua) · hoguera [2.5,0,4] · luna [0,10,-140] · comida [-0.9,0,2.2]\nPiezas con id:\nbarco    el barco varado (inclinado, hundido 0,55 m en la arena)\nbote     barco pequeño (escala 0,5) flotando en la marca bote; para que se aleje: piezas.bote.position.z -= ... en alFotograma\nhoguera  hoguera con luz (partes.llama)\ncomida   pila de sacos, fardo y cubos en la marca comida (visible en reposo; el acto la esconde con .visible = false)\nluna     luna_eclipse radio 12 en la marca luna (mira a +Z). Desde un acto:\nimport { faseLuna } from '../piezas/eclipse.js';\nfaseLuna(piezas.luna, mordida 0..1, roja true|false)\nMultitud: islenos (grupo de 14 en la marca isla, zona [7, 4], quieto; ropa ocre/verde/rojo, sombrero cinta).\n\nLuz noche: el cielo de la luz 'noche' pinta su propia luna en la dirección del sol. Para que no salga en el encuadre\nhacia el mar, en los planos de noche usad: luz: { base: 'noche', sol: { az: 20, el: 35 } }  (la luna del cielo queda\ndetrás de la cámara y la luz llega de frente). El banco se prueba así (ver `luzNoche` abajo).",
+   "objetos": [
+    {
+     "nombre": "luna_eclipse",
+     "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+    },
+    {
+     "nombre": "tierra",
+     "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+    },
+    {
+     "nombre": "reloj_arena",
+     "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+    },
+    {
+     "nombre": "almanaque",
+     "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
+    }
+   ],
+   "piezas": [
+    "eclipse.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "cc5233a4aa9c",
+   "fecha": "2026-12-11"
+  },
   "plaza-1f87": {
    "id": "plaza-1f87",
    "plato": "plaza",
@@ -1981,11 +2408,15 @@
   },
   "pueblo-507c": {
    "id": "pueblo-507c",
-   "plato": "pueblo",
-   "version": 1,
+   "plato": "mercado",
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-507c",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "datos-este-video-duracion-58-daf9"
+   ],
+   "usado_en": [
+    "datos-este-video-duracion-58-daf9"
+   ],
    "titulo_video": "He built a tower and left its central pillar dangling off the ground.",
    "idioma_video": "en",
    "que_es": "Plató «pueblo» (plano 12): la calle mayor del pueblo, casas a los dos lados, puestos y banderines, los vecinos\nriéndose del chico en medio; al fondo, por encima de los tejados, la pagoda (z = −40).\nLa calle va a lo largo de Z (el fondo en −Z); el chico en [0, 0, 0] con un claro de unos 2 m alrededor.",
@@ -1998,10 +2429,10 @@
    "piezas": [
     "pagoda.js"
    ],
-   "foto": "foto.jpg",
+   "foto": "",
    "motor": "3a894e72ccb1",
-   "huella": "990adaa14060",
-   "fecha": "2026-12-09"
+   "huella": "bf46ed72fa59",
+   "fecha": "2026-12-11"
   },
   "puerto-27d4": {
    "id": "puerto-27d4",
@@ -2211,6 +2642,63 @@
    "motor": "3a894e72ccb1",
    "huella": "10712dc21577",
    "fecha": "2026-12-09"
+  },
+  "sala-1516": {
+   "id": "sala-1516",
+   "plato": "sala",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-1516",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+   "idioma_video": "es-MX",
+   "que_es": "La sala de partos de los doctores (interior_frio) con la morgue pegada a la izquierda (x de -17 a -9).\nSala de 18 x 8 m sin techo; seis camas a lo largo de la pared del fondo (z = -2,5), cada una con su biombo de cortina\n(id cortinaN: partes.pano.scale.x de 0,15 abierta a 1 cerrada). Puerta al pasillo en el fondo a la derecha (x = 6,6),\npalangana en la esquina derecha. La morgue se ve por un hueco en la pared izquierda (z = 1,5).",
+   "objetos": [
+    {
+     "nombre": "campana",
+     "desc": "Campanita de mano dorada de 0,25 m con mango de madera; el origen es el mango."
+    },
+    {
+     "nombre": "sala_cadaver",
+     "desc": "Cuerpo bajo una sábana blanca (1,8 m a lo largo de X, cabeza en -X) con un pie asomando y su etiqueta."
+    },
+    {
+     "nombre": "sala_cortina",
+     "desc": "Biombo de hospital con cortina que se corre: partes.pano.scale.x de 0,15 (abierta) a 1 (cerrada). Pivote en el poste izquierdo."
+    },
+    {
+     "nombre": "sala_mesa_morgue",
+     "desc": "Mesa de piedra de la morgue (2,2 x 0,95 m; tablero a 0,86) a lo largo de X."
+    },
+    {
+     "nombre": "sala_morgue",
+     "desc": "Cuarto de piedra sin techo (ancho x fondo, alto): suelo de losas, muro del fondo y muro izquierdo."
+    },
+    {
+     "nombre": "sala_viga",
+     "desc": "Viga de madera a lo largo de X (largo, 0,25 x 0,3), para colgar lámparas sin techo."
+    },
+    {
+     "nombre": "sala_marco",
+     "desc": "Marco de puerta sin hoja (jambas y dintel) para un hueco de ancho x alto; centrado en el eje del muro, mira a +Z."
+    },
+    {
+     "nombre": "sala_palangana",
+     "desc": "Palangana esmaltada ancha y baja (0,7 m) con agua; el origen es su base."
+    }
+   ],
+   "piezas": [
+    "campana.js",
+    "sala-cadaver.js",
+    "sala-cortina.js",
+    "sala-mesa_morgue.js",
+    "sala-morgue.js",
+    "sala-palangana.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "536a3fc7ed64",
+   "fecha": "2026-12-11"
   },
   "sala-d2d2": {
    "id": "sala-d2d2",
@@ -2544,6 +3032,56 @@
    "motor": "3a894e72ccb1",
    "huella": "e1f7d55837b7",
    "fecha": "2026-12-09"
+  },
+  "viejo-77b2": {
+   "id": "viejo-77b2",
+   "plato": "viejo",
+   "version": 1,
+   "de": "tema-medicina-antigua-tipo-opcional-77b2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "La tienda del viejo cirujano por dentro: lona ocre verdosa, catre con el soldado, mesa con los frascos de gusanos.\nSala de 7 × 6 m (x −3,5..3,5; z −3..3), entrada en el fondo a la derecha (x 2,1). Luz interior_calido (y amanecer en p16 y p18).",
+   "objetos": [
+    {
+     "nombre": "med-herida",
+     "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+    },
+    {
+     "nombre": "med-frasco",
+     "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+    },
+    {
+     "nombre": "med-venda",
+     "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+    },
+    {
+     "nombre": "med-serrucho",
+     "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+    },
+    {
+     "nombre": "med-bota",
+     "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+    },
+    {
+     "nombre": "viejo_postes",
+     "desc": "Armazón de tienda de campaña: dos mástiles de madera a ±largo/2 en X, viga de cumbrera entre ellos a `alto` y faldones de lona inclinados hacia las paredes. Centrado en el origen."
+    },
+    {
+     "nombre": "viejo_trapos",
+     "desc": "Cuerda a lo largo de X (`largo` m) con `n` trapos y vendas manchadas colgando (0,3-0,6 m). El origen es un extremo de la cuerda; ponla alta."
+    }
+   ],
+   "piezas": [
+    "medicina.js",
+    "viejo-postes.js",
+    "viejo-trapos.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "61467fd01360",
+   "fecha": "2026-12-11"
   },
   "zanja-cdb1": {
    "id": "zanja-cdb1",

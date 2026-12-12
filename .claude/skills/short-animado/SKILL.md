@@ -105,9 +105,10 @@ Apunta en `investigacion.md` con cuáles la has comparado.
 
 **El tipo de historia se turna** (biblia § 3.1 bis: `raro`, `tu`, `engaño`, `porque`): tu carta dice los tipos de los
 últimos vídeos. **Nunca el del último**, y si uno ya ocupa la mitad de los recientes, otro. Si la idea pide algo que solo
-cabe en un tipo, ese, aunque se repita (y lo dices en el informe). **En el tipo `raro`, primero la fórmula del puente**
-(biblia § 3.1 ter: lo «mal hecho» contra una intuición de todos, frente a lo «perfecto», la naturaleza de juez, peligro y
-destrucción a la vista): es lo que hizo 407.000 visualizaciones en Facebook.
+cabe en un tipo, ese, aunque se repita (y lo dices en el informe). **Todas las historias, de cualquier tipo, llevan la
+fórmula del puente** (biblia § 3.1 ter: lo «mal hecho» a propósito contra una intuición de todos, frente a lo «perfecto»,
+la naturaleza de juez, peligro físico, dos aprietos y lo perfecto destruido a la vista): es lo que va por 992.000
+visualizaciones en Facebook. Si una idea no cabe en el esqueleto, se cambia de idea.
 
 **Es una fábula, no un documental** (biblia § 3.1): el mecanismo es el real; la historia, los personajes y las escenas,
 inventados y sin nombres. Un caso histórico o un mito (Troya, una batalla, un invento con nombre y fecha) se cuenta como
@@ -118,6 +119,8 @@ Con la historia elegida, comprueba el hecho central, el mecanismo y cada cifra e
 mecanismo y su comparación cotidiana, el remate); lo comprobado con sus enlaces; y lo que es leyenda o no está claro.
 
 **No pasa si**: la historia, su hecho central o su mecanismo, o el objeto del chiste ya los contó otro vídeo de la fábrica;
+no tiene el esqueleto del puente (biblia § 3.1 ter: lo «mal hecho» contra lo «perfecto», la naturaleza de juez, peligro
+físico y lo perfecto destruido a la vista);
 es del mismo tipo que el vídeo anterior (salvo que la idea solo quepa en ese); falta la línea `Tipo:`;
 falta alguno de los cuatro requisitos (se busca otra historia, aunque la idea viniera dada: se cuenta desde
 otro lado o se cambia, y se dice en el informe), o el hecho central tiene una sola fuente.

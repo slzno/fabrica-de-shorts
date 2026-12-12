@@ -1,24 +1,21 @@
 {
  "id": "longxi-ec44",
- "plato": "longxi",
- "version": 1,
+ "plato": "aldea",
+ "version": 2,
  "de": "actua-como-guionista-director-youtube-ec44",
- "mejorado_en": [],
- "usado_en": [],
+ "mejorado_en": [
+  "datos-este-video-duracion-58-daf9"
+ ],
+ "usado_en": [
+  "datos-este-video-duracion-58-daf9"
+ ],
  "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
  "idioma_video": "es-MX",
- "que_es": "Longxi: pueblo de chozas de adobe en un valle de la frontera oeste (China Han, s. II), entre dos cerros que se derrumban.",
- "objetos": [
-  {
-   "nombre": "longxi_grieta",
-   "desc": "Grieta oscura en zigzag pegada al suelo, a lo largo de X (`largo` 24 m, `ancho` 1,2). partes.raja: visible + scale.z (0→1) la abren."
-  }
- ],
- "piezas": [
-  "longxi-grieta.js"
- ],
+ "que_es": "Aldea de chozas de adobe y paja en un valle, entre dos cerros: la choza de la abuela y, enfrente, la de la vecina,\ncon un patio entre las dos, el pozo, el camino de entrada con el carro y, a lo lejos en el valle, el pueblo de al lado.\nCerros: montana facetada de radio R y alto H; la ladera hacia el pueblo baja casi en línea recta.",
+ "objetos": [],
+ "piezas": [],
  "foto": "foto.jpg",
  "motor": "3a894e72ccb1",
- "huella": "1aaacdf1e591",
- "fecha": "2026-12-10"
+ "huella": "445b261b5c41",
+ "fecha": "2026-12-11"
 }

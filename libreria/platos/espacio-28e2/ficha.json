@@ -1,0 +1,53 @@
+{
+ "id": "espacio-28e2",
+ "plato": "espacio",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-28e2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él amenazó a toda una isla con apagarles la luna, y les dio la fecha.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató espacio: el Sol, la Tierra y la Luna en fila (planos 14 y 15). Sin suelo; telón de estrellas propio.\nMarcas: sol [-45, 0, -10] · tierra [0, 0, 0] · luna [16, 0, 0] (dentro de la sombra) · luna_fuera [16, 4, 0] (fuera).\nPiezas con id:\nsol     espacio_sol (radio 10) en la marca sol.\ntierra  `tierra` de piezas/eclipse.js, radio 5, rayos 15: partes.aro (aro naranja), partes.rayos (rayos rojos hacia +X).\nluna    `luna_eclipse`, radio 1,4: se deja LLENA en montar; el acto la cambia con faseLuna(luna, 0..1, roja)\n(import { faseLuna } from '../piezas/eclipse.js'). Las fotos del banco se hicieron con faseLuna(luna, 1, true).\nsombra  espacio_sombra: cono translúcido de la Tierra hacia +X hasta x = 30.\nPlano 14: la luna viaja con alFotograma de luna_fuera a luna; la cámara la sigue.",
+ "objetos": [
+  {
+   "nombre": "luna_eclipse",
+   "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+  },
+  {
+   "nombre": "tierra",
+   "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+  },
+  {
+   "nombre": "reloj_arena",
+   "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+  },
+  {
+   "nombre": "almanaque",
+   "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
+  },
+  {
+   "nombre": "espacio_sol",
+   "desc": "El Sol de dibujos (en = su centro, `radio` m): bola amarilla que emite con resplandor y dos coronas translúcidas."
+  },
+  {
+   "nombre": "espacio_estrellas",
+   "desc": "Telón de estrellas y nebulosas que emite (plano de `ancho` × `alto` m que mira a +Z; en = su centro)."
+  },
+  {
+   "nombre": "espacio_sombra",
+   "desc": "Cono de sombra translúcido que sale de `en` hacia +X (`largo` m, de `radio` a `radio2`)."
+  },
+  {
+   "nombre": "espacio_polvo",
+   "desc": "Estrellas cercanas en 3D (bolitas que emiten) repartidas en la caja `zona` [x0, y0, z0, x1, y1, z1]."
+  }
+ ],
+ "piezas": [
+  "eclipse.js",
+  "espacio-cosmos.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "95cd0579adc3",
+ "fecha": "2026-12-11"
+}

@@ -1,13 +1,17 @@
 {
  "id": "bodega-27d4",
- "plato": "bodega",
- "version": 1,
+ "plato": "camarote",
+ "version": 2,
  "de": "actua-como-guionista-director-youtube-27d4",
- "mejorado_en": [],
- "usado_en": [],
+ "mejorado_en": [
+  "datos-este-video-duracion-58-28e2"
+ ],
+ "usado_en": [
+  "datos-este-video-duracion-58-28e2"
+ ],
  "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
  "idioma_video": "es-MX",
- "que_es": "Plató «bodega»: dentro del navío del maestro, atrapado en el hielo, de noche en invierno (planos 13 y 14).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles cálidos y una escotilla por la que entra la luz\nfría de la luna y la nieve.\n\nPieza con id que la historia mueve:\ntablas   la pared de tablas del fondo (piezas/bodega-tablas.js). En alFotograma:\npiezas.tablas.userData.dobla(k)   k 0..1 (0 recta · 0,3 «un dedo», ~14 cm · 1 «una mano», ~45 cm y rajada)\nEl centro de la panza está en [0, 1.35, -2.39] en reposo y llega a z ≈ -1.95 con k = 1 (marca `panza`).\nMarcas: maestro [-1, 0, 0.6] · tablas [0, 0, -2.45] · panza [0, 1.35, -2.0] (donde mete la mano)\n· maestro_pared [-0.75, 0, -1.55] (de pie junto a la panza, para meter el dedo y la mano).",
+ "que_es": "Plató «camarote»: el camarote del capitán dentro de su barco varado en una playa tropical, de noche (planos 9, 12, 13, 16).\nSala estrecha de roble (6 × 5 × 3 m) con cuadernas cada metro, faroles y velas cálidos y una escotilla por la que entra\nla luz fría de la luna. Puerta en la pared derecha (x = 3, z = 1,5). La pared de tablas del fondo queda recta.\n\nMarcas: capitan [-0.6, 0, 0.6] (de rodillas junto a la mesa) · mesa [0.4, 0, -0.4] · puerta [2.3, 0, 1.5] (recién entrado)\nPiezas con id:\nmesa       mesa baja (1,4 × 0,8, alto 0,7) en [0.4, 0, -0.4]; tablero a y = 0.7\nalmanaque  libro abierto con tablas de lunitas, sobre la mesa en [0.3, 0.7, -0.45]\nreloj      reloj_arena (alto 0.4) en [0.88, 0.7, -0.5]; partes arriba/abajo/chorro. Se anima con\nimport { arenaReloj } from '../piezas/eclipse.js';  arenaReloj(piezas.reloj, k)  (k 0..1, lo caído).\nPara voltearlo: rotation.z = π (gira sobre su base: súbelo 0,4 m o gíralo sobre su centro a 0,2 m).\nvela       vela encendida en la esquina delantera de la mesa [-0.12, 0.7, -0.08] (primer término del plano 12)\ncofre      cofre cerrado verde junto a la pared izquierda [-2.5, 0, 0.45]; partes.tapa\npuerta     puerta_interior en la pared derecha [2.97, 0, 1.5]; partes.hoja (abre con rotation.y)\nfarol      farol colgado a la izquierda",
  "objetos": [
   {
    "nombre": "bodega_cuaderna",
@@ -15,7 +19,7 @@
   },
   {
    "nombre": "bodega_escotilla",
-   "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo."
+   "desc": "Escotilla de techo (origen en el techo) con luz de luna fría: marco, carámbanos, haz translúcido, nieve y charco de luz en el suelo. `invierno: false` quita carámbanos y nieve."
   },
   {
    "nombre": "bodega_farol",
@@ -32,6 +36,22 @@
   {
    "nombre": "bodega_tablas",
    "desc": "Pared de 8 tablas de roble con clavos (3,5 × 3 m) entre dos cuadernas; userData.dobla(k) la curva hacia +Z (0 recta, 0,3 un dedo, 1 una mano rajada)."
+  },
+  {
+   "nombre": "luna_eclipse",
+   "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+  },
+  {
+   "nombre": "tierra",
+   "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+  },
+  {
+   "nombre": "reloj_arena",
+   "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+  },
+  {
+   "nombre": "almanaque",
+   "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
   }
  ],
  "piezas": [
@@ -40,10 +60,11 @@
   "bodega-farol.js",
   "bodega-hamaca.js",
   "bodega-rollo.js",
-  "bodega-tablas.js"
+  "bodega-tablas.js",
+  "eclipse.js"
  ],
  "foto": "foto.jpg",
  "motor": "3a894e72ccb1",
- "huella": "966f5e6afaef",
- "fecha": "2026-12-09"
+ "huella": "99ee5ced3656",
+ "fecha": "2026-12-11"
 }

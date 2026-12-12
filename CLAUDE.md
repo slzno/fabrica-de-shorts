@@ -42,6 +42,9 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   nombres ni años en la voz (un caso histórico o un mito se cuenta como fábula; el caso real va en la investigación y en
   la descripción). Los tipos (`raro`, `tu`, `engaño`, `porque`, biblia § 3.1 bis) se turnan: nunca el del vídeo
   anterior; la carta dice los últimos. Y al menos dos aprietos antes del giro.
+- **La fórmula del puente, en todos** (el dueño, 11-12-2026): sea cual sea el tipo, cada historia lleva el esqueleto del
+  reel que va por 992.000 visualizaciones en Facebook (biblia § 3.1 ter): lo «mal hecho» a propósito contra lo «perfecto»,
+  la naturaleza de juez, peligro físico, dos aprietos y lo perfecto destruido a la vista.
 - **Lo que se construye se guarda y se reutiliza** (el dueño, 09-12-2026): al terminar cada vídeo, `fabrica.py` guarda sus
   platós y objetos en `libreria/` (con su foto y su ficha), y al planear se busca ahí antes de construir uno nuevo. Un
   plató usado y mejorado vuelve como versión nueva de su ficha. La librería va en el repositorio: se sube a GitHub.

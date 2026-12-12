@@ -1,0 +1,57 @@
+{
+ "id": "sala-1516",
+ "plato": "sala",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-1516",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+ "idioma_video": "es-MX",
+ "que_es": "La sala de partos de los doctores (interior_frio) con la morgue pegada a la izquierda (x de -17 a -9).\nSala de 18 x 8 m sin techo; seis camas a lo largo de la pared del fondo (z = -2,5), cada una con su biombo de cortina\n(id cortinaN: partes.pano.scale.x de 0,15 abierta a 1 cerrada). Puerta al pasillo en el fondo a la derecha (x = 6,6),\npalangana en la esquina derecha. La morgue se ve por un hueco en la pared izquierda (z = 1,5).",
+ "objetos": [
+  {
+   "nombre": "campana",
+   "desc": "Campanita de mano dorada de 0,25 m con mango de madera; el origen es el mango."
+  },
+  {
+   "nombre": "sala_cadaver",
+   "desc": "Cuerpo bajo una sábana blanca (1,8 m a lo largo de X, cabeza en -X) con un pie asomando y su etiqueta."
+  },
+  {
+   "nombre": "sala_cortina",
+   "desc": "Biombo de hospital con cortina que se corre: partes.pano.scale.x de 0,15 (abierta) a 1 (cerrada). Pivote en el poste izquierdo."
+  },
+  {
+   "nombre": "sala_mesa_morgue",
+   "desc": "Mesa de piedra de la morgue (2,2 x 0,95 m; tablero a 0,86) a lo largo de X."
+  },
+  {
+   "nombre": "sala_morgue",
+   "desc": "Cuarto de piedra sin techo (ancho x fondo, alto): suelo de losas, muro del fondo y muro izquierdo."
+  },
+  {
+   "nombre": "sala_viga",
+   "desc": "Viga de madera a lo largo de X (largo, 0,25 x 0,3), para colgar lámparas sin techo."
+  },
+  {
+   "nombre": "sala_marco",
+   "desc": "Marco de puerta sin hoja (jambas y dintel) para un hueco de ancho x alto; centrado en el eje del muro, mira a +Z."
+  },
+  {
+   "nombre": "sala_palangana",
+   "desc": "Palangana esmaltada ancha y baja (0,7 m) con agua; el origen es su base."
+  }
+ ],
+ "piezas": [
+  "campana.js",
+  "sala-cadaver.js",
+  "sala-cortina.js",
+  "sala-mesa_morgue.js",
+  "sala-morgue.js",
+  "sala-palangana.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "536a3fc7ed64",
+ "fecha": "2026-12-11"
+}

@@ -386,7 +386,10 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                        + (f", y mejor ninguno de los que ya ocupan la mitad ({', '.join(sorted({t for t in tipos if tipos.count(t) * 2 >= len(tipos)}))})"
                           if any(tipos.count(t) * 2 >= len(tipos) for t in tipos) else "")
                        + ". Y es una fábula: el mecanismo real, la historia inventada, sin nombres ni años en la voz "
-                         "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan."]
+                         "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan. "
+                         "**Y lleva el esqueleto del puente, sea cual sea el tipo** (biblia § 3.1 ter: lo «mal hecho» a "
+                         "propósito contra lo «perfecto», la naturaleza de juez, peligro físico, dos aprietos y lo perfecto "
+                         "destruido a la vista; el peligro, en las dos primeras frases)."]
     if continuar:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]

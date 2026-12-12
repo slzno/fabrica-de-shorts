@@ -9,7 +9,7 @@ repositorio).
 
 - Un short vertical de **61 a 63,5 s** por defecto (62 s, como los que mejor van de la referencia; o de 55 a 59,5 si el
   encargo pide 58, para publicar en todas las plataformas, § 2) que cuenta **una fábula con un mecanismo real escondido**,
-  en uno de **cuatro tipos de historia que se van turnando** (§ 3.1 bis): casi siempre alguien hace algo que parece una
+  en uno de **cuatro tipos de historia que se van turnando** (§ 3.1 bis), todos con **el esqueleto del puente** (§ 3.1 ter): casi siempre alguien hace algo que parece una
   tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
 - Personajes de dibujo plano (cabeza blanca y redonda, cuerpo de tubo, brazos de palo) dentro de mundos 3D de dibujos con
@@ -85,20 +85,42 @@ normal, o la gente que propone el arreglo equivocado), y en los cuatro el narrad
 sube una sola vez. La señal llega y no pasa nada, y todos se ríen más; luego llega entera. La policía se ríe; cierran con
 llave y aun así sigue pasando; él mismo se pone a vigilar y le pasa a él. Cada aprieto, con su burla o su golpe nuevo.
 
-### 3.1 ter La fórmula del puente (lo que explotó en Facebook)
+### 3.1 ter La fórmula del puente: obligatoria en todos los vídeos
 
-Medido en los reels de la fábrica (el dueño, 09-12-2026). «Él colgó su puente flojo a propósito: ocho metros de panza»
-hizo **407.000 visualizaciones** en Facebook (541 seguidores nuevos); los otros tres, de 300 a 9.000. Ganó en todo, por
-poco en cada número, y eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que no te sigue):
+**Todos los vídeos llevan este esqueleto, sea cual sea su tipo** (el dueño, 11-12-2026). «Él colgó su puente flojo a
+propósito: ocho metros de panza» va por **992.000 visualizaciones** en Facebook (1.329 seguidores nuevos); el siguiente,
+la llave que gotea (el mismo esqueleto), 28.000; los demás, de 100 a 10.000. Ganó en todo, por poco en cada número, y
+eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que no te sigue):
 
-| | Puente | Muro de hielo | Árbol |
-|---|---|---|---|
-| % medio visto | **62 %** | 57 % | 48 % |
-| Llegan al segundo 20 | **51 %** | 48 % | 40 % |
-| % de me gusta | **2,36 %** | 1,60 % | 1,60 % |
-| Compartido | **20** | 4 | 0 |
+| | Puente | Llave que gotea | Muro de hielo | Árbol |
+|---|---|---|---|---|
+| % medio visto | **62 %** | 55 % | 57 % | 48 % |
+| Llegan al segundo 20 | **51 %** | 47 % | 48 % | 40 % |
+| % de me gusta | **2,54 %** | 1,47 % | 1,60 % | 1,60 % |
+| Compartido | **51** | 3 | 4 | 0 |
 
-Lo que tenía, y lo que se busca primero (sobre todo en el tipo `raro`; sin repetir su mecanismo ni su objeto):
+**La fórmula, en una frase:** alguien hace algo «mal hecho» a propósito, contra lo que cree todo el mundo, frente a
+alguien que lo hace «perfecto»; la naturaleza decide quién tenía razón, y lo perfecto acaba destruido a la vista de todos.
+
+**El guion, en 62 s:**
+
+| Tramo | s | Qué va |
+|---|---|---|
+| Gancho | 0–3 | Quién hizo lo absurdo, a propósito, con una cifra que se ve («ocho metros de panza sobre un barranco») |
+| Lo que se juega, ya con conflicto | 3–8 | El peligro físico o la pérdida total, y el rival. Nada de «Verás, en su pueblo…»: en el segundo 6 se va la gente |
+| Lo perfecto contra lo mal hecho | 8–20 | El experto hace lo lógico; el raro (el joven, el nuevo, el de fuera), justo lo contrario |
+| La burla | 20–25 | Una frase de quien manda y un apodo («¿Esto es un puente o un tendedero?») |
+| Dos aprietos de la naturaleza | 25–48 | Calor, frío, viento, agua, peso: a lo perfecto le pasa algo raro y lo raro sigue igual, con fechas y cifras que suben (agosto, enero, treinta bajo cero) |
+| La última burla | 48–52 | El burlón remacha justo antes del golpe |
+| El golpe | 52–62 | Lo perfecto se destruye a la vista y lo raro aguanta, con un detalle irónico (la medalla clavada en la entrada mientras el puente se va al río) |
+
+**En cada tipo** (§ 3.1 bis), el mismo esqueleto: en `raro`, tal cual; en `tu`, lo «mal hecho» lo haces tú («Tú cuelgas
+tu puente flojo y todo el pueblo se ríe…»); en `engaño`, lo «mal hecho» es la trampa, y lo que destruye a lo perfecto es
+el plan (con la naturaleza o el mundo físico de su lado); en `porque`, la pregunta es por qué aguantó lo absurdo y cayó
+lo perfecto, y los arreglos equivocados son de quien hace lo «perfecto». Si una idea no cabe en el esqueleto, se cambia
+de idea, no de esqueleto.
+
+Lo que tiene que tener cada historia (sin repetir el mecanismo ni el objeto de otra):
 
 1. **Va contra una intuición que tiene todo el mundo** («un cable tenso es más fuerte»): lo absurdo se entiende sin saber
    nada del tema. Si para ver que es raro hace falta contexto (qué es el aserrín en el hielo, por qué sacudir árboles), peor.
@@ -111,9 +133,13 @@ Lo que tenía, y lo que se busca primero (sobre todo en el tipo `raro`; sin repe
 6. **El final es destrucción a la vista**, con un detalle irónico (la medalla clavada en la entrada mientras el puente se
    va al río tabla por tabla).
 
+La historia vale si se entiende sin saber nada del tema, se ve en un segundo, su mecanismo es real y comprobado (aunque
+la historia sea inventada) y, si falla, alguien se cae, se ahoga o se queda sin casa: un premio en juego no basta.
+
 Ideas con ese esqueleto (cada una con su mecanismo propio, comprobado): la valla llena de agujeros frente al muro macizo
 en un huracán; la presa curvada hacia el agua frente a la recta; el tejado empinado frente al plano en la gran nevada; la
-chapa ondulada frente a la plancha gruesa; la casa sobre pilotes frente a la de cimientos hondos en la riada.
+chapa ondulada frente a la plancha gruesa; la casa sobre pilotes frente a la de cimientos hondos en la riada; el
+barco de casco flexible frente al rígido en la tormenta.
 
 **Los primeros 6 segundos.** En los cuatro reels, la mayor parte de la gente se va en el **segundo 6**: es la segunda
 frase, la del contexto («Verás, el alcalde paga…»). El peligro y lo que se juega tienen que estar **en la primera frase o
@@ -307,6 +333,8 @@ cosas en primer término. Los detalles, en la skill (sección «Horizontal y lar
 - [ ] Las palabras que dice la carta (con 58 s, de 200 a 215; 195 a 210 en Latinoamérica); el vídeo dura lo que dice su
   encargo (de 61 a 63,5 s por defecto, o de 55 a 59,5 con 58) y acaba en la última palabra.
 - [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate, y al menos dos aprietos antes del giro.
+- [ ] Lleva el esqueleto del puente (§ 3.1 ter): lo «mal hecho» a propósito contra lo «perfecto», la naturaleza de juez,
+  peligro físico, dos aprietos y lo perfecto destruido a la vista.
 - [ ] Su tipo (§ 3.1 bis) no es el del vídeo anterior; ni nombres propios ni años en la voz (es una fábula).
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] La cámara nunca quieta y con un encuadre nuevo cada 1-2 s: al menos un movimiento que conecta dos sitios,

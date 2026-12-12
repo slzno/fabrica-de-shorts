@@ -1,0 +1,55 @@
+{
+ "id": "elegante-77b2",
+ "plato": "elegante",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-77b2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "La tienda del doctor elegante: hospital de campaña por dentro, lona blanca impecable con franjas azules,\ntres catres en fila contra el fondo con una pierna vendada en cada uno. Planos 4 (interior_frio) y 9 (atardecer).",
+ "objetos": [
+  {
+   "nombre": "elegante-biombo",
+   "desc": "Biombo de tres hojas (cada una 0,6 × 1,75 m) de tela blanca con marco de madera, en zigzag; mira a +Z."
+  },
+  {
+   "nombre": "elegante-palangana",
+   "desc": "Palangana de loza blanca con franja azul sobre un trípode de hierro (0,85 m), con agua limpia y una toalla doblada colgando."
+  },
+  {
+   "nombre": "elegante-rollos",
+   "desc": "Pila de rollos de venda blanca (n rollos de 0,09 m de radio), unos tumbados en pirámide y uno de pie con la punta suelta."
+  },
+  {
+   "nombre": "med-herida",
+   "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+  },
+  {
+   "nombre": "med-frasco",
+   "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+  },
+  {
+   "nombre": "med-venda",
+   "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+  },
+  {
+   "nombre": "med-serrucho",
+   "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+  },
+  {
+   "nombre": "med-bota",
+   "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+  }
+ ],
+ "piezas": [
+  "elegante-biombo.js",
+  "elegante-palangana.js",
+  "elegante-rollos.js",
+  "medicina.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "df6814f7cba3",
+ "fecha": "2026-12-11"
+}

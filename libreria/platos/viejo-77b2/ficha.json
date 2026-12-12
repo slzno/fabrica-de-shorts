@@ -1,0 +1,50 @@
+{
+ "id": "viejo-77b2",
+ "plato": "viejo",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-77b2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "La tienda del viejo cirujano por dentro: lona ocre verdosa, catre con el soldado, mesa con los frascos de gusanos.\nSala de 7 × 6 m (x −3,5..3,5; z −3..3), entrada en el fondo a la derecha (x 2,1). Luz interior_calido (y amanecer en p16 y p18).",
+ "objetos": [
+  {
+   "nombre": "med-herida",
+   "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+  },
+  {
+   "nombre": "med-frasco",
+   "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+  },
+  {
+   "nombre": "med-venda",
+   "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+  },
+  {
+   "nombre": "med-serrucho",
+   "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+  },
+  {
+   "nombre": "med-bota",
+   "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+  },
+  {
+   "nombre": "viejo_postes",
+   "desc": "Armazón de tienda de campaña: dos mástiles de madera a ±largo/2 en X, viga de cumbrera entre ellos a `alto` y faldones de lona inclinados hacia las paredes. Centrado en el origen."
+  },
+  {
+   "nombre": "viejo_trapos",
+   "desc": "Cuerda a lo largo de X (`largo` m) con `n` trapos y vendas manchadas colgando (0,3-0,6 m). El origen es un extremo de la cuerda; ponla alta."
+  }
+ ],
+ "piezas": [
+  "medicina.js",
+  "viejo-postes.js",
+  "viejo-trapos.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "61467fd01360",
+ "fecha": "2026-12-11"
+}

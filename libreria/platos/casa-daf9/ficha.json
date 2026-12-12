@@ -1,0 +1,48 @@
+{
+ "id": "casa-daf9",
+ "plato": "casa",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-daf9",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Tu abuela te mete un tubito de plata en la nariz y te sopla polvo de costras de viruela.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «casa»: dentro de la choza de adobe de la abuela (aldea china antigua). Sala de 7 × 6 × 3 m.\nLa cámara mira desde +Z. Zona de actuación libre: x de −1 a 1,6, z de 0,3 a 2.\nEl cuarto de atrás: x de 1,6 a 3,5 y z de −3 a −1, cerrado por dos tabiques de tablones; su puerta mira a cámara.",
+ "objetos": [
+  {
+   "nombre": "casa_farolillo",
+   "desc": "Farolillo de papel rojo colgado de su cordel (el origen es el punto de donde cuelga; cuelga `alto` m). Emite y da luz cálida."
+  },
+  {
+   "nombre": "casa_tabique",
+   "desc": "Tabique de tablones verticales (`largo` × `alto`, 0,1 de grueso) a lo largo de X, centrado, con postes en los extremos y viga arriba. `puerta: true` abre un hueco de 1 × 2,1 m en `xPuerta` donde encaja «puerta_interior» (ponla en el mismo punto). Mira a +Z."
+  },
+  {
+   "nombre": "casa_tranca",
+   "desc": "Tranca: dos soportes de hierro en U a ±`ancho`/2 y una barra de madera de `ancho` + 0,3 m a lo largo de X. El origen es el centro de la barra (ponla a 1 m de alto, por delante de la puerta). partes.barra: en reposo está echada en sus soportes; position.y = +0,6 la deja levantada para que «caiga»."
+  },
+  {
+   "nombre": "casa_vigas",
+   "desc": "Vigas de madera a lo largo de X bajo el techo (ancho × fondo de la sala; a `alto` m), con dos ristras de guindillas rojas y una de ajos colgando. Ponla en [0, 0, 0]."
+  },
+  {
+   "nombre": "frasquito",
+   "desc": "Frasquito de porcelana blanca y azul con tapón rojo y cordón (0,22 m; usa `escala` para detalles). `abierto` quita el tapón y enseña polvo gris dentro. partes.tapon."
+  },
+  {
+   "nombre": "tubito",
+   "desc": "Tubito de plata para soplar (0,32 m a lo largo de X, centrado), con boquilla ancha en −X y punta fina en +X que brilla."
+  }
+ ],
+ "piezas": [
+  "casa-farolillo.js",
+  "casa-tabique.js",
+  "casa-tranca.js",
+  "casa-vigas.js",
+  "frasquito.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "4a42cfe1d355",
+ "fecha": "2026-12-11"
+}

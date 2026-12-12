@@ -1,3 +1,4 @@
+ v1 (python herramientas/libreria.py ver pueblo-507c)
 // Plató «pueblo» (plano 12): la calle mayor del pueblo, casas a los dos lados, puestos y banderines, los vecinos
 // riéndose del chico en medio; al fondo, por encima de los tejados, la pagoda (z = −40).
 // La calle va a lo largo de Z (el fondo en −Z); el chico en [0, 0, 0] con un claro de unos 2 m alrededor.
@@ -28,10 +29,14 @@ export default {
   ],
   marcas: {
     chico: [0, 0, 0],
+    vecina: [0, 0.62, 0],
+    cajon: [0, 0, 0],
+    hijo: [0.8, 0, 1],
     pagoda: [0, 0, -40],
   },
   piezas: [
     // la calle empedrada y la plaza del fondo
+    ['caja', { en: [0, 0, -0.05], tam: [0.9, 0.62, 0.7], tipo: 'madera', id: 'cajon' }],
     ['camino', { en: [0, 0.012, -12], largo: 44, ancho: 6.4, textura: 'adoquin', color: '#c7b49a' }],
     // casas a los dos lados
     ...casas(-1),

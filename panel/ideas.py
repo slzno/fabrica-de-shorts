@@ -362,9 +362,9 @@ Cómo se elige, para que no salga siempre la primera que viene a la cabeza:
 1. Apunta {CANDIDATAS} candidatas distintas entre sí (otro protagonista y, si puede ser, otro país u otra época; no variantes de
    la misma), una por línea y en menos de 15 palabras: quién, qué hizo, dónde y cuándo. Las {CANDIDATAS} tienen que cumplir las
    cuatro cosas de la receta.
-   Al menos dos de las {CANDIDATAS} tienen el esqueleto de «la fórmula del puente» (§ 3.1 ter de la receta): algo «mal hecho» a
-   propósito contra una intuición de todos, frente a lo «perfecto», con la naturaleza de juez, peligro que se siente y un
-   final de destrucción a la vista.
+   Las {CANDIDATAS} tienen el esqueleto de «la fórmula del puente» (§ 3.1 ter de la receta): algo «mal hecho» a propósito
+   contra una intuición de todos, frente a lo «perfecto», con la naturaleza de juez, peligro físico que se siente, dos
+   aprietos y un final con lo perfecto destruido a la vista. La que no lo tenga, no vale.
 2. Desarrolla la número {numero}. Si al escribirla ves que le falta alguna de las cuatro cosas, que solo roza el canal o que
    no estás seguro de que sea verdad, pasa a la siguiente de la lista.
 

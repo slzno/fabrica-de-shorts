@@ -1,0 +1,36 @@
+{
+ "id": "playa-28e2",
+ "plato": "playa",
+ "version": 1,
+ "de": "datos-este-video-duracion-58-28e2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él amenazó a toda una isla con apagarles la luna, y les dio la fecha.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «playa»: playa de arena dorada en una isla tropical. El mar al fondo (−Z, la orilla en z = −10) y el pueblo de\nchozas a la derecha (+X). El barco del capitán, podrido y varado en la arena a la izquierda (−X).\nPlanos 1-8, 10, 11, 17, 18. Luz por plano (la pone el acto): dia (por defecto), atardecer, noche, noche roja, amanecer.\n\nMarcas: capitan [0,0,2] · jefe [2.4,0,1.6] · isla [4.5,0,-0.5] (centro de la multitud) · marineros [-3,0,1.2]\n· barco [-7,0,-3] · bote [-5,0,-18] (en el agua) · hoguera [2.5,0,4] · luna [0,10,-140] · comida [-0.9,0,2.2]\nPiezas con id:\nbarco    el barco varado (inclinado, hundido 0,55 m en la arena)\nbote     barco pequeño (escala 0,5) flotando en la marca bote; para que se aleje: piezas.bote.position.z -= ... en alFotograma\nhoguera  hoguera con luz (partes.llama)\ncomida   pila de sacos, fardo y cubos en la marca comida (visible en reposo; el acto la esconde con .visible = false)\nluna     luna_eclipse radio 12 en la marca luna (mira a +Z). Desde un acto:\nimport { faseLuna } from '../piezas/eclipse.js';\nfaseLuna(piezas.luna, mordida 0..1, roja true|false)\nMultitud: islenos (grupo de 14 en la marca isla, zona [7, 4], quieto; ropa ocre/verde/rojo, sombrero cinta).\n\nLuz noche: el cielo de la luz 'noche' pinta su propia luna en la dirección del sol. Para que no salga en el encuadre\nhacia el mar, en los planos de noche usad: luz: { base: 'noche', sol: { az: 20, el: 35 } }  (la luna del cielo queda\ndetrás de la cámara y la luz llega de frente). El banco se prueba así (ver `luzNoche` abajo).",
+ "objetos": [
+  {
+   "nombre": "luna_eclipse",
+   "desc": "Disco de luna de `radio` m que mira a +Z (en = su centro). partes.mordida1..8 (la sombra de la Tierra que entra por la izquierda) y partes.roja; usa faseLuna(g, mordida, roja)."
+  },
+  {
+   "nombre": "tierra",
+   "desc": "La Tierra desde el espacio (en = su centro, `radio` m): océano azul, continentes verdes y nubes que miran a +Z; aro de atardecer naranja que emite (partes.aro) y rayos rojos que salen del borde hacia +X hasta `rayos` m (partes.rayos; 0 = sin rayos)."
+  },
+  {
+   "nombre": "reloj_arena",
+   "desc": "Reloj de arena de 0,4 m (`alto`): dos tapas de madera, tres columnas, ampollas de cristal y arena dorada. partes.arriba y partes.abajo; usa arenaReloj(g, k) con k = lo que ha caído (0..1)."
+  },
+  {
+   "nombre": "almanaque",
+   "desc": "Libro gordo abierto (0,7 × 0,5 m, tumbado sobre una mesa; las páginas miran arriba y la cabecera al fondo, −Z): tablas de números con lunitas; en la página derecha, una fila con la luna roja rodeada en rojo."
+  }
+ ],
+ "piezas": [
+  "eclipse.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "cc5233a4aa9c",
+ "fecha": "2026-12-11"
+}

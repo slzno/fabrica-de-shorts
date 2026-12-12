@@ -1,0 +1,80 @@
+{
+ "id": "herida-77b2",
+ "plato": "herida",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-77b2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "La herida en macro, a escala de bicho: carne viva rosa, charcos de tejido muerto, larvas gigantes comiendo,\nbacterias verdes, y a la derecha (x ≈ +8) la zona bajo la venda (techo de tela a 1,3 m).",
+ "objetos": [
+  {
+   "nombre": "herida-bacteria",
+   "desc": "Una bacteria de dibujos: bola verde lima (radio 0,1 m) con puntitos, ojitos que miran a +Z, cuatro patitas y un flagelo; da saltitos (anima)."
+  },
+  {
+   "nombre": "herida-bacterias",
+   "desc": "Corro de `n` bacterias (radios 0,08-0,15) repartidas en un círculo de `radio` m, cada una con su saltito. partes.b0, b1… (escóndelas o escálalas para que desaparezcan o se multipliquen)."
+  },
+  {
+   "nombre": "herida-gusano",
+   "desc": "Larva de mosca gigante (1 m) a lo largo de X, la cabeza en +X: segmentos crema, boca oscura con dos ganchos negros. Se ondula y mueve la cabeza (anima). `jugo` 0..1: gota/chorrito verde en la boca. partes.cabeza, partes.jugo, partes.s0..s8 (segmentos)."
+  },
+  {
+   "nombre": "herida-mancha",
+   "desc": "Charco de tejido muerto (radio 1,5 m): borde irregular morado y corazón negro abultado, brillos húmedos. `negra` 0..1 = tamaño del corazón negro (partes.negra se escala; partes.morada es el borde)."
+  },
+  {
+   "nombre": "herida-bulto",
+   "desc": "Bulto de carne viva (0,4 m de ancho): una cúpula rosada aplastada con otra menor encima. Para sembrar el suelo de la herida."
+  },
+  {
+   "nombre": "herida-pelo",
+   "desc": "Pelo de la piel a escala de bicho: tronco oscuro curvado de `alto` m que sale de un poro rosado."
+  },
+  {
+   "nombre": "herida-vena",
+   "desc": "Vena o capilar a ras de suelo, a lo largo de X (`largo` m): tubo rojo-violeta serpenteante medio hundido, con ramitas."
+  },
+  {
+   "nombre": "herida-gota",
+   "desc": "Gota de pus o suero amarilla y brillante (0,25 m) posada en el suelo."
+  },
+  {
+   "nombre": "herida-venda",
+   "desc": "Venda vista desde dentro a escala de bicho: techo de tiras de tela blanca con trama (`ancho` en X × `fondo` en Z) a `alto` m, cruzado con vueltas en diagonal; baja hasta el suelo por el fondo y por la derecha (+X), abierto por la izquierda (−X) y por delante (+Z) con hilos colgando. El origen es el centro del suelo cubierto."
+  },
+  {
+   "nombre": "med-herida",
+   "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+  },
+  {
+   "nombre": "med-frasco",
+   "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+  },
+  {
+   "nombre": "med-venda",
+   "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+  },
+  {
+   "nombre": "med-serrucho",
+   "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+  },
+  {
+   "nombre": "med-bota",
+   "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+  }
+ ],
+ "piezas": [
+  "herida-bacteria.js",
+  "herida-gusano.js",
+  "herida-mancha.js",
+  "herida-venda.js",
+  "medicina.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "3a2f785dee38",
+ "fecha": "2026-12-11"
+}

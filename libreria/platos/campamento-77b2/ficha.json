@@ -1,0 +1,49 @@
+{
+ "id": "campamento-77b2",
+ "plato": "campamento",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-77b2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "campamento — el hospital de campaña de una guerra antigua (exterior). Planos 2, 6, 11 y 17.\nViejo a la izquierda (x −4,5), elegante a la derecha (x 4,6), camino de tierra entre las dos a lo largo de Z.",
+ "objetos": [
+  {
+   "nombre": "campamento_camilla",
+   "desc": "Camilla de lona entre dos varas sobre caballetes bajos (2,1 m a lo largo de X; lona a 0,45 m). `mancha`: color de una mancha en la lona o null."
+  },
+  {
+   "nombre": "campamento_puerta_luz",
+   "desc": "El hueco de entrada de una tienda (pieza `tienda`) iluminado por dentro: trapecio que emite y luz cálida. Ponlo en la entrada de la tienda (z = radio + 0,02). `alto` = alto del hueco (1,38 en una tienda normal). partes.hueco."
+  },
+  {
+   "nombre": "med-herida",
+   "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+  },
+  {
+   "nombre": "med-frasco",
+   "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
+  },
+  {
+   "nombre": "med-venda",
+   "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
+  },
+  {
+   "nombre": "med-serrucho",
+   "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
+  },
+  {
+   "nombre": "med-bota",
+   "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+  }
+ ],
+ "piezas": [
+  "campamento-piezas.js",
+  "medicina.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "08d85c1c3b7b",
+ "fecha": "2026-12-11"
+}

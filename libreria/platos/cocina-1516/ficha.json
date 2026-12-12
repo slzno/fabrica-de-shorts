@@ -1,0 +1,47 @@
+{
+ "id": "cocina-1516",
+ "plato": "cocina",
+ "version": 1,
+ "de": "tema-medicina-antigua-tipo-opcional-1516",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «cocina» (plano 15): mesa de cocina con tabla de cortar, pollo crudo, lechuga y cuchillo. Sin personajes.\nMira a +Z. Pared del fondo de azulejos azules en z = −1,8; la mesa en el centro (tablero a 0,75; tabla a 0,78).",
+ "objetos": [
+  {
+   "nombre": "cocina_cuchillo",
+   "desc": "Cuchillo de cocinero grande (0,52 m), de pie con el filo abajo; hoja a +X, mango a −X; origen en el filo junto al mango."
+  },
+  {
+   "nombre": "cocina_estufa",
+   "desc": "Estufa de leña de hierro con tubo, fuego que asoma por la puerta y tetera roja encima (0,8 × 0,6 m). Mira a +Z."
+  },
+  {
+   "nombre": "cocina_lechuga",
+   "desc": "Lechuga entera de 0,3 m de ancho: hojas abiertas verdes y corazón verde pálido; origen en la base."
+  },
+  {
+   "nombre": "cocina_bodegon",
+   "desc": "Tomates, una cebolla, una ensaladera azul y un salero para llenar una mesa (0,6 × 0,4 m)."
+  },
+  {
+   "nombre": "cocina_pollo",
+   "desc": "Pollo crudo entero desplumado (0,36 × 0,2 m), rosa pálido, muslos hacia +Z; origen en la base."
+  },
+  {
+   "nombre": "cocina_bandeja",
+   "desc": "Bandeja de corcho blanco amarilla de supermercado (0,42 × 0,3 m) con etiqueta de precio; vacía."
+  }
+ ],
+ "piezas": [
+  "cocina-cuchillo.js",
+  "cocina-estufa.js",
+  "cocina-lechuga.js",
+  "cocina-pollo.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "a00a55bd6e80",
+ "fecha": "2026-12-11"
+}
