@@ -7,10 +7,11 @@ repositorio).
 
 ## 1. El formato en cuatro líneas
 
-- Un short vertical de **61 a 63,5 s** por defecto (62 s, como los que mejor van de la referencia; o de 55 a 59,5 si el
-  encargo pide 58, para publicar en todas las plataformas, § 2) que cuenta **una fábula con un mecanismo real escondido**,
-  en uno de **cuatro tipos de historia que se van turnando** (§ 3.1 bis), todos con **el esqueleto del puente** (§ 3.1 ter): casi siempre alguien hace algo que parece una
-  tontería, todos se ríen de él, y al final resulta que sabía algo que los demás no.
+- Un short vertical de **56 a 59 s** por defecto (58 s, lo que duró el puente, 992.000 visualizaciones; o de 61 en
+  adelante si el encargo pide 62 o 65, § 2) que cuenta **un duelo**: una fábula con un mecanismo real escondido, en uno de
+  **cuatro tipos de historia que se van turnando** (§ 3.1 bis), todos con **el modo duelo** (§ 3.1 ter): el estrella lo
+  hace perfecto, el más joven y raro hace algo que parece tonto a propósito, todos se ríen de él, y la naturaleza le da
+  la razón destruyendo lo perfecto.
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
 - Personajes de dibujo plano (cabeza blanca y redonda, cuerpo de tubo, brazos de palo) dentro de mundos 3D de dibujos con
   mucho color. Cada frase se ve, literalmente, y la imagen cambia casi cada segundo.
@@ -28,7 +29,8 @@ repositorio).
 | La voz empieza en el segundo | 0,0 | **0,0** | 0,0 |
 
 - Los que mejor van duran de **58 a 67 s**; sus diez más vistos, de **61 a 68 s** con 220-247 palabras (revisado el
-  09-12-2026). Por eso **la duración por defecto es 62 s** (el dueño, 09-12-2026), con 58 s a elegir. Los de 31 a 41 s (explicaciones sin historia) son, con diferencia, los que peor
+  09-12-2026). Aun así, **la duración por defecto es 58 s** (el dueño, 13-12-2026): es lo que duraron el puente (57,8 s, 210
+palabras, 992.000 visualizaciones en Facebook) y la llave (57,1 s, 207 palabras); 62 y 65 s quedan a elegir. Los de 31 a 41 s (explicaciones sin historia) son, con diferencia, los que peor
   fueron.
 - **Con 58 s, por debajo de 60 siempre**: a 64 s no hay garantía en todas las plataformas (Snapchat Spotlight, y YouTube con
   una reclamación de Content ID de la música). No cuesta nada: la mitad de los de la referencia duran 60 s o menos y van
@@ -50,8 +52,9 @@ Tiene que tener las cuatro cosas. Si falta una, se busca otra historia.
    una celda de rosa, apostar todo al caballo más lento. Un objeto, una acción, una cifra concreta.
 2. **Alguien que se ríe o se enfada** (el jefe, el capitán, el rival, la corte entera) y hace lo «sensato», y durante un rato
    parece que gana.
-3. **Un mecanismo real** que lo explica: física, psicología, una ley, una trampa matemática, un truco de ingeniería. Tiene que
-   ser verdad y poder explicarse con una comparación de andar por casa.
+3. **Un mecanismo real** que lo explica: física, química, ingeniería, naturaleza. Tiene que ser verdad y comprobado, pero
+   **en la voz no se explica** (modo duelo, § 3.1 ter): se ve en el golpe, y la explicación va en la descripción, en el
+   «Dato real:».
 4. **Un remate con ironía**: el mecanismo actúa en el último segundo, casi siempre sobre el que se reía.
 
 **Fábula, no documental** (el dueño, 09-12-2026): lo verdadero es **el mecanismo**, y la historia se inventa a su
@@ -85,12 +88,13 @@ normal, o la gente que propone el arreglo equivocado), y en los cuatro el narrad
 sube una sola vez. La señal llega y no pasa nada, y todos se ríen más; luego llega entera. La policía se ríe; cierran con
 llave y aun así sigue pasando; él mismo se pone a vigilar y le pasa a él. Cada aprieto, con su burla o su golpe nuevo.
 
-### 3.1 ter La fórmula del puente: obligatoria en todos los vídeos
+### 3.1 ter El modo duelo: la fórmula de todos los vídeos
 
-**Todos los vídeos llevan este esqueleto, sea cual sea su tipo** (el dueño, 11-12-2026). «Él colgó su puente flojo a
-propósito: ocho metros de panza» va por **992.000 visualizaciones** en Facebook (1.329 seguidores nuevos); el siguiente,
-la llave que gotea (el mismo esqueleto), 28.000; los demás, de 100 a 10.000. Ganó en todo, por poco en cada número, y
-eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que no te sigue):
+**Todos los vídeos son un duelo, sea cual sea su tipo** (el dueño, 13-12-2026; es la fórmula del puente, afinada). «Él
+colgó su puente flojo a propósito: ocho metros de panza» va por **992.000 visualizaciones** en Facebook (1.329
+seguidores nuevos); el siguiente, la llave que gotea (el mismo esqueleto), 28.000; los demás, de 100 a 10.000. Ganó en
+todo, por poco en cada número, y eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que no te
+sigue):
 
 | | Puente | Llave que gotea | Muro de hielo | Árbol |
 |---|---|---|---|---|
@@ -99,26 +103,40 @@ eso basta para que Facebook lo empuje (el 99 % de las vistas llegan de gente que
 | % de me gusta | **2,54 %** | 1,47 % | 1,60 % | 1,60 % |
 | Compartido | **51** | 3 | 4 | 0 |
 
-**La fórmula, en una frase:** alguien hace algo «mal hecho» a propósito, contra lo que cree todo el mundo, frente a
-alguien que lo hace «perfecto»; la naturaleza decide quién tenía razón, y lo perfecto acaba destruido a la vista de todos.
+**La historia es un duelo.** Dos rivales hacen lo mismo. **El estrella** (el maestro, el ingeniero, el capitán) lo hace
+perfecto, recto, limpio. **El más joven y raro** hace algo que parece tonto, a propósito. **Una autoridad** (el alcalde,
+el coronel, el inspector, el rey) juzga y se burla. La historia se inventa alrededor de un mecanismo real y comprobado
+(física, química, ingeniería, naturaleza) en el que la opción que parece tonta es la correcta: sin nombres propios, sin
+años, sin países.
 
-**El guion, en 62 s:**
+**El guion, en 58 s** (de 200 a 215 palabras; respeta los tiempos):
 
 | Tramo | s | Qué va |
 |---|---|---|
-| Gancho | 0–3 | Quién hizo lo absurdo, a propósito, con una cifra que se ve («ocho metros de panza sobre un barranco») |
-| Lo que se juega, ya con conflicto | 3–8 | El peligro físico o la pérdida total, y el rival. Nada de «Verás, en su pueblo…»: en el segundo 6 se va la gente |
-| Lo perfecto contra lo mal hecho | 8–20 | El experto hace lo lógico; el raro (el joven, el nuevo, el de fuera), justo lo contrario |
-| La burla | 20–25 | Una frase de quien manda y un apodo («¿Esto es un puente o un tendedero?») |
-| Dos aprietos de la naturaleza | 25–48 | Calor, frío, viento, agua, peso: a lo perfecto le pasa algo raro y lo raro sigue igual, con fechas y cifras que suben (agosto, enero, treinta bajo cero) |
-| La última burla | 48–52 | El burlón remacha justo antes del golpe |
-| El golpe | 52–62 | Lo perfecto se destruye a la vista y lo raro aguanta, con un detalle irónico (la medalla clavada en la entrada mientras el puente se va al río) |
+| 1. Gancho | 0–2 | Una frase que se entiende sola y suena absurda: el raro hace la cosa tonta, a propósito, con un número («Él colgó su puente flojo a propósito: ocho metros de panza sobre un barranco.») |
+| 2. La apuesta | 2–6 | «Verás,» + solo uno gana y el que pierde paga caro («el alcalde paga un solo puente, y el que pierda se va del pueblo»). Clara antes del segundo 6, que es donde se va la gente |
+| 3. Los rivales | 6–15 | Lo perfecto, con un detalle que se ve (seis caballos estirando el cable); lo feo del raro |
+| 4. La burla | 15–28 | La autoridad suelta una pregunta de 4 a 7 palabras («¿Esto es un puente o un tendedero?»), el pueblo se ríe y le pone un apodo al raro. Desde ahí, se le llama por el apodo |
+| 5. El premio | 28–30 | El estrella gana la medalla o la copa y la deja pegada a su obra |
+| 6. Algo raro | 30–44 | «Pero pasan los meses y pasa algo raro.» Tres etapas seguidas, cada una con una señal que crece y se mide (agosto: baja un palmo; enero: zumba como guitarra). Lo del raro sigue igual. Una segunda burla, corta |
+| 7. El peor día | 44–58 | Lo del raro cruje y aguanta. Lo perfecto falla en grande y se lleva el premio con él. La última frase termina en ese golpe |
 
-**En cada tipo** (§ 3.1 bis), el mismo esqueleto: en `raro`, tal cual; en `tu`, lo «mal hecho» lo haces tú («Tú cuelgas
-tu puente flojo y todo el pueblo se ríe…»); en `engaño`, lo «mal hecho» es la trampa, y lo que destruye a lo perfecto es
-el plan (con la naturaleza o el mundo físico de su lado); en `porque`, la pregunta es por qué aguantó lo absurdo y cayó
-lo perfecto, y los arreglos equivocados son de quien hace lo «perfecto». Si una idea no cabe en el esqueleto, se cambia
-de idea, no de esqueleto.
+**La voz y el ritmo**: frases de 4 a 12 palabras, en presente, con tono de chisme del pueblo. Al menos dos frases de
+personajes entre comillas, con chiste. Onomatopeyas cuando ayuden («plic, plic», «crac»).
+
+**Prohibido**:
+- **Explicar la ciencia en la voz**: nada de «resulta que», «la razón es», «en la vida real». El mecanismo se ve en el
+  golpe y se explica en la descripción («Dato real:»).
+- Moraleja, preguntas al público, «sígueme», despedidas.
+- Pasar de 59 s.
+- **Enseñar muertos o heridos**: el peligro se siente (alguien podría caer), pero lo que cae es la obra, el premio y el
+  orgullo.
+- Copiar historias, frases o nombres de otros canales; repetir o volver a subir una historia ya publicada.
+
+**En cada tipo** (§ 3.1 bis), el mismo duelo: en `raro`, tal cual; en `tu`, el raro eres tú («Tú cuelgas tu puente flojo
+y todo el pueblo se ríe…»); en `engaño`, lo tonto es la trampa, y lo que destruye a lo perfecto es el plan (con la
+naturaleza o el mundo físico de su lado); en `porque`, la pregunta es por qué aguantó lo tonto y cayó lo perfecto. Si una
+idea no cabe en el duelo, se cambia de idea, no de esqueleto.
 
 Lo que tiene que tener cada historia (sin repetir el mecanismo ni el objeto de otra):
 
@@ -126,7 +144,8 @@ Lo que tiene que tener cada historia (sin repetir el mecanismo ni el objeto de o
    nada del tema. Si para ver que es raro hace falta contexto (qué es el aserrín en el hielo, por qué sacudir árboles), peor.
 2. **Una estructura o una cosa grande, «mal hecha» a propósito, frente a la «perfecta»**, y **la naturaleza de juez**: el
    frío, el viento, el agua, el peso, el tiempo. Nadie tiene que tener razón: lo decide el mundo.
-3. **Peligro que se siente**: si falla, alguien se cae, se ahoga, se queda sin casa. Con lo que está en juego un premio o
+3. **Peligro que se siente**: si falla, alguien podría caerse, ahogarse o quedarse sin casa (se siente, no se enseña:
+   lo que cae es la obra, el premio y el orgullo). Con lo que está en juego un premio o
    un encargo (el árbol), mucho menos.
 4. **Se ve en un segundo y lleva una cifra**: un puente que cuelga sobre un barranco, «ocho metros de panza».
 5. **Dos aprietos con el clima** (el verano lo afloja, el invierno lo tensa y «zumba») antes del golpe.
@@ -141,10 +160,9 @@ en un huracán; la presa curvada hacia el agua frente a la recta; el tejado empi
 chapa ondulada frente a la plancha gruesa; la casa sobre pilotes frente a la de cimientos hondos en la riada; el
 barco de casco flexible frente al rígido en la tormenta.
 
-**Los primeros 6 segundos.** En los cuatro reels, la mayor parte de la gente se va en el **segundo 6**: es la segunda
-frase, la del contexto («Verás, el alcalde paga…»). El peligro y lo que se juega tienen que estar **en la primera frase o
-pegados a ella**, y la segunda ya tiene que traer conflicto (el rival, la burla), no explicación. El contexto, en media
-frase y después.
+**Los primeros 6 segundos.** En los reels, la mayor parte de la gente se va en el **segundo 6**. Por eso la apuesta
+(«Verás,» + solo uno gana y el que pierde paga caro) tiene que estar dicha antes: nada de contexto suelto («Verás, en su
+pueblo…») sin lo que se juega.
 
 ### 3.2 El gancho: la primera frase
 
@@ -166,23 +184,12 @@ Si tienes tu propio estudio de ganchos, va en `referencias/ganchos.md`.
 Reglas del gancho: nada de preguntas («¿Sabías que…?», «¿Cómo…?»), nada de «Hoy te cuento», ningún nombre propio que haya
 que conocer, ninguna fecha delante. Y lo que promete se cumple antes de que acabe el vídeo.
 
-### 3.3 La estructura, frase a frase (para unos 58 s y 210 palabras; con 62 s, unas 228, y la escalada un poco más larga)
+### 3.3 La estructura, frase a frase
 
-| Tramo | Segundos | Qué pasa | Marcas habituales |
-|---|---|---|---|
-| Gancho | 0 a 4 | El acto absurdo | — |
-| Situación | 4 a 12 | Quién, dónde, qué se juega; presente, detalles concretos. **Corta**: en el segundo 6 se va la mayoría (§ 3.1 ter); que ya haya conflicto | **«Verás,»** («You see,») abre aquí en 14 de 31 |
-| La burla | 12 a 20 | Alguien se ríe o le grita, **con una frase dicha en personaje** | Una pregunta con chiste: «¿Estamos luchando o rallando queso?» |
-| Escalada | 20 a 40 | De 3 a 5 golpes, cada uno un poco más grande, con **al menos dos aprietos** (§ 3.1 bis); el rival hace lo sensato y va ganando; pasa el tiempo | «Pero se pone más raro», «Entonces», «Mientras tanto» |
-| La pregunta | 38 a 44 | Un hueco abierto, una sola vez | «Espera, ¿qué?», «¿Y qué hay ahí dentro?», «¿Cómo es posible?» |
-| El mecanismo | 44 a 56 | La explicación real, con una comparación cotidiana | «Verás,» o «Pues» + «¿Alguna vez has soplado un plato de sopa?» |
-| Remate | 56 a 60 | La consecuencia irónica, corta, y fin | Acaba en la palabra que la remata |
-
-Dos modos: **historia** (tercera persona, «él», presente; el de casi todos los mejores) e **imagina** («Imagina que estás…»,
-segunda persona; va bien para leyes raras y experimentos mentales).
-
-Variantes que también aparecen: abrir el mecanismo pronto y dejar la ironía para el final; una lista que escala («niveles
-de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarla («…justo cuando un tren entra en ella»).
+La del modo duelo (§ 3.1 ter), con sus tiempos: gancho (0–2), la apuesta con «Verás,» (2–6), los rivales (6–15), la
+burla y el apodo (15–28), el premio pegado a la obra (28–30), «Pero pasan los meses y pasa algo raro» con tres etapas
+medidas y una segunda burla (30–44) y el peor día (44–58). Sin pregunta al público y sin tramo de explicación: el
+mecanismo se ve en el golpe. Con 62 o 65 s, la misma estructura, con más palabras en los rivales y en las tres etapas.
 
 ### 3.4 Cómo se escribe
 
@@ -195,9 +202,10 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 - **Sin nombres ni fechas**: «él», «su jefe», «el capitán», «el tipo rico», «su colega». Un nombre solo si es un chiste
   (un pistolero al que llaman «el Lento»). Ni años ni guerras con nombre en la voz: «hace siglos», «en una guerra», «en
   un país donde…» (§ 3.1, «Fábula, no documental»).
-- **No siempre el aprendiz**: «el aprendiz del que se ríe el pueblo y gana al famoso» ya se ha contado muchas veces. El
-  que hace lo raro puede ser un viejo, una niña, un ladrón, un cocinero, un soldado, tú mismo; y quien se ríe, un rey, un
-  vecino, un jefe, la policía.
+- **El raro es el más joven y raro, pero no siempre el mismo**: el aprendiz, la hija del herrero, el soldado nuevo, el
+  grumete, el hijo del carpintero; y el oficio, el sitio y la autoridad cambian en cada vídeo (un rey, un coronel, un
+  inspector, un capitán de puerto).
+- **Frases de 4 a 12 palabras**, en presente y con tono de chisme del pueblo (§ 3.1 ter).
 - **Diálogo en personaje**: dos o tres frases cortas dichas por alguien de la historia, sin «dijo» delante cuando se entiende.
   Son donde van los chistes, y dan aire a la voz.
 - **Uno o dos chistes de exageración**: «ese caballo perdió una carrera contra el carro de la leche, y el carro lo llevaba él».
@@ -212,8 +220,8 @@ de…»); un final que deja la consecuencia a punto de pasar en vez de enseñarl
 herramienta de voz recorta las pausas y las aprieta lo que falte (menos de x1,1, no se nota) hasta 3,7.
 Para 57-59 s: **de 200 a 215 palabras** (contadas con una orden, `wc -w`, nunca a ojo). Menos de 185 se queda en un vídeo
 corto; con más de 220 la voz se pasa de 59,5 s. Ninguna pausa de más de 0,2 s. En español de Latinoamérica la voz va más
-despacio (2,6 a 2,9 al natural) y hay que apretarla más (hasta x1,2): mejor quedarse en **195 a 210 palabras** y evitar las
-frases cargadas de cifras largas.
+despacio (2,6 a 2,9 al natural) y hay que apretarla más (hasta x1,2): pero el puente (es-MX, 210 palabras, 57,8 s) cupo
+bien: también **de 200 a 215 palabras**, y evitar las frases cargadas de cifras largas.
 
 **El tope (59,5 s, o el del encargo) y el mínimo del encargo los hace cumplir la herramienta de voz.** Si la voz se pasa por poco, la acelera lo justo (hasta un
 12 % más, sin cambiar el tono: unos 4,1 palabras por segundo, lo más rápido de la referencia); si se pasa más, no escribe la
@@ -240,7 +248,7 @@ Entra una de tres cosas: una **idea suelta**, un **enlace** (Wikipedia, un artí
    cifras. Se apunta en `investigacion.md` con sus enlaces, separando lo comprobado de lo que es leyenda.
 2. **Buscar el acto absurdo**: en toda buena historia hay un momento que, contado solo, parece una estupidez. Ese es el gancho.
    Si la fuente no lo tiene, se busca otra historia del mismo tema que sí.
-3. **Elegir el mecanismo y su comparación cotidiana** (la sopa, el columpio, el móvil que se cae de la mesa, el ascensor).
+3. **Elegir el mecanismo y su comparación cotidiana** (para el «Dato real:» de la descripción; en la voz no se explica) (la sopa, el columpio, el móvil que se cae de la mesa, el ascensor).
 4. **Decidir qué se dramatiza**: quién se ríe, qué hace el rival, cuál es el remate. Lo inventado tiene que ser verosímil y no
    contradecir lo comprobado.
 5. **Escribir tres ganchos** de moldes distintos y quedarse con el que más promete con menos palabras.
@@ -264,6 +272,9 @@ Por nicho, dónde suele estar la historia:
 - **La luz cuenta el tiempo y el ánimo**: mediodía al empezar, atardecer cuando la cosa se tuerce, noche azul para el
   peligro o la explicación, amanecer para el remate. Cambia de dos a cuatro veces por vídeo.
 - **Color**: muy saturado y con contraste; luz cálida, sombras azules o violetas. Nada de pasteles ni de grises.
+- **El duelo se ve** (§ 3.1 ter): personajes 2D sencillos en escenarios 3D de pueblo con colores vivos; **lo feo y lo
+  perfecto en el mismo cuadro** en el gancho, en la burla y en el final; **un letrero grande** en pantalla en el gancho o
+  en la apuesta («¡UN SOLO PUENTE!»); y **el último plano, el premio cayendo o roto**.
 
 ### 5.2 Los personajes
 
@@ -330,11 +341,14 @@ cosas en primer término. Los detalles, en la skill (sección «Horizontal y lar
 
 - [ ] El gancho es una frase, se entiende sin contexto y se ve en el primer fotograma.
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
-- [ ] Las palabras que dice la carta (con 58 s, de 200 a 215; 195 a 210 en Latinoamérica); el vídeo dura lo que dice su
-  encargo (de 61 a 63,5 s por defecto, o de 55 a 59,5 con 58) y acaba en la última palabra.
-- [ ] Hay burla, hay pregunta, hay mecanismo con comparación cotidiana y hay remate, y al menos dos aprietos antes del giro.
-- [ ] Lleva el esqueleto del puente (§ 3.1 ter): lo «mal hecho» a propósito contra lo «perfecto», la naturaleza de juez,
-  peligro físico, dos aprietos y lo perfecto destruido a la vista.
+- [ ] Las palabras que dice la carta (con 58 s, de 200 a 215); el vídeo dura lo que dice su encargo (de 56 a 59 s por
+  defecto, de 61 en adelante con 62 o 65) y acaba en la última palabra: el golpe.
+- [ ] Es un duelo (§ 3.1 ter) con sus tiempos: la apuesta antes del segundo 6, la burla con apodo, el premio pegado a la
+  obra, tres etapas medidas, y lo perfecto falla en grande y se lleva el premio.
+- [ ] La voz no explica la ciencia, no pregunta al público, no tiene moraleja; nadie muere ni sale herido; al menos dos
+  frases de personajes entre comillas.
+- [ ] Lo feo y lo perfecto en el mismo cuadro en el gancho, la burla y el final; un letrero grande en el gancho o la
+  apuesta; el último plano, el premio cayendo o roto.
 - [ ] Su tipo (§ 3.1 bis) no es el del vídeo anterior; ni nombres propios ni años en la voz (es una fábula).
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] La cámara nunca quieta y con un encuadre nuevo cada 1-2 s: al menos un movimiento que conecta dos sitios,

@@ -1460,7 +1460,9 @@
    "version": 1,
    "de": "datos-este-video-duracion-58-f0f6",
    "mejorado_en": [],
-   "usado_en": [],
+   "usado_en": [
+    "usa-este-guion-tal-cual-7cf0"
+   ],
    "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
    "idioma_video": "es-MX",
    "que_es": "Plató «laboratorio»: el laboratorio de fisiología donde miden a Bronce (planos 2, 6 y 10). Se mira desde +Z.",

@@ -131,20 +131,23 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
    guiones enteros de `transcripciones.md` para tener el ritmo en el oído. No se copia ninguna frase. Si no existe, la
    tabla de ganchos de la biblia (§ 3.2) basta.
 2. Escribe **tres ganchos** de moldes distintos y elige el que más promete con menos palabras.
-3. Escribe el guion con la tabla del § 3.3 de la biblia, en el idioma del encargo y con sus reglas (§ 3.6): escrito de
+3. Escribe el guion **en modo duelo** (biblia § 3.1 ter, con sus siete tramos y sus segundos), en el idioma del encargo y con sus reglas (§ 3.6): escrito de
    primeras en ese idioma, no traducido.
 4. `V/guion.txt`: **solo lo que dice la voz, una frase por línea**, sin acotaciones ni títulos. Las cifras, en letra («doce
    metros», «thirty-nine feet»), para que la voz no las lea a su manera.
-5. `V/guion.md`: los tres ganchos y por qué ganó uno, el guion con su tramo al lado de cada frase (gancho, situación, burla,
-   escalada, pregunta, mecanismo, remate) y la cuenta de palabras (`wc -w V/guion.txt`: se cuenta con la orden, no a ojo).
+5. `V/guion.md`: los tres ganchos y por qué ganó uno, el guion con su tramo al lado de cada frase (gancho, apuesta, rivales,
+   burla, premio, algo raro, peor día) y la cuenta de palabras (`wc -w V/guion.txt`: se cuenta con la orden, no a ojo).
 6. Llama al **`verificador`** con el nombre del vídeo y aplica sus correcciones (`V/verificacion.md`).
 
-**No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 190 a 220;
-en español de Latinoamérica, de 185 a 212); la primera frase no
-se entiende sola o no es un hecho paradójico; falta la burla en boca de un personaje, la pregunta, el mecanismo con su
-comparación o el remate; hay menos de **dos aprietos** antes del giro (biblia § 3.1 bis); el peligro o lo que se juega no está en las dos
-primeras frases, o la segunda es contexto sin conflicto (en el segundo 6 se va la mayoría, biblia § 3.1 ter); la voz dice un nombre propio o un
-año que no es el chiste (es una fábula); la última frase no es el remate; o el verificador dice «no se sostiene».
+**No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 200 a
+215); no es un duelo (biblia § 3.1 ter: el estrella lo hace perfecto, el más joven y raro hace lo tonto a propósito, una
+autoridad juzga y se burla); la primera frase no se entiende sola o no lleva un número; la apuesta («Verás,» + solo uno
+gana y el que pierde paga caro) no está dicha antes del segundo 6; falta la burla de 4 a 7 palabras con su apodo, el
+premio pegado a la obra, «Pero pasan los meses y pasa algo raro» con tres etapas medidas, o el peor día; hay menos de
+dos frases de personajes entre comillas, o frases de más de 12 palabras; **la voz explica la ciencia** («resulta que»,
+«la razón es», «en la vida real»), pregunta al público, tiene moraleja o despedida; muere o sale herido alguien; la voz
+dice un nombre propio, un año o un país (es una fábula); la última frase no termina en el golpe; o el verificador dice
+«no se sostiene».
 
 ## Puerta 3 · La voz (deja `V/voz/voz.wav` y `V/voz/palabras.json`)
 
@@ -158,11 +161,11 @@ Dice cuántas palabras, a qué ritmo y cuánto dura. `V/voz/palabras.json` es la
 
 - Lee `palabras.json` de arriba abajo: si una cifra o un nombre salió partido o raro, corrige el guion (escríbelo como
   suena) y vuelve a locutar.
-- **La duración la manda el encargo**: entre `duracion_min` y `duracion_max` de `V/encargo.json`. Lo normal, de 55 a 59,5 s
-  (nunca 60: corto en todas las plataformas); un encargo de 62 o 65 s va de 61 en adelante, porque es para TikTok, que
+- **La duración la manda el encargo**: entre `duracion_min` y `duracion_max` de `V/encargo.json`. Lo normal, de 56 a 59 s
+  (el modo duelo: nunca más de 59); un encargo de 62 o 65 s va de 61 en adelante, porque es para TikTok, que
   solo paga los vídeos de más de un minuto, y uno de 59 s ahí no cobra. Si la voz se queda corta, `voz.py` la frena lo
   justo (hasta un 6 %) y, si ni así llega, **sale con error (4), sin `voz.wav` ni `palabras.json`, y dice cuántas
-  palabras añadir**: se añaden (una frase en la escalada o en el mecanismo) y se locuta otra vez. Por arriba, si la
+  palabras añadir**: se añaden (una frase en los rivales o en las tres etapas) y se locuta otra vez. Por arriba, si la
   voz se pasa por poco, la acelera lo justo sin cambiar el tono y lo dice; si se pasa más, **sale con error, no escribe
   `voz.wav` ni `palabras.json`**, y dice cuántas palabras quitar: se quitan del guion (una frase de la escalada, casi
   siempre) y se locuta otra vez. No se toca la velocidad a mano.
@@ -196,6 +199,9 @@ Reglas (biblia § 5):
   que **revela el mecanismo** y acaba en el desastre.
 - Cómo se pasa de un plano al siguiente (corte, seguir un objeto, barrido, fundido, destello, entrar por un hueco) y dónde
   va cada efecto de sonido (en qué palabra).
+- **El duelo se ve** (biblia § 5.1): lo feo y lo perfecto **en el mismo cuadro** en el gancho, en la burla y en el final;
+  **un letrero grande** en pantalla en el gancho o en la apuesta («¡UN SOLO PUENTE!»); y **el último plano, el premio
+  cayendo o roto**. Nadie muerto ni herido en pantalla.
 - Deja libre la franja de los subtítulos (del 62 al 78 % de la altura): ninguna cara ni objeto clave ahí.
 - Lo que pidas al motor, con sus nombres (expresiones, poses, piezas del kit, efectos, encuadres). Lo que no tenga, se
   marca como pieza nueva: cuantas menos, mejor, y solo las que la historia necesita para entenderse.
@@ -345,9 +351,10 @@ reescribe con los créditos), todo en el idioma del vídeo, con este orden y est
 
 ```
 Títulos posibles:
-1. … (menos de 60 caracteres, sin cebo falso; tres)
+1. … (menos de 60 caracteres, sin cebo falso; tres, con los moldes del modo duelo)
 
-<la descripción: dos líneas>
+<la descripción: dos frases sin el final>
+Dato real: <el mecanismo de verdad, en una o dos frases, y el caso real si lo hay>
 
 YouTube Shorts:
 #Shorts #… #…
@@ -369,6 +376,9 @@ Etiquetas (YouTube):
 
 **Los títulos y el SEO, con las skills `yt-package` y `yt-seo`** (`.claude/skills/`, de youtube-agent-skill, MIT). Úsalas
 así, que aquí nadie contesta:
+- **Los moldes del modo duelo** (el dueño, 13-12-2026): en español, «Todos se rieron de su ___», «Le dijeron el ___ por
+  ___» o «Le echó ___ a su ___ y todos se rieron»; en inglés, «Everyone laughed at his ___», «They called him ___ for
+  ___» o «He put ___ in his ___ and everyone laughed». De 60 caracteres como mucho, sin contar el final.
 - **Títulos** (`yt-package`): escribe diez en `V/tmp/titulos.txt` (uno por línea), pásalos por
   `python .claude/skills/yt-package/title.py V/tmp/titulos.txt` (con `python`, no `python3`) y quédate con los tres
   mejores para «Títulos posibles»: menos de 60 caracteres, y lo esencial (el sujeto y lo raro) dentro de los primeros
@@ -386,7 +396,9 @@ así, que aquí nadie contesta:
 - **YouTube Shorts**: `#Shorts` y **de 4 a 7** del tema (el fenómeno, el oficio, el lugar). Los tres primeros salen encima
   del título; con más de 15, YouTube los ignora todos.
 - **TikTok**: **de 5 a 8**: uno o dos del nicho amplio (`#curiosidades`, `#historia`, `#ciencia`…) y el resto concretos de
-  esta historia (que alguien buscaría). Sin cadenas de diez.
+  esta historia (que alguien buscaría). Sin cadenas de diez. **En español, los del modo duelo** (el dueño, 13-12-2026):
+  `#historia #ciencia #curiosidades #SabiasQue #datoscuriosos #shorts #reels #parati`, tal cual, en TikTok, en
+  «Facebook Reels» y en «Facebook (200):».
 - **Facebook Reels**: `#Reels` y **de 4 a 7** del tema.
 - **«Facebook (200):»**, el texto que se pega en Facebook (el dueño, 09-12-2026): **200 caracteres como mucho, hashtags
   incluidos**, que es lo que se ve sin «Ver más». Una o dos frases con el gancho (la burla y la pista del giro, sin

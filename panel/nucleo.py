@@ -78,7 +78,7 @@ AJUSTES_DEFECTO = {
                    "reanudar_solo": True, "max_min": 300,
                    # la duración de los vídeos nuevos: 62 por defecto (la de los más vistos de la referencia, el dueño,
                    # 09-12-2026), 58 (de 55 a 59,5 s, todas las plataformas) o 65; fabrica.py duraciones() saca el mínimo y el tope
-                   "duracion": 62,
+                   "duracion": 58,
                    # vertical (9:16) u horizontal (16:9, de 3 o 4 minutos para YouTube normal)
                    "formato": "vertical"},
     "onboarding": {"hecho": False},

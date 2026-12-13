@@ -1,7 +1,7 @@
 """La fábrica de shorts: del encargo al vídeo, con un agente de Claude que lo hace todo.
 
     python fabrica.py nuevo <nombre> --idioma es-ES|es-MX|en --nicho "<de qué>" [--idea "<la idea>"] [--fuente <url o fichero>]
-                                     [--duracion 62|58|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
+                                     [--duracion 58|62|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
                                      [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
                                      [--formato vertical|horizontal]   9:16 (por defecto) o 16:9; horizontal con --duracion 180 o 240
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
@@ -121,12 +121,12 @@ def nuevo() -> int:
         video.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ruta, video / f"fuente{ruta.suffix or '.txt'}")
         texto_fuente = f"fuente{ruta.suffix or '.txt'}"
-    objetivo = float(_arg("--duracion", "62") or 62)
+    objetivo = float(_arg("--duracion", "58") or 58)
     d_min, d_max = duraciones(objetivo)
     encargo = {"nombre": nombre, "idioma": idioma, "idioma_nombre": IDIOMAS[idioma], "nicho": _arg("--nicho") or "",
                "idea": _arg("--idea") or "", "fuente_url": fuente if fuente and not texto_fuente else "",
                "fuente_fichero": texto_fuente or "", "duracion_objetivo": int(objetivo) if objetivo == int(objetivo) else objetivo,
-               # el mínimo y el tope (duraciones()): con 58, de 55 a 59,5, corto en todas partes; con más de 59, de 61 en
+               # el mínimo y el tope (duraciones()): con 58, de 56 a 59, corto en todas partes; con más de 59, de 61 en
                # adelante, para TikTok. Los hacen cumplir voz.py (acelera, o manda recortar o alargar), mezcla.py y el
                # control de calidad. --duracion-min y --duracion-max los cambian a mano (0: sin tope)
                "duracion_min": float(_arg("--duracion-min", str(d_min)) or d_min),
@@ -256,11 +256,11 @@ FORMATOS = {"vertical": (1080, 1920), "horizontal": (1920, 1080)}     # 9:16 (Sh
 
 
 def duraciones(objetivo: float) -> tuple[float, float]:
-    """(mínimo, tope) de un vídeo según la duración pedida. Hasta 59 s, de 55 a 59,5: corto en todas las plataformas (el
-    dueño, 19-11-2026). Más de 59, para monetizar en TikTok (su programa de creadores solo paga los vídeos de más de un
+    """(mínimo, tope) de un vídeo según la duración pedida. Hasta 59 s, de 56 a 59: el modo duelo, lo que duró el puente
+    (el dueño, 13-12-2026), corto en todas las plataformas. Más de 59, para monetizar en TikTok (su programa de creadores solo paga los vídeos de más de un
     minuto; el dueño, 05-12-2026): de 61 s (un segundo de margen sobre el minuto) a la duración pedida más 1,5."""
     if objetivo <= 59:
-        return 55.0, 59.5
+        return 56.0, 59.0
     if objetivo >= 120:                  # un vídeo largo (horizontal, para YouTube): diez segundos arriba o abajo
         return float(objetivo - 10), float(objetivo + 10)
     return 61.0, round(max(objetivo, 61.5) + 1.5, 1)
@@ -275,7 +275,8 @@ def palabras_para(e: dict) -> tuple[int, int, int]:
     obj = float(e.get("duracion_objetivo") or (dmin + dmax) / 2)
     if dmin > 60:          # de más de un minuto (TikTok): el mínimo es lo que importa, y la voz va a unas 3,7 palabras/s
         return round(dmin * 3.65 * lento), round(dmax * 3.75 * lento), round(min(max(obj, dmin + 0.6), dmax - 0.5) * 3.7 * lento)
-    return round(dmin * 3.45 * lento), round(dmax * 3.7 * lento), round(min(obj, dmax - 0.5) * 3.6 * lento)
+    # hasta 59 s, el modo duelo: de 200 a 215 palabras (el puente, es-MX: 210 en 57,8 s), sin frenar el español latino
+    return round(dmin * 3.57), round(dmax * 3.645), round(min(obj, dmax - 0.5) * 3.6)
 
 
 def _creado_de(v: Path) -> str:
@@ -387,9 +388,10 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                           if any(tipos.count(t) * 2 >= len(tipos) for t in tipos) else "")
                        + ". Y es una fábula: el mecanismo real, la historia inventada, sin nombres ni años en la voz "
                          "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan. "
-                         "**Y lleva el esqueleto del puente, sea cual sea el tipo** (biblia § 3.1 ter: lo «mal hecho» a "
-                         "propósito contra lo «perfecto», la naturaleza de juez, peligro físico, dos aprietos y lo perfecto "
-                         "destruido a la vista; el peligro, en las dos primeras frases)."]
+                         "**Y es un duelo, sea cual sea el tipo** (el modo duelo, biblia § 3.1 ter: el estrella lo hace "
+                         "perfecto, el más joven y raro hace lo tonto a propósito, una autoridad se burla; la apuesta antes "
+                         "del segundo 6, el premio pegado a la obra, tres etapas medidas y lo perfecto falla en grande y se "
+                         "lleva el premio; la ciencia no se explica en la voz, va en el «Dato real:» de la descripción)."]
     if continuar:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]

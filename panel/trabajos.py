@@ -34,7 +34,7 @@ TEXTO_PORTADA = ("Haz la portada de este short para TikTok con la sección «La 
                  "una foto limpia con `herramientas/miniatura.py foto`, `portada.json`, `herramientas/miniatura.py portada` y "
                  "mirar `renders/portada-hoja.jpg` hasta que en la cuadrícula se lea el título y se entienda la cosa absurda. "
                  "No toques el máster, la voz, el sonido ni la descripción.")
-DURACIONES = (62, 58, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
+DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)
 DURACIONES_H = (180, 240)          # en horizontal (16:9, YouTube normal): 3 y 4 minutos
 
 from nucleo import (AJUSTES, DATOS, HERRAMIENTAS, MODELOS, PYTHON, RAIZ, VIDEOS, WINDOWS, corre, escribe_json, lee_json, lineas_json,
