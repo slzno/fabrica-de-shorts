@@ -160,7 +160,8 @@ class Trabajos:
             modelo = idea.get("modelo") or AJUSTES.get("produccion", "modelo")
             if modelo not in MODELOS:
                 raise ErrorTrabajo("Ese modelo no está disponible")
-            url = URL.search(texto)
+            propio = bool(idea.get("propio"))           # «Usar mi guion tal cual»: el texto es el guion, sin investigar
+            url = None if propio else URL.search(texto)
             fuente = url.group(0).rstrip(".,);") if url else ""
             if fuente and YOUTUBE.search(fuente):
                 raise ErrorTrabajo("Los vídeos de YouTube, TikTok o Instagram no se pueden usar como fuente: los servidores no "
@@ -170,7 +171,9 @@ class Trabajos:
             nombre = f"{base}-{secrets.token_hex(2)}"
             args = [PYTHON, RAIZ / "fabrica.py", "nuevo", nombre, "--idioma", idioma, "--modelo", modelo]
             if idea_txt:
-                args += ["--idea", idea_txt[:1500]]
+                args += ["--idea", idea_txt[:6000] if propio else idea_txt[:1500]]
+            if propio:
+                args += ["--guion-propio"]
             if fuente:
                 args += ["--fuente", fuente]
             if (idea.get("nicho") or "").strip():

@@ -481,6 +481,8 @@ function pintaCompositor() {
         <div class="campo"><label for="duracion">Duración</label><select class="entrada" id="duracion">${opcionesDuracion(b)}</select></div>
         <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="revisar" ${b.seguido ? "" : "checked"}><span></span></span>
           <span class="txt"><b>Revisar el guion antes del vídeo</b><small>Para leerlo y cambiarlo antes</small></span></label>
+        <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="propio" ${b.propio ? "checked" : ""}><span></span></span>
+          <span class="txt"><b>Usar mi guion tal cual</b><small>Lo que escribes es el guion, ya investigado: sin investigación ni reescritura</small></span></label>
       </div>
       <div class="modelos" id="modelos">${Object.entries(I.modelos).map(([k, m]) => htmlModelo(k, m)).join("")}</div>
     </div>
@@ -498,6 +500,7 @@ function pintaCompositor() {
       b.formato = e.target.value; $("#duracion").innerHTML = opcionesDuracion(b);
       recuerda({ formato: b.formato, duracion: b.duracion }); resumenMas();
     }
+    if (e.target.id === "propio") { b.propio = e.target.checked; resumenMas(); }
     if (e.target.id === "revisar") { b.seguido = !e.target.checked; recuerda({ revisar: e.target.checked }); actualizaEstimacion(); resumenMas(); }
   };
   comp.onclick = (e) => {
@@ -529,7 +532,7 @@ function pintaCompositor() {
 function resumenMas() {
   const b = S.borrador, el = $("#resumenMas"); if (!el) return;
   const voz = b.voz || (S.ini.voces?.[b.idioma] || [])[0] || "";
-  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${b.seguido ? "directo" : "con revisión"}`;
+  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${b.seguido ? "directo" : "con revisión"}${b.propio ? " · mi guion" : ""}`;
 }
 // se guarda lo que se elige, para la próxima vez
 let _recuerda = null, _pendiente = {};
@@ -760,13 +763,15 @@ function actualizaEstimacion() {
 async function generar() {
   const b = S.borrador;
   const ideas = b.ideas.map((t, i) => [t.trim(), b.nichos[i]]).filter(([t]) => t).map(([texto, n]) => ({ texto, idioma: b.idioma, modelo: b.modelo,
-    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion" }));
+    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion", propio: !!b.propio }));
   const g = $("#generar");
   g.disabled = true; g.innerHTML = `<span class="giro"></span>Creando…`; $("#errComp").textContent = "";
   try {
     const r = await api("/api/videos", { ideas });
     chispas(g, 22);
     b.ideas = [""]; b.nichos = ["sorpresa"]; b.ids = [++S.ideaSeq]; S.pensando = {};
+    b.propio = false;                          // «Usar mi guion tal cual» vale para este envío, no se queda puesto
+    if ($("#propio")) $("#propio").checked = false;
     tostada(r.nombres.length === 1 ? "Vídeo creado" : `${r.nombres.length} vídeos creados`, "run");
     pintaCompositor();
     S.filtro = "todos";

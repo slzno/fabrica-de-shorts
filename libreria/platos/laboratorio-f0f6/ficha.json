@@ -1,16 +1,38 @@
 {
  "id": "laboratorio-f0f6",
- "plato": "laboratorio",
- "version": 1,
+ "plato": "hospital",
+ "version": 2,
  "de": "datos-este-video-duracion-58-f0f6",
- "mejorado_en": [],
+ "mejorado_en": [
+  "usa-este-guion-tal-cual-7cf0"
+ ],
  "usado_en": [
   "usa-este-guion-tal-cual-7cf0"
  ],
  "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
  "idioma_video": "es-MX",
- "que_es": "Plató «laboratorio»: el laboratorio de fisiología donde miden a Bronce (planos 2, 6 y 10). Se mira desde +Z.",
+ "que_es": "Plató «hospital»: la sala de úlceras (planos 2, 3, 4, 10, 13, 16 y 17). Tres camas en fila con la cabecera al fondo,\nla TORRE de pastillas entre la cama 2 y la cama 1 con el contenedor delante, y a la derecha la camilla del endoscopio\nante el monitor de pared. Se mira desde +Z.",
  "objetos": [
+  {
+   "nombre": "bacteria",
+   "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+  },
+  {
+   "nombre": "vaso_caldo",
+   "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+  },
+  {
+   "nombre": "endoscopio",
+   "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+  },
+  {
+   "nombre": "hospital_torre",
+   "desc": "Torre de cajitas de medicamentos (blancas con franja de color y cruz) apiladas un poco torcidas, ~3 m con 20 cajas. Cada caja es una parte suelta: partes.caja0 (abajo) .. cajaN-1 (arriba), con su pivote en el centro de la base de la caja (para derrumbarla caja a caja). La cara con la franja mira a +Z."
+  },
+  {
+   "nombre": "hospital_vaso",
+   "desc": "Vaso de leche (0,14 m): cristal con leche blanca hasta arriba. Apoya en y = 0."
+  },
   {
    "nombre": "laboratorio_ecg",
    "desc": "Monitor de pared con el electrocardiograma (pulso), calor y agua; barra de barrido que corre sola (partes.barrido) y piloto que late (partes.latido). Espalda en z = 0, base en y = 0."
@@ -25,10 +47,12 @@
   }
  ],
  "piezas": [
+  "bacteria.js",
+  "hospital-torre.js",
   "laboratorio-piezas.js"
  ],
  "foto": "foto.jpg",
  "motor": "3a894e72ccb1",
- "huella": "c99300effd1f",
- "fecha": "2026-12-09"
+ "huella": "cba2e9662d78",
+ "fecha": "2026-12-13"
 }

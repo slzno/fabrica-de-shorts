@@ -84,6 +84,20 @@ donde choque con el resto de la skill, manda esto:
 **No pasa si** (en lugar de los de cada puerta, donde cambian): menos de 12 planos o alguno de más de 5 s; menos de 3
 platós; ningún cambio de luz; menos de 10 efectos.
 
+## Guion propio (encargo con `"guion_propio": true`)
+
+El dueño trae el guion hecho e investigado (el switch «Usar mi guion tal cual» del panel; 13-12-2026). Está en
+`V/guion-propio.txt`, y **las puertas 1 y 2 se cambian por esto**: no se investiga, no se reescribe, no se llama al
+verificador y no se mira si la historia se repite.
+
+1. `V/guion.txt`: **las mismas palabras, en el mismo orden**, una frase por línea. Solo se quita lo que no se dice en voz
+   alta (un título, acotaciones, etiquetas de tramo, «Dato real:», descripción, hashtags) y las cifras pasan a letra.
+2. `V/investigacion.md` mínimo: el título, `Tipo: …` (el que mejor encaje) y «Guion del dueño, ya investigado»; si traía
+   un «Dato real» o fuentes, ahí, para la descripción.
+3. `V/guion.md`: el guion con su tramo al lado y la cuenta de palabras, sin cambiar nada.
+4. A la puerta 3. El encargo no tiene mínimo ni tope (`duracion_min` y `duracion_max` a 0): dura lo que dure la voz.
+   Lo demás (planos, escena, sonido, máster, portada, descripción), como siempre.
+
 ## Puerta 1 · La historia (deja `V/investigacion.md`)
 
 Según lo que traiga el encargo:

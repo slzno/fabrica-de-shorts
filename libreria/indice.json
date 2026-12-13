@@ -735,6 +735,38 @@
    "huella": "b97e744d3876",
    "fecha": "2026-12-09"
   },
+  "congreso-7cf0": {
+   "id": "congreso-7cf0",
+   "plato": "congreso",
+   "version": 1,
+   "de": "usa-este-guion-tal-cual-7cf0",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Un médico joven se toma un vaso de caldo con bacterias vivas, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Congreso: auditorio de médicos. Tarima al fondo (−Z) con atril y pancarta; público en gradas de espaldas hacia +Z;\npodio a la derecha de la tarima con el vaso de caldo y su medalla.",
+   "objetos": [
+    {
+     "nombre": "bacteria",
+     "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+    },
+    {
+     "nombre": "vaso_caldo",
+     "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+    },
+    {
+     "nombre": "endoscopio",
+     "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+    }
+   ],
+   "piezas": [
+    "bacteria.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "b6d859c8938b",
+   "fecha": "2026-12-13"
+  },
   "control-d06b": {
    "id": "control-d06b",
    "plato": "control",
@@ -1039,6 +1071,63 @@
    "motor": "3a894e72ccb1",
    "huella": "95cd0579adc3",
    "fecha": "2026-12-11"
+  },
+  "estomago-7cf0": {
+   "id": "estomago-7cf0",
+   "plato": "estomago",
+   "version": 1,
+   "de": "usa-este-guion-tal-cual-7cf0",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Un médico joven se toma un vaso de caldo con bacterias vivas, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Dentro del estómago (planos 6, 14 y 15): cueva rosa de 8 × 8 × 5 m. Al fondo, a la izquierda, la pared inflamada\nllena de bacterias; a la derecha, la capa de baba azul verdosa con bacterias dentro (varias con su burbuja); en el\nsuelo, delante, el lago de ácido que brilla y burbujea (sin bacterias); del techo baja el endoscopio con su luz.",
+   "objetos": [
+    {
+     "nombre": "bacteria",
+     "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+    },
+    {
+     "nombre": "vaso_caldo",
+     "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+    },
+    {
+     "nombre": "endoscopio",
+     "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+    },
+    {
+     "nombre": "estomago_pliegues",
+     "desc": "Pliegues de la mucosa del estómago para cubrir una pared: `n` rodetes ondulados gordos a lo largo de X (ancho `ancho`), repartidos en `alto`. Espalda en z = 0, salen hacia +Z. Para el suelo, gira [-90,0,0]."
+    },
+    {
+     "nombre": "estomago_inflamada",
+     "desc": "Zona de pared inflamada: placa roja intensa, abultada, con manchas oscuras y llagas amarillentas (`ancho` × `alto`). Espalda en z = 0, mira a +Z; base en y = 0."
+    },
+    {
+     "nombre": "estomago_baba",
+     "desc": "Capa de baba (moco) translúcida azul verdosa: losa abombada de `ancho` × `alto` × `grueso` pegada a una pared (espalda en z = 0, mira a +Z), con su lengua en el suelo y gotas que brillan."
+    },
+    {
+     "nombre": "estomago_lago",
+     "desc": "Lago de ácido del estómago: óvalo amarillo verdoso que brilla (`ancho` × `fondo`) con su orilla de carne y burbujas que suben y revientan solas (partes.burbujas). Pegado al suelo. `luz` añade un charco de luz verdosa."
+    },
+    {
+     "nombre": "estomago_moco",
+     "desc": "Goterón de moco que cuelga del techo (`largo` m hacia abajo desde y = 0 de la pieza: ponla en la altura del techo), translúcido y con la gota gorda abajo."
+    },
+    {
+     "nombre": "estomago_esfinter",
+     "desc": "La entrada de arriba del estómago (cardias): rodete de carne fruncido de 1,4 m con el agujero oscuro en medio. Se pone en el techo; mira hacia abajo."
+    }
+   ],
+   "piezas": [
+    "bacteria.js",
+    "estomago-piezas.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "31fad22916b8",
+   "fecha": "2026-12-13"
   },
   "fabrica-a352": {
    "id": "fabrica-a352",
@@ -1454,19 +1543,73 @@
    "huella": "7cfe6e5728b8",
    "fecha": "2026-12-09"
   },
-  "laboratorio-f0f6": {
-   "id": "laboratorio-f0f6",
+  "laboratorio-7cf0": {
+   "id": "laboratorio-7cf0",
    "plato": "laboratorio",
    "version": 1,
-   "de": "datos-este-video-duracion-58-f0f6",
+   "de": "usa-este-guion-tal-cual-7cf0",
    "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Un médico joven se toma un vaso de caldo con bacterias vivas, a propósito.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «laboratorio»: el cuartito de trabajo de Nico (planos 1, 5, 8, 11 y 12). Cálido y algo desordenado.\nSala 8 × 6 × 3,2 m mirada desde +Z: mesa en el centro con el vaso de caldo bajo el flexo, corralito de cerditos a la\nizquierda, ventana en la pared del fondo (aguanta noche y amanecer: el pueblo de fuera enciende sus ventanas).",
+   "objetos": [
+    {
+     "nombre": "bacteria",
+     "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+    },
+    {
+     "nombre": "vaso_caldo",
+     "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+    },
+    {
+     "nombre": "endoscopio",
+     "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+    }
+   ],
+   "piezas": [
+    "bacteria.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "4eee071ae81f",
+   "fecha": "2026-12-13"
+  },
+  "laboratorio-f0f6": {
+   "id": "laboratorio-f0f6",
+   "plato": "hospital",
+   "version": 2,
+   "de": "datos-este-video-duracion-58-f0f6",
+   "mejorado_en": [
+    "usa-este-guion-tal-cual-7cf0"
+   ],
    "usado_en": [
     "usa-este-guion-tal-cual-7cf0"
    ],
    "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «laboratorio»: el laboratorio de fisiología donde miden a Bronce (planos 2, 6 y 10). Se mira desde +Z.",
+   "que_es": "Plató «hospital»: la sala de úlceras (planos 2, 3, 4, 10, 13, 16 y 17). Tres camas en fila con la cabecera al fondo,\nla TORRE de pastillas entre la cama 2 y la cama 1 con el contenedor delante, y a la derecha la camilla del endoscopio\nante el monitor de pared. Se mira desde +Z.",
    "objetos": [
+    {
+     "nombre": "bacteria",
+     "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+    },
+    {
+     "nombre": "vaso_caldo",
+     "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+    },
+    {
+     "nombre": "endoscopio",
+     "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+    },
+    {
+     "nombre": "hospital_torre",
+     "desc": "Torre de cajitas de medicamentos (blancas con franja de color y cruz) apiladas un poco torcidas, ~3 m con 20 cajas. Cada caja es una parte suelta: partes.caja0 (abajo) .. cajaN-1 (arriba), con su pivote en el centro de la base de la caja (para derrumbarla caja a caja). La cara con la franja mira a +Z."
+    },
+    {
+     "nombre": "hospital_vaso",
+     "desc": "Vaso de leche (0,14 m): cristal con leche blanca hasta arriba. Apoya en y = 0."
+    },
     {
      "nombre": "laboratorio_ecg",
      "desc": "Monitor de pared con el electrocardiograma (pulso), calor y agua; barra de barrido que corre sola (partes.barrido) y piloto que late (partes.latido). Espalda en z = 0, base en y = 0."
@@ -1481,12 +1624,14 @@
     }
    ],
    "piezas": [
+    "bacteria.js",
+    "hospital-torre.js",
     "laboratorio-piezas.js"
    ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "c99300effd1f",
-   "fecha": "2026-12-09"
+   "huella": "cba2e9662d78",
+   "fecha": "2026-12-13"
   },
   "lago-3aea": {
    "id": "lago-3aea",

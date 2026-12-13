@@ -137,6 +137,9 @@ def nuevo() -> int:
                "modo": _arg("--modo", os.environ.get("FABRICA_MODO", "rapido")) or "rapido",
                # vertical (9:16, 1080x1920: Shorts, TikTok, Reels) u horizontal (16:9, 1920x1080: YouTube normal, de 3-4 min)
                "formato": _arg("--formato", "vertical") or "vertical",
+               # el guion lo trae hecho e investigado quien encarga (el dueño, 13-12-2026: el switch «Usar mi guion tal
+               # cual» del panel): está en guion-propio.txt y no se investiga ni se reescribe; la duración, la de la voz
+               "guion_propio": "--guion-propio" in sys.argv,
                "creado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     if encargo["modelo"] not in MODELOS:
         sys.exit(f"--modelo: {', '.join(MODELOS)}")
@@ -147,7 +150,13 @@ def nuevo() -> int:
     if encargo["duracion_max"] and not 30 <= encargo["duracion_min"] < encargo["duracion_max"] <= 300:
         sys.exit(f"--duracion: el mínimo ({encargo['duracion_min']:g} s) tiene que quedar por debajo del tope "
                  f"({encargo['duracion_max']:g} s), y los dos entre 30 y 300 s")
+    if encargo["guion_propio"]:
+        if not encargo["idea"].strip():
+            sys.exit("--guion-propio: el guion va en --idea")
+        encargo["duracion_min"], encargo["duracion_max"] = 0.0, 0.0       # sin mínimo ni tope: lo que dure tu guion
     video.mkdir(parents=True, exist_ok=True)
+    if encargo["guion_propio"]:
+        (video / "guion-propio.txt").write_text(encargo["idea"].strip() + "\n", encoding="utf-8")
     (video / "encargo.json").write_text(json.dumps(encargo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not _monta_escena(video):
         print("  (el motor no tiene plantilla todavía: la escena se montará al producir)")
@@ -346,7 +355,9 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
            if e.get("duracion_max") else "")
         + (" **Es horizontal (16:9, 1920×1080) y largo, para YouTube**: sigue la sección «Horizontal y largo» de la skill, que"
            " manda sobre lo demás donde no coincidan." if e.get("formato") == "horizontal" else "")
-        + (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho.")
+        + ((" **El guion lo trae hecho e investigado el dueño** (`guion-propio.txt`): no investigas ni lo reescribes; la "
+            "sección «Guion propio» de la skill manda sobre las puertas 1 y 2.") if e.get("guion_propio") else
+           (f" La idea: «{e['idea']}»." if e["idea"] else " No hay idea dada: la historia la eliges tú dentro del nicho."))
         + (f" La fuente de partida: {e['fuente_url']}." if e["fuente_url"] else "")
         + (f" La fuente de partida está en `{rel}/{e['fuente_fichero']}`." if e["fuente_fichero"] else ""),
         "",
@@ -375,7 +386,22 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                         "efectos, subtítulos) y la cabecera de `motor/src/personaje.js` (expresiones, poses, sombreros y objetos "
                         "de los personajes, por su nombre)."))
     hechas = _historias(excepto=video.name)
-    if hechas and not (video / "investigacion.md").is_file():
+    if e.get("guion_propio"):
+        lineas += ["", "**Guion propio** (el switch «Usar mi guion tal cual» del panel; el dueño, 13-12-2026). Está en "
+                       f"`{rel}/guion-propio.txt` y ya viene investigado. **Puertas 1 y 2: no investigues, no lo reescribas, "
+                       "no llames al verificador ni compruebes si la historia se repite.** Haz solo esto:",
+                       f"1. `{rel}/guion.txt`: **las mismas palabras, en el mismo orden**, una frase por línea. Quita solo lo que "
+                       "no se dice en voz alta: un título, acotaciones (entre corchetes o paréntesis), etiquetas de tramo "
+                       "(«GANCHO:»), «Dato real:», la descripción y los hashtags. Las cifras, en letra si vienen en número "
+                       "(«8» → «ocho»), para que la voz no las lea a su manera. Nada más.",
+                       f"2. `{rel}/investigacion.md` mínimo: `# Investigación · <título corto>`, la línea `Tipo: <raro | tu | "
+                       "engaño | porque, el que mejor encaje>`, y «Guion del dueño, ya investigado». Si el texto traía un "
+                       "«Dato real» o fuentes, cópialos ahí: van en la descripción.",
+                       "3. `guion.md`: el guion con su tramo al lado de cada frase y la cuenta de palabras, sin cambiar nada.",
+                       "4. Sigue en la puerta 3. **Sin mínimo ni tope de duración**: dura lo que dure la voz; si `voz.py` "
+                       "acelera o frena por su cuenta, déjalo. Las demás puertas (planos, escena, sonido, máster, portada, "
+                       "descripción), como siempre, con la imagen del modo duelo si el guion es un duelo."]
+    elif hechas and not (video / "investigacion.md").is_file():
         lineas += ["", "**Historias que esta fábrica ya ha contado. No se repite ninguna**: ni la historia, ni su hecho "
                        "central o su mecanismo, ni el objeto del chiste, tampoco contada desde otro lado, con otros personajes o "
                        "en otro idioma. Elige una que no se parezca a ninguna de estas (la puerta 1 lo comprueba):"]

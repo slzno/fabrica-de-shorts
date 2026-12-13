@@ -1,0 +1,32 @@
+{
+ "id": "laboratorio-7cf0",
+ "plato": "laboratorio",
+ "version": 1,
+ "de": "usa-este-guion-tal-cual-7cf0",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Un médico joven se toma un vaso de caldo con bacterias vivas, a propósito.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «laboratorio»: el cuartito de trabajo de Nico (planos 1, 5, 8, 11 y 12). Cálido y algo desordenado.\nSala 8 × 6 × 3,2 m mirada desde +Z: mesa en el centro con el vaso de caldo bajo el flexo, corralito de cerditos a la\nizquierda, ventana en la pared del fondo (aguanta noche y amanecer: el pueblo de fuera enciende sus ventanas).",
+ "objetos": [
+  {
+   "nombre": "bacteria",
+   "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
+  },
+  {
+   "nombre": "vaso_caldo",
+   "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
+  },
+  {
+   "nombre": "endoscopio",
+   "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
+  }
+ ],
+ "piezas": [
+  "bacteria.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "4eee071ae81f",
+ "fecha": "2026-12-13"
+}
