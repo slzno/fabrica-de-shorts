@@ -103,7 +103,7 @@ ACCIONES = {
     "interrumpido": ["reanudar", "borrar"],
     "error": ["reanudar", "borrar"],
     "en_pausa": ["reanudar", "borrar"],
-    "terminado": ["miniatura", "portada", "version", "horizontal", "camara", "duplicar", "borrar"],
+    "terminado": ["miniatura", "portada", "rehacer_portada", "version", "horizontal", "camara", "duplicar", "borrar"],
 }
 
 
@@ -126,6 +126,15 @@ def _portada(v: Path) -> Path | None:
     return next((p for p in (v / "renders" / "portada.png", v / "renders" / "portada.jpg") if p.is_file()), None)
 
 
+def _portada_numero(v: Path) -> int | None:
+    """El número de la cinta de la portada que puso el dueño (portada.json), para el campo del panel."""
+    try:
+        n = json.loads((v / "portada.json").read_text(encoding="utf-8")).get("numero")
+        return int(n) if n else None
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
 def _es_largo(e: dict) -> bool:
     """Como herramientas/miniatura.py es_largo: una recopilación o un horizontal de 2 minutos o más."""
     if e.get("tipo") == "recopilacion":
@@ -141,9 +150,10 @@ def _accion_vale(a: str, v: Path, e: dict) -> bool:
     recop = e.get("tipo") == "recopilacion"
     if a == "miniatura":                     # «Crear miniatura»: solo en un largo que aún no la tiene
         return _es_largo(e) and not (v / "renders" / "miniatura-A.jpg").is_file()
-    if a == "portada":                       # «Crear portada»: solo en un short vertical que aún no la tiene
-        return (not recop and (e.get("formato") or "vertical") == "vertical"
-                and not _portada(v))
+    if a == "rehacer_portada":               # «Rehacer portada»: en un short vertical que ya la tiene
+        return not recop and (e.get("formato") or "vertical") == "vertical" and bool(_portada(v))
+    if a == "portada":                       # «Crear portada» (o cambiarle el número): en un short vertical
+        return not recop and (e.get("formato") or "vertical") == "vertical"
     if a == "version":
         return not recop and not e.get("version_de") and not e.get("horizontal_de") and not _version_de(v, e)[1]
     if a == "horizontal":
@@ -838,6 +848,7 @@ class Estados:
             "miniaturas": [f"/api/videos/{v.name}/archivo/miniatura-{x.lower()}?t={int(mtime(v / 'renders' / f'miniatura-{x}.jpg'))}"
                            for x in "ABC" if (v / "renders" / f"miniatura-{x}.jpg").is_file()],
             "portada": (f"/api/videos/{v.name}/archivo/portada?t={int(mtime(_portada(v)))}" if _portada(v) else None),
+            "portada_numero": _portada_numero(v),
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],

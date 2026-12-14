@@ -107,10 +107,13 @@ def onboarding() -> dict:
 def codigo() -> str:
     """Qué código sirve el panel: el VERSION del paquete instalado («bc17a86 · 21-11-2026») o, en una copia de trabajo,
     cuándo cambió la web por última vez. La pantalla lo compara con el que cargó y, si cambió, se recarga sola."""
+    # también cuándo cambió la web: con VERSION fijo, un cambio de app.js no recargaba las pestañas abiertas y seguían con
+    # el código de antes (el 14-12-2026, el diálogo del número de la portada no salía hasta recargar a mano)
+    web = "-".join(str(int(mtime(WEB / f))) for f in ("index.html", "app.js", "app.css"))
     v = RAIZ / "VERSION"
     if v.is_file():
-        return v.read_text(encoding="utf-8").strip()
-    return "-".join(str(int(mtime(WEB / f))) for f in ("index.html", "app.js", "app.css"))
+        return v.read_text(encoding="utf-8").strip() + " · " + web
+    return web
 
 
 def inicio() -> dict:
@@ -451,7 +454,7 @@ class Panel(BaseHTTPRequestHandler):
             return self.json({"ok": True, "nombres": nombres})
         m = re.fullmatch(r"/api/videos/([a-z0-9-]+)/accion", p)
         if m:
-            r = TRABAJOS.accion(m.group(1), str(d.get("accion") or ""))
+            r = TRABAJOS.accion(m.group(1), str(d.get("accion") or ""), d.get("numero"))
             _CACHE_LISTA["t"] = 0
             return self.json(r)
         if p == "/api/recopilacion":                      # varios shorts en 16:9 en un vídeo largo (herramientas/recopilar.py)

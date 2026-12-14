@@ -519,7 +519,9 @@ grande**, que se sube en TikTok con «Editar portada».
 3. **El título** (`texto`): **4 palabras como mucho**, 2 líneas como mucho (con «|» eliges el corte), que diga la cosa
    absurda («¿UNA VÍA|CON HOYOS?», «¡UN PUENTE|FLOJO!»), en el idioma del vídeo. **Revisa la ortografía y las tildes**
    (¿VÍA?, ¿AÉREO?, ¿ÉL?) y los signos de apertura (¿ ¡) antes de montar. La cinta roja con «SE BURLARON DE ÉL
-   #<número>» (en inglés, «THEY LAUGHED AT HIM #<número>») la pone sola, con el número del vídeo en `publicar/`.
+   #<número>» (en inglés, «THEY LAUGHED AT HIM #<número>») la pone sola. **El número lo pone el dueño**: el
+   que traiga el encargo o la petición va en `portada.json` como `"numero"` (o `portada <nombre> --numero 12`), y no se
+   cambia; solo sin él se usa el del vídeo en `publicar/`.
 4. `python herramientas/miniatura.py portada <nombre>` (deja `renders/portada.png` y dice entre qué alturas va el texto)
    y **mira `renders/portada-hoja.jpg`**: a la izquierda, cómo sale en la cuadrícula del perfil (el recorte 3:4,
    pequeño); a la derecha, entera. **El texto nunca toca una cabeza**; nada importante en el 15 % de arriba, el 20 % de

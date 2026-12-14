@@ -10,6 +10,7 @@ hasta el tope, con margen.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import secrets
@@ -562,7 +563,7 @@ class Trabajos:
             self._aviso(n, *textos[e], movil=True)
 
     # -- acciones --
-    def accion(self, n: str, que: str) -> dict:
+    def accion(self, n: str, que: str, numero=None) -> dict:
         if not (VIDEOS / n / "encargo.json").is_file():
             raise ErrorTrabajo("Ese vídeo no existe")
         t = self.de(n)
@@ -605,8 +606,33 @@ class Trabajos:
             self.feedback(n, TEXTO_CAMARA)
         elif que == "miniatura":
             self.feedback(n, TEXTO_MINIATURA)
-        elif que == "portada":
-            self.feedback(n, TEXTO_PORTADA)
+        elif que in ("portada", "rehacer_portada"):     # el número de la cinta lo pone el dueño (el campo del diálogo)
+            try:
+                num = int(str(numero).strip())
+            except (TypeError, ValueError):
+                raise ErrorTrabajo("Pon el número de la cinta («SE BURLARON DE ÉL #12»)")
+            if not 0 < num < 100000:
+                raise ErrorTrabajo("El número de la cinta va de 1 a 99999")
+            pj = VIDEOS / n / "portada.json"
+            try:
+                pd = json.loads(pj.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pd = {}
+            pd["numero"] = num
+            pj.write_text(json.dumps(pd, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            if que == "rehacer_portada":                # desde cero: otro fotograma, título y encuadre; el número se queda
+                pd = {"numero": num}
+                pj.write_text(json.dumps(pd, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                self.feedback(n, TEXTO_PORTADA + " Rehazla desde cero: la de ahora no le gustó al dueño; busca otro fotograma"
+                              " (con `herramientas/miniatura.py elige` y las hojas), otro encuadre y revisa el título."
+                              f" La cinta lleva el número {num}: deja \"numero\": {num} en `portada.json`.")
+                return {"ok": True}
+            if pd.get("fondo") and pd.get("texto"):     # ya tiene su fotograma y su título: solo se remonta, sin Claude
+                r = corre([PYTHON, RAIZ / "herramientas" / "miniatura.py", "portada", n], timeout=120)
+                if r.returncode != 0:
+                    raise ErrorTrabajo("No se pudo montar la portada: " + ((r.stdout or "") + (r.stderr or "")).strip()[-300:])
+                return {"ok": True, "portada": "remontada"}
+            self.feedback(n, TEXTO_PORTADA + f" La cinta lleva el número {num}: deja \"numero\": {num} en `portada.json`.")
         elif que == "horizontal":                       # la copia en 16:9, con repaso de encuadres (herramientas/version.py)
             r = corre([PYTHON, RAIZ / "fabrica.py", "horizontal", n], timeout=180)
             primera = ((r.stdout or "").strip().splitlines() or [""])[0].strip()

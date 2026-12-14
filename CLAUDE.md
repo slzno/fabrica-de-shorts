@@ -63,7 +63,8 @@ enlace o solo un nicho. El cerebro corre aquí (y cabrá en una VPS sin tarjeta)
   versiones) llevan una portada PNG de 1080×1920, siempre con la misma plantilla: el protagonista y el que se burla de él
   (riéndose o señalando), enteros, del 50 al 80 % de la altura; la zona del título (15-40 %) sobre cielo con un degradado
   negro; el título en Lilita One, mayúsculas (4 palabras como mucho, blanco con borde negro, tildes en NFC) y justo debajo una
-  cinta roja con texto amarillo «SE BURLARON DE ÉL #<número>». El texto lo pone el código (`herramientas/miniatura.py
+  cinta roja con texto amarillo «SE BURLARON DE ÉL #<número>», con el número que pone el dueño (el campo del botón, o
+  `--numero`). El texto lo pone el código (`herramientas/miniatura.py
   portada`, la sección «La portada de un short» de la skill). A un short terminado sin ella, el botón «Crear portada»;
   `publicar.py` la deja como `001 - portada (ES).png`.
 - **Las claves no se leen ni se enseñan**: las herramientas las cogen solas (`herramientas/claves.py`).

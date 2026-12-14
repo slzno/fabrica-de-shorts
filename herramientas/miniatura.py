@@ -11,7 +11,10 @@ ni las copias en 16:9 de un short.
     python herramientas/miniatura.py falta <vídeo>      sale con 0 si es un largo sin miniatura (lo usa el panel)
     python herramientas/miniatura.py portada <vídeo>    la portada de un short para TikTok: lee <vídeo>/portada.json y deja
                                                         renders/portada.png (1080x1920) y renders/portada-hoja.jpg (cómo se
-                                                        ve en la cuadrícula del perfil y en grande)
+                                                        ve en la cuadrícula del perfil y en grande). Con --numero 12, la
+                                                        cinta dice «SE BURLARON DE ÉL #12» (el número lo pone el dueño)
+    python herramientas/miniatura.py elige <vídeo>      los 5 mejores segundos del máster para la portada (nitidez, quietud
+                                                        y la zona del título lisa), sin pintar nada
     python herramientas/miniatura.py falta-portada <vídeo>   sale con 0 si es un short vertical sin portada (lo usa el panel)
 
 portada.json (lo escribe Claude; la receta, en la skill «La portada de un short»; el dueño, 11-12-2026: en la cuadrícula
@@ -257,7 +260,8 @@ def _numero(nombre: str) -> int | None:
 
 def _cinta(v: Path, var: dict) -> str:
     """El texto de la cinta roja: el de portada.json; «PARTE N» si el vídeo es una parte de una serie (`parte` en el
-    encargo o en portada.json); si no, la serie de la fábrica con el número del vídeo."""
+    encargo o en portada.json); si no, la serie de la fábrica con su número: el que pone el dueño (`numero` en
+    portada.json, `portada <vídeo> --numero 12` o el campo del panel) y, si no lo puso, el del vídeo en publicar/."""
     if str(var.get("cinta") or "").strip():
         return _nfc(" ".join(str(var["cinta"]).upper().split()))
     e = _encargo(v)
@@ -265,7 +269,7 @@ def _cinta(v: Path, var: dict) -> str:
     parte = var.get("parte") or e.get("parte")
     if parte:
         return f"PART {parte}" if en else f"PARTE {parte}"
-    n = _numero(v.name)
+    n = var.get("numero") or _numero(v.name)
     serie = "THEY LAUGHED AT HIM" if en else "SE BURLARON DE ÉL"
     return f"{serie} #{n}" if n else serie
 
@@ -510,12 +514,16 @@ def _hoja_portada(v: Path, portada: Path) -> Path:
     return destino
 
 
-def portada(nombre: str) -> Path:
+def portada(nombre: str, numero: int | None = None) -> Path:
+    """`numero`: el de la cinta («SE BURLARON DE ÉL #12»), lo pone el dueño; se guarda en portada.json para las siguientes."""
     v = VIDEOS / nombre
     f = v / "portada.json"
     if not f.is_file():
         raise Falla(f"falta {f.relative_to(RAIZ)} (la receta, en la skill: «La portada de un short»)")
     var = json.loads(f.read_text(encoding="utf-8"))
+    if numero is not None:
+        var["numero"] = int(numero)
+        f.write_text(json.dumps(var, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not var.get("fondo"):                        # sin fondo: el mejor segundo del máster, pintado limpio
         t = elige_frame(nombre, 1)[0][0]
         c = var.get("camara") or {}
@@ -551,7 +559,10 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[0] == "portada":
         try:
-            d = portada(argv[1])
+            num = argv[argv.index("--numero") + 1] if "--numero" in argv[:-1] else None
+            if num is not None and not num.isdigit():
+                raise Falla(f"--numero {num}: tiene que ser un número entero")
+            d = portada(argv[1], int(num) if num else None)
         except Falla as e:
             print(f"✗ {e}")
             return 1

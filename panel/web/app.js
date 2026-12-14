@@ -1208,15 +1208,31 @@ async function accion(n, a, boton) {
       en ? "Hacer la versión en inglés" : "Hacer la versión en español"))) return;
   }
   if (a === "miniatura" && !(await pregunta("¿Crear la miniatura?", "Claude saca fotos limpias de la escena y monta tres variantes (A, B y C) de 1280×720, con 1-3 palabras grandes, comprobadas al tamaño del móvil. Súbelas a «Probar y comparar» de YouTube y él se queda con la que más se ve. Unos 5-10 minutos y algo de cupo de Claude.", "Crear miniatura"))) return;
-  if (a === "portada" && !(await pregunta("¿Crear la portada?", "Claude elige un fotograma con el protagonista y el que se burla de él, y la plantilla le pone el título (4 palabras como mucho) y la cinta roja «SE BURLARON DE ÉL #n», comprobado al tamaño de la cuadrícula del perfil. En TikTok, al subir el vídeo: «Editar portada» → subir esta imagen. Unos 5 minutos y algo de cupo de Claude.", "Crear portada"))) return;
+  let extra = {};
+  if (a === "rehacer_portada") {
+    const num = await preguntaNumero("¿Rehacer la portada?",
+      "Claude la vuelve a hacer desde cero: otro fotograma con el protagonista y el que se burla, otro encuadre y el título revisado, con la misma plantilla. Unos 5 minutos y algo de cupo de Claude.",
+      "Rehacer portada", (S.detalle || {}).portada_numero);
+    if (num === null) return;
+    extra = { numero: num };
+  }
+  if (a === "portada") {
+    const ya = !!(S.detalle || {}).portada;
+    const num = await preguntaNumero(ya ? "¿Cambiar el número de la portada?" : "¿Crear la portada?",
+      ya ? "Se vuelve a montar la misma portada con el número que pongas en la cinta roja. Al momento y sin gastar cupo de Claude."
+         : "Claude elige un fotograma con el protagonista y el que se burla de él, y la plantilla le pone el título (4 palabras como mucho) y la cinta roja con tu número, comprobado al tamaño de la cuadrícula del perfil. En TikTok, al subir el vídeo: «Editar portada» → subir esta imagen. Unos 5 minutos y algo de cupo de Claude.",
+      ya ? "Cambiar número" : "Crear portada", (S.detalle || {}).portada_numero);
+    if (num === null) return;
+    extra = { numero: num };
+  }
   if (a === "horizontal" && !(await pregunta("¿Pasar a 16:9?", "Se hace una copia en horizontal (1920×1080) con la misma historia, voz y sonido; Claude repasa los encuadres para aprovechar el ancho y se vuelve a renderizar. Sale como vídeo aparte con el mismo número. Unos 10 minutos y algo de cupo de Claude.", "Pasar a 16:9"))) return;
   if (a === "camara" && !(await pregunta("¿Rehacer la cámara?", "Se rehace solo la cámara de cada acto con el estilo nuevo (nunca quieta, grúas, planos detalle) y se vuelve a renderizar. Guion, voz, platós y sonido se quedan. Unos 10-20 minutos y algo de cupo de Claude; el vídeo de ahora se guarda como «anterior».", "Rehacer la cámara"))) return;
   const antes = boton?.innerHTML;
   if (boton) { boton.disabled = true; boton.innerHTML = `<span class="giro"></span>`; }
   try {
-    const r = await api(`/api/videos/${n}/accion`, { accion: a });
+    const r = await api(`/api/videos/${n}/accion`, { accion: a, ...extra });
     const textos = { generar_guion: "En cola", generar_todo: "En cola", generar_video: "¡A por el vídeo!",
-      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola", miniatura: "En cola: la miniatura", portada: "En cola: la portada" };
+      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola", miniatura: "En cola: la miniatura", portada: r.portada === "remontada" ? "Portada lista con el número nuevo" : "En cola: la portada", rehacer_portada: "En cola: la portada nueva" };
     tostada(textos[a] || "Hecho", a === "detener" || a === "borrar" ? "idle" : "run");
     if (a === "borrar") cierraDetalle();
     if ((a === "duplicar" || a === "version" || a === "horizontal") && r.nuevo) location.hash = "#/v/" + r.nuevo;
@@ -1239,6 +1255,30 @@ function pregunta(titulo, texto, si = "Sí", peligro = false) {
     document.body.append(c);
     c.onclick = (e) => { const b = e.target.closest("[data-r]"); if (b || e.target === c) { c.remove(); res(b?.dataset.r === "1"); } };
     $('[data-r="1"]', c).focus();
+  });
+}
+
+/* el número de la cinta de la portada («SE BURLARON DE ÉL #12»): lo pone el dueño */
+function preguntaNumero(titulo, texto, si, actual) {
+  return new Promise((res) => {
+    const c = document.createElement("div");
+    c.className = "bienvenida pregunta";
+    c.innerHTML = `<div class="tarjeta pad" role="alertdialog" aria-modal="true" style="max-width:420px;width:100%"><h3 style="margin:0 0 8px;font:900 19px var(--display)">${esc(titulo)}</h3>
+      <p class="muted" style="margin:0 0 14px">${esc(texto)}</p>
+      <label style="display:flex;align-items:center;gap:10px;margin:0 0 18px"><span>SE BURLARON DE ÉL #</span>
+        <input type="number" min="1" max="99999" step="1" inputmode="numeric" value="${esc(String(actual || ""))}" style="width:110px" aria-label="Número de la cinta"></label>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn fant" data-r="0">Cancelar</button><button class="btn prim" data-r="1">${esc(si)}</button></div></div>`;
+    document.body.append(c);
+    const campo = $("input", c);
+    const fin = (ok) => {
+      const v = parseInt(campo.value, 10);
+      if (ok && !(v > 0 && v < 100000)) { campo.focus(); campo.style.outline = "2px solid var(--red, #e3161b)"; return; }
+      c.remove(); res(ok ? v : null);
+    };
+    c.onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) fin(b.dataset.r === "1"); else if (e.target === c) fin(false); };
+    campo.onkeydown = (e) => { if (e.key === "Enter") fin(true); if (e.key === "Escape") fin(false); };
+    campo.focus(); campo.select();
   });
 }
 
@@ -1493,7 +1533,7 @@ function pintaEstadoGrande(d) {
       borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""],
       version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""],
       horizontal: ["Pasar a 16:9", "film", ""],
-      miniatura: ["Crear miniatura", "chispa", "prim"], portada: ["Crear portada", "chispa", ""] }[a];
+      miniatura: ["Crear miniatura", "chispa", "prim"], portada: [d.portada ? "Cambiar número" : "Crear portada", "chispa", ""], rehacer_portada: ["Rehacer portada", "chispa", ""] }[a];
     return m ? `<button class="btn peq ${m[2]}" data-a="${a}" title="${m[0]}">${ico(m[1])}<span>${m[0]}</span></button>` : "";
   }).join(""));
 }
