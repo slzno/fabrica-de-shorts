@@ -1347,6 +1347,12 @@ async function abreDetalle(n) {
       <div class="cuerpo" id="detCuerpo"><div class="giro" style="color:var(--amber)"></div></div></aside>`;
     $("#velo").onclick = () => cierraDetalle();
     $("#cerrar").onclick = () => cierraDetalle();
+    // la rueda del ratón desliza la barra de botones de lado cuando no caben
+    $("#detBotones").addEventListener("wheel", (e) => {
+      const el = e.currentTarget;
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      el.scrollLeft += e.deltaY; e.preventDefault();
+    }, { passive: false });
     $("#detBotones").onclick = (e) => { const b = e.target.closest("[data-a]"); if (b && S.detalle) accion(S.detalle.nombre, b.dataset.a, b); };
     document.body.style.overflow = "hidden";
   }
