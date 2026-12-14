@@ -426,6 +426,8 @@ class Costes:
         if not tomas and (carpeta / "voz" / "voz-cartesia.wav").exists():
             tomas = 1
         caracteres = int(voz.get("caracteres") or 0) * tomas
+        # y los cierres de TikTok de este vídeo (herramientas/cierre.py: unos 45 caracteres cada uno)
+        caracteres += int((lee_json(carpeta / "renders" / "cierre.json", {}) or {}).get("caracteres_total") or 0)
         voz_usd = caracteres * self.usd_credito()
         return {"claude": round(claude, 2), "puntos": {k: round(p, 2) for k, p in pts.items()}, "en_vivo": ses.get("abierta") is not None,
                 "vast": round(vast, 3), "vast_real": real > 0, "vast_viva": bool(viva), "voz": round(voz_usd, 3), "caracteres": caracteres,

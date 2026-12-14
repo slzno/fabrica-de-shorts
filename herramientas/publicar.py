@@ -163,8 +163,17 @@ def publica(nombre: str) -> str:
         if m.is_file():
             shutil.copy2(m, PUBLICAR / f"{serie} - miniatura {x}.jpg")
     p = next((x for x in (v / "renders" / "portada.png", v / "renders" / "portada.jpg") if x.is_file()), None)
+    tk = v / "renders" / f"{nombre}-tiktok.mp4"            # el short con el cierre «Mañana: …» (herramientas/cierre.py)
+    if viejo:                                             # el de TikTok con el nombre de antes (otro título)
+        (PUBLICAR / (viejo[:-4] + " (TikTok).mp4")).unlink(missing_ok=True)
+    if tk.is_file():
+        shutil.copy2(tk, PUBLICAR / (fichero[:-4] + " (TikTok).mp4"))
     if p:                                                 # la portada de un short, para TikTok (una por idioma)
-        shutil.copy2(p, PUBLICAR / f"{serie} - portada ({(e.get('idioma') or 'es').split('-')[0].upper()}){p.suffix}")
+        base = f"{serie} - portada ({(e.get('idioma') or 'es').split('-')[0].upper()})"
+        shutil.copy2(p, PUBLICAR / f"{base}{p.suffix}")
+        for otra in (".jpg", ".png"):                     # la de la plantilla anterior, en el otro formato
+            if otra != p.suffix:
+                (PUBLICAR / f"{base}{otra}").unlink(missing_ok=True)
     if e.get("tipo") == "recopilacion":
         texto = (v / "renders" / "descripcion.txt").read_text(encoding="utf-8").strip()
         pegar = plataformas.textos(v)

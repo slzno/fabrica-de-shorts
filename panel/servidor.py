@@ -377,6 +377,8 @@ class Panel(BaseHTTPRequestHandler):
         if m:
             return self.fichero(v / "renders" / f"miniatura-{m.group(1).upper()}.jpg", "image/jpeg",
                                 f"{n}-miniatura-{m.group(1).upper()}.jpg" if descargar else None)
+        if tipo == "tiktok":                                        # el short con el cierre de TikTok (herramientas/cierre.py)
+            return self.fichero(v / "renders" / f"{n}-tiktok.mp4", "video/mp4", f"{n}-tiktok.mp4" if descargar else None)
         if tipo == "portada":                                       # la portada de un short, para TikTok
             png = v / "renders" / "portada.png"                    # la plantilla de 14-12-2026; antes, .jpg
             if png.is_file():
@@ -454,7 +456,7 @@ class Panel(BaseHTTPRequestHandler):
             return self.json({"ok": True, "nombres": nombres})
         m = re.fullmatch(r"/api/videos/([a-z0-9-]+)/accion", p)
         if m:
-            r = TRABAJOS.accion(m.group(1), str(d.get("accion") or ""), d.get("numero"))
+            r = TRABAJOS.accion(m.group(1), str(d.get("accion") or ""), d.get("numero"), d.get("titulo"))
             _CACHE_LISTA["t"] = 0
             return self.json(r)
         if p == "/api/recopilacion":                      # varios shorts en 16:9 en un vídeo largo (herramientas/recopilar.py)

@@ -121,6 +121,7 @@ class Trabajos:
         self._cerrojo = threading.RLock()
         self.avisos: list[dict] = []              # lo que pasa solo (lanzado, terminado, sin cupo): la pantalla lo enseña
         self._tipico: tuple[float, dict] = (0.0, {})
+        self.cierres: dict[str, str] = {}         # el cierre de TikTok que se está haciendo: vídeo → título de mañana
 
     # -- registro --
     def _guarda(self) -> None:
@@ -563,7 +564,24 @@ class Trabajos:
             self._aviso(n, *textos[e], movil=True)
 
     # -- acciones --
-    def accion(self, n: str, que: str, numero=None) -> dict:
+    def _hace_cierre(self, n: str, titulo: str) -> None:
+        """herramientas/cierre.py en segundo plano (la voz, la foto limpia y el montaje: un minuto o dos), sin Claude."""
+        try:
+            r = corre([PYTHON, RAIZ / "herramientas" / "cierre.py", n, titulo], timeout=1200)
+            salida = ((r.stdout or "") + (r.stderr or "")).strip()
+            if r.returncode == 0:
+                # a publicar/, junto a su máster, si el vídeo ya tiene número (si no, lo copiará publicar.py al numerarlo)
+                if n in ((lee_json(RAIZ / "numeros.json", {}) or {}).get("videos") or {}):
+                    corre([PYTHON, RAIZ / "herramientas" / "publicar.py", n], timeout=120)
+                self._aviso(n, "El vídeo para TikTok con el cierre «Mañana: " + titulo + "» está listo", "done", movil=True)
+            else:
+                self._aviso(n, "No se pudo hacer el cierre de TikTok: " + salida[-240:], "err", movil=True)
+        except Exception as ex:                      # noqa: BLE001 — que el hilo nunca se lleve el panel
+            self._aviso(n, f"No se pudo hacer el cierre de TikTok: {ex}", "err")
+        finally:
+            self.cierres.pop(n, None)
+
+    def accion(self, n: str, que: str, numero=None, titulo=None) -> dict:
         if not (VIDEOS / n / "encargo.json").is_file():
             raise ErrorTrabajo("Ese vídeo no existe")
         t = self.de(n)
@@ -606,6 +624,19 @@ class Trabajos:
             self.feedback(n, TEXTO_CAMARA)
         elif que == "miniatura":
             self.feedback(n, TEXTO_MINIATURA)
+        elif que == "cierre":                           # el cierre de TikTok: «Mañana: <título>. Síguenos para verla.»
+            t = " ".join(str(titulo or "").split()).strip(" .")
+            if not t:
+                raise ErrorTrabajo("Escribe el título del vídeo de mañana")
+            if len(t.split()) > 6:
+                raise ErrorTrabajo("El título de mañana, 6 palabras como mucho")
+            if n in self.cierres:
+                raise ErrorTrabajo("Ya se está haciendo su cierre")
+            self.cierres[n] = t
+            threading.Thread(target=self._hace_cierre, args=(n, t), daemon=True).start()
+            return {"ok": True}
+        elif que == "quitar_cierre":
+            corre([PYTHON, RAIZ / "herramientas" / "cierre.py", n, "--quitar"], timeout=30)
         elif que in ("portada", "rehacer_portada"):     # el número de la cinta lo pone el dueño (el campo del diálogo)
             try:
                 num = int(str(numero).strip())

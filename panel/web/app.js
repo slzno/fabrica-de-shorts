@@ -1209,6 +1209,14 @@ async function accion(n, a, boton) {
   }
   if (a === "miniatura" && !(await pregunta("¿Crear la miniatura?", "Claude saca fotos limpias de la escena y monta tres variantes (A, B y C) de 1280×720, con 1-3 palabras grandes, comprobadas al tamaño del móvil. Súbelas a «Probar y comparar» de YouTube y él se queda con la que más se ve. Unos 5-10 minutos y algo de cupo de Claude.", "Crear miniatura"))) return;
   let extra = {};
+  if (a === "cierre") {
+    const d = S.detalle || {};
+    const t = await preguntaTexto(d.tiktok ? "¿Cambiar el cierre de TikTok?" : "¿Añadir el cierre de TikTok?",
+      "Al final, con la misma voz y sin pausa: «Mañana: <título>. Síguenos para verla.», con el título en grande y «SÍGUENOS» en la cinta roja. Sale un vídeo aparte solo para TikTok: YouTube y Facebook siguen con el de siempre. Un par de minutos y unos 45 caracteres de voz.",
+      d.tiktok ? "Cambiar cierre" : "Añadir cierre", d.tiktok_titulo || "", "El título del vídeo de mañana");
+    if (t === null) return;
+    extra = { titulo: t };
+  }
   if (a === "rehacer_portada") {
     const num = await preguntaNumero("¿Rehacer la portada?",
       "Claude la vuelve a hacer desde cero: otro fotograma con el protagonista y el que se burla, otro encuadre y el título revisado, con la misma plantilla. Unos 5 minutos y algo de cupo de Claude.",
@@ -1232,7 +1240,7 @@ async function accion(n, a, boton) {
   try {
     const r = await api(`/api/videos/${n}/accion`, { accion: a, ...extra });
     const textos = { generar_guion: "En cola", generar_todo: "En cola", generar_video: "¡A por el vídeo!",
-      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola", miniatura: "En cola: la miniatura", portada: r.portada === "remontada" ? "Portada lista con el número nuevo" : "En cola: la portada", rehacer_portada: "En cola: la portada nueva" };
+      reanudar: "Reanudando", detener: "Detenido: lo hecho está guardado", quitar_cola: "Fuera de la cola", borrar: "Movido a la papelera", duplicar: "Idea duplicada", camara: "En cola: renderizar de nuevo", version: "Versión en cola", horizontal: "Copia en 16:9 en cola", miniatura: "En cola: la miniatura", portada: r.portada === "remontada" ? "Portada lista con el número nuevo" : "En cola: la portada", rehacer_portada: "En cola: la portada nueva", cierre: "Haciendo el cierre de TikTok: un par de minutos" };
     tostada(textos[a] || "Hecho", a === "detener" || a === "borrar" ? "idle" : "run");
     if (a === "borrar") cierraDetalle();
     if ((a === "duplicar" || a === "version" || a === "horizontal") && r.nuevo) location.hash = "#/v/" + r.nuevo;
@@ -1255,6 +1263,30 @@ function pregunta(titulo, texto, si = "Sí", peligro = false) {
     document.body.append(c);
     c.onclick = (e) => { const b = e.target.closest("[data-r]"); if (b || e.target === c) { c.remove(); res(b?.dataset.r === "1"); } };
     $('[data-r="1"]', c).focus();
+  });
+}
+
+/* el título del vídeo de mañana, para el cierre de TikTok */
+function preguntaTexto(titulo, texto, si, actual, etiqueta) {
+  return new Promise((res) => {
+    const c = document.createElement("div");
+    c.className = "bienvenida pregunta";
+    c.innerHTML = `<div class="tarjeta pad" role="alertdialog" aria-modal="true" style="max-width:440px;width:100%"><h3 style="margin:0 0 8px;font:900 19px var(--display)">${esc(titulo)}</h3>
+      <p class="muted" style="margin:0 0 14px">${esc(texto)}</p>
+      <label style="display:block;margin:0 0 18px"><span class="muted" style="display:block;margin-bottom:6px">${esc(etiqueta)}</span>
+        <input class="entrada" type="text" maxlength="60" value="${esc(actual || "")}" placeholder="Un puente flojo" style="width:100%" aria-label="${esc(etiqueta)}"></label>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn fant" data-r="0">Cancelar</button><button class="btn prim" data-r="1">${esc(si)}</button></div></div>`;
+    document.body.append(c);
+    const campo = $("input", c);
+    const fin = (ok) => {
+      const v = campo.value.trim().replace(/\s+/g, " ");
+      if (ok && (!v || v.split(" ").length > 6)) { campo.focus(); campo.style.outline = "2px solid var(--red, #e3161b)"; return; }
+      c.remove(); res(ok ? v : null);
+    };
+    c.onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) fin(b.dataset.r === "1"); else if (e.target === c) fin(false); };
+    campo.onkeydown = (e) => { if (e.key === "Enter") fin(true); if (e.key === "Escape") fin(false); };
+    campo.focus(); campo.select();
   });
 }
 
@@ -1526,14 +1558,20 @@ function pintaEstadoGrande(d) {
     // la portada de un short: súbela en TikTok con «Editar portada»
     + (d.portada ? `<div class="minis"><div class="minis-cab"><b>Portada</b><span class="muted">En TikTok: «Editar portada» → subir esta imagen</span></div>
         <div class="minis-fila"><a class="mini-v portada" href="${esc(d.portada)}&descargar=1" download title="Descargar la portada">
-          <img src="${esc(d.portada)}" alt="Portada" loading="lazy"></a></div></div>` : ""));
+          <img src="${esc(d.portada)}" alt="Portada" loading="lazy"></a></div></div>` : "")
+    // el short con el cierre de TikTok: solo para TikTok
+    + (d.tiktok_haciendo ? `<div class="aviso amar">${ico("reloj")}<div>Haciendo el cierre de TikTok: «Mañana: ${esc(d.tiktok_haciendo)}»</div></div>` : "")
+    + (d.tiktok && !d.tiktok_haciendo ? `<div class="minis"><div class="minis-cab"><b>Para TikTok</b><span class="muted">Con el cierre «Mañana: ${esc(d.tiktok_titulo || "")}»</span></div>
+        <div class="minis-fila"><a class="mini-v portada" href="${esc(d.tiktok)}&descargar=1" download title="Descargar el vídeo para TikTok">
+          <video src="${esc(d.tiktok)}#t=0.1" muted playsinline preload="metadata"></video></a></div></div>` : ""));
   pon($("#detBotones"), (d.acciones || []).map((a) => {
     const m = { generar_guion: ["Generar guion y voz", "chispa", "prim"], generar_todo: ["Todo seguido", "rayo", ""], generar_video: ["Generar vídeo", "film", "prim"],
       reanudar: [d.estado === "sin_cupo" ? "Reintentar ahora" : "Reanudar", "play", "prim"], detener: ["Detener", "stop", "peligro"], quitar_cola: ["Sacar de la cola", "x", ""],
       borrar: ["Borrar", "papelera", "fant"], duplicar: ["Duplicar", "duplicar", ""], camara: ["Renderizar de nuevo", "film", ""],
       version: [(d.version_idioma || "EN") === "EN" ? "Versión en inglés" : "Versión en español", "duplicar", ""],
       horizontal: ["Pasar a 16:9", "film", ""],
-      miniatura: ["Crear miniatura", "chispa", "prim"], portada: [d.portada ? "Cambiar número" : "Crear portada", "chispa", ""], rehacer_portada: ["Rehacer portada", "chispa", ""] }[a];
+      miniatura: ["Crear miniatura", "chispa", "prim"], portada: [d.portada ? "Cambiar número" : "Crear portada", "chispa", ""], rehacer_portada: ["Rehacer portada", "chispa", ""],
+      cierre: [d.tiktok ? "Cambiar cierre TikTok" : "Cierre de TikTok", "chispa", ""] }[a];
     return m ? `<button class="btn peq ${m[2]}" data-a="${a}" title="${m[0]}">${ico(m[1])}<span>${m[0]}</span></button>` : "";
   }).join(""));
 }

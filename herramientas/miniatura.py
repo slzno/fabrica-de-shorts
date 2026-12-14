@@ -355,6 +355,51 @@ def _ancho(t: str, z: float) -> float:
     return sum(m["avance"].get(ord(c), m["upem"] // 2) for c in t) * z / m["upem"]
 
 
+def bloque_texto(lineas: list[str], cinta: str, centro: float, aparece: float | None = None) -> tuple[list[str], int, int]:
+    """El texto de la plantilla de la fábrica (la portada y el cierre de TikTok, siempre igual): las líneas en Lilita One,
+    blancas con borde negro grueso y sombra abajo, con el tamaño que quepa en el 80 % del ancho (del 5 al 85 %: el 15 % de
+    la derecha es de los botones de TikTok), y justo debajo la cinta roja con texto amarillo. `centro`: la altura (0-1) del
+    centro del bloque. `aparece`: el segundo en que entra (con un fundido de 0,15 s), para un vídeo. Devuelve los filtros
+    de ffmpeg (drawtext y drawbox) y la altura de arriba y de abajo del bloque, en píxeles."""
+    lineas = [_nfc(x) for x in lineas]
+    cinta = _nfc(cinta)
+    _comprueba_letras("".join(lineas) + cinta)
+    met = _metricas()
+    cap = met["cap"] / met["upem"]                     # alto de una mayúscula, en tamaños de letra
+    ancho = 0.8 * PW
+    centro_x = 0.45 * PW
+    z_txt = 175.0
+    while z_txt > 50 and max(_ancho(l, z_txt) for l in lineas) + 2 * 0.1 * z_txt > ancho:
+        z_txt -= 2
+    borde = max(10, int(z_txt * 0.1))
+    paso = z_txt * 1.3                                  # de una línea base a la siguiente: sitio para tildes y bordes
+    alto_tit = cap * z_txt * 1.25 + (len(lineas) - 1) * paso   # de lo alto de las tildes a la última línea base
+    z_cin = 60.0
+    while z_cin > 30 and _ancho(cinta, z_cin) + 2 * 30 > ancho:
+        z_cin -= 1
+    pad_x, pad_y = int(z_cin * 0.45), int(z_cin * 0.36)
+    alto_cin = int(cap * z_cin + 2 * pad_y)
+    total = alto_tit + borde + 22 + alto_cin
+    y0 = int(centro * PH - total / 2)
+    base1 = y0 + cap * z_txt * 1.25                    # la línea base de la primera línea
+    y_cin = int(base1 + (len(lineas) - 1) * paso + borde + 22)
+    w_cin = int(_ancho(cinta, z_cin) + 2 * pad_x)
+    fl = _esc(str(FUENTE_PORTADA))
+    vis = "" if aparece is None else f":alpha='min(1\\,max(0\\,(t-{aparece:.3f})/0.15))'"
+    cuando = "" if aparece is None else f":enable='gte(t\\,{aparece:.3f})'"
+    dib = []
+    for i, l in enumerate(lineas):
+        base = base1 + i * paso
+        # y en drawtext: lo alto de la caja de la fuente; con la línea base fija, las tildes no mueven nada
+        dib.append(f"drawtext=fontfile='{fl}':text='{_esc(l)}':fontsize={z_txt:.0f}:fontcolor=white"
+                   f":borderw={borde}:bordercolor=black:shadowx=0:shadowy={max(7, int(z_txt * 0.07))}"
+                   f":shadowcolor=black@0.85:x={centro_x:.0f}-text_w/2:y={base:.0f}-ascent{vis}")
+    dib.append(f"drawbox=x={int(centro_x - w_cin / 2)}:y={y_cin}:w={w_cin}:h={alto_cin}:color=0xE3161B@1:t=fill{cuando}")
+    dib.append(f"drawtext=fontfile='{fl}':text='{_esc(cinta)}':fontsize={z_cin:.0f}:fontcolor=0xFFE600"
+               f":x={centro_x:.0f}-text_w/2:y={y_cin + pad_y + cap * z_cin:.0f}-ascent{vis}")
+    return dib, y0, y_cin + alto_cin
+
+
 def elige_frame(nombre: str, cuantos: int = 3) -> list[tuple[float, float]]:
     """Los mejores segundos del máster para la portada, sin pintar nada (gratis): entre el 20 y el 85 % de la duración,
     a 8 fotogramas por segundo y en pequeño. Cada uno puntúa por
@@ -441,27 +486,7 @@ def _compone_portada(v: Path, var: dict, destino: Path, tmp: Path) -> None:
     lineas = [x.strip() for x in t.split("|") if x.strip()][:2] if "|" in t else _lineas_libres(t)
     cinta = _cinta(v, var)
     _comprueba_letras("".join(lineas) + cinta)
-    met = _metricas()
-    cap = met["cap"] / met["upem"]                     # alto de una mayúscula, en tamaños de letra
-    ancho = 0.8 * PW                                   # del 5 al 85 % del ancho
-    centro_x = 0.45 * PW
-    # el tamaño: el mayor que deja la línea más larga (con su borde) en el 80 % del ancho, sin pasar de 175
-    z_txt = 175.0
-    while z_txt > 60 and max(_ancho(l, z_txt) for l in lineas) + 2 * 0.1 * z_txt > ancho:
-        z_txt -= 2
-    borde = max(10, int(z_txt * 0.1))
-    paso = z_txt * 1.3                                  # de una línea base a la siguiente: sitio para tildes y bordes
-    alto_tit = cap * z_txt * 1.25 + (len(lineas) - 1) * paso   # de lo alto de las tildes a la última línea base
-    z_cin = 60.0
-    while z_cin > 30 and _ancho(cinta, z_cin) + 2 * 30 > ancho:
-        z_cin -= 1
-    pad_x, pad_y = int(z_cin * 0.45), int(z_cin * 0.36)
-    alto_cin = int(cap * z_cin + 2 * pad_y)
-    total = alto_tit + borde + 22 + alto_cin
-    y0 = int(0.275 * PH - total / 2)                  # el bloque entero, centrado en la zona del 15 al 40 %
-    base1 = y0 + cap * z_txt * 1.25                    # la línea base de la primera línea
-    y_cin = int(base1 + (len(lineas) - 1) * paso + borde + 22)
-    w_cin = int(_ancho(cinta, z_cin) + 2 * pad_x)
+    dib, y0, y1 = bloque_texto(lineas, cinta, 0.275)  # el bloque entero, centrado en la zona del 15 al 40 %
     fw, fh = int(PW * z) // 2 * 2, int(PH * z) // 2 * 2
     ox, oy = int(0.5 * PW - cx * fw), int(a * PH - cy * fh)
     ox, oy = min(0, max(PW - fw, ox)), min(0, max(PH - fh, oy))     # un recorte que no se sale de la foto
@@ -471,23 +496,12 @@ def _compone_portada(v: Path, var: dict, destino: Path, tmp: Path) -> None:
            # el degradado negro: oscuro arriba, nada hacia la mitad (detrás del título y la cinta)
            f"color=black:s={PW}x{int(0.5 * PH)},format=rgba,geq=r=0:g=0:b=0:a='190*pow(1-Y/H\\,1.4)'[deg]",
            "[f][deg]overlay=0:0[g]"]
-    fl = _esc(str(FUENTE_PORTADA))
-    dib = []
-    for i, l in enumerate(lineas):
-        base = base1 + i * paso
-        # y en drawtext: lo alto de la caja de la fuente; con la línea base fija, las tildes no mueven nada
-        dib.append(f"drawtext=fontfile='{fl}':text='{_esc(l)}':fontsize={z_txt:.0f}:fontcolor=white"
-                   f":borderw={borde}:bordercolor=black:shadowx=0:shadowy={max(7, int(z_txt * 0.07))}"
-                   f":shadowcolor=black@0.85:x={centro_x:.0f}-text_w/2:y={base:.0f}-ascent")
-    dib.append(f"drawbox=x={int(centro_x - w_cin / 2)}:y={y_cin}:w={w_cin}:h={alto_cin}:color=0xE3161B@1:t=fill")
-    dib.append(f"drawtext=fontfile='{fl}':text='{_esc(cinta)}':fontsize={z_cin:.0f}:fontcolor=0xFFE600"
-               f":x={centro_x:.0f}-text_w/2:y={y_cin + pad_y + cap * z_cin:.0f}-ascent")
     fil.append("[g]" + ",".join(dib) + "[o]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fondo), "-filter_complex", ";".join(fil), "-map", "[o]",
                         "-frames:v", "1", str(destino)], capture_output=True, text=True)
     if r.returncode != 0 or not destino.is_file():
         raise Falla("no se pudo componer la portada: " + (r.stderr or "")[-300:])
-    print(f"  el texto ocupa del {y0 / PH:.0%} al {(y_cin + alto_cin) / PH:.0%} de la altura (la zona del título: 15-40 %):"
+    print(f"  el texto ocupa del {y0 / PH:.0%} al {y1 / PH:.0%} de la altura (la zona del título: 15-40 %):"
           " ninguna cabeza ahí")
 
 
