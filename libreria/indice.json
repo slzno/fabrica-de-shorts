@@ -1075,9 +1075,11 @@
   "estacion-5f24": {
    "id": "estacion-5f24",
    "plato": "estacion",
-   "version": 1,
+   "version": 2,
    "de": "dejo-hueco-entre-cada-riel-5f24",
-   "mejorado_en": [],
+   "mejorado_en": [
+    "dejo-hueco-entre-cada-riel-5f24"
+   ],
    "usado_en": [],
    "titulo_video": "Dejó un hueco entre cada riel, a propósito, del ancho de un dedo.",
    "idioma_video": "es-MX",
@@ -1098,8 +1100,8 @@
    ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "f51eef08d620",
-   "fecha": "2026-12-13"
+   "huella": "775818305f96",
+   "fecha": "2026-12-14"
   },
   "estomago-7cf0": {
    "id": "estomago-7cf0",
@@ -3216,9 +3218,11 @@
   "vias-5f24": {
    "id": "vias-5f24",
    "plato": "vias",
-   "version": 1,
+   "version": 2,
    "de": "dejo-hueco-entre-cada-riel-5f24",
-   "mejorado_en": [],
+   "mejorado_en": [
+    "dejo-hueco-entre-cada-riel-5f24"
+   ],
    "usado_en": [],
    "titulo_video": "Dejó un hueco entre cada riel, a propósito, del ancho de un dedo.",
    "idioma_video": "es-MX",
@@ -3239,8 +3243,8 @@
    ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "1af0c0bde797",
-   "fecha": "2026-12-13"
+   "huella": "520fa9cfeaa4",
+   "fecha": "2026-12-14"
   },
   "viejo-77b2": {
    "id": "viejo-77b2",
