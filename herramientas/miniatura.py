@@ -10,32 +10,23 @@ ni las copias en 16:9 de un short.
                                                         en <vídeo>/miniatura/<escena>/fotos/mini/t012.40.jpg
     python herramientas/miniatura.py falta <vídeo>      sale con 0 si es un largo sin miniatura (lo usa el panel)
     python herramientas/miniatura.py portada <vídeo>    la portada de un short para TikTok: lee <vídeo>/portada.json y deja
-                                                        renders/portada.jpg (1080x1920) y renders/portada-hoja.jpg (cómo se
+                                                        renders/portada.png (1080x1920) y renders/portada-hoja.jpg (cómo se
                                                         ve en la cuadrícula del perfil y en grande)
     python herramientas/miniatura.py falta-portada <vídeo>   sale con 0 si es un short vertical sin portada (lo usa el panel)
 
 portada.json (lo escribe Claude; la receta, en la skill «La portada de un short»; el dueño, 11-12-2026: en la cuadrícula
-de TikTok los fotogramas sueltos no decían de qué iba cada historia y quien entraba al perfil no seguía):
+de TikTok los fotogramas sueltos no decían de qué iba cada historia y quien entraba al perfil no seguía). La plantilla es
+la misma en todas (el dueño, 14-12-2026): PNG; el protagonista y el que se burla, enteros, del 50 al 80 % de la altura;
+la zona del título (15-40 %) sobre cielo, con un degradado negro de arriba abajo; el título en mayúsculas blanco con
+borde negro, y justo debajo una cinta roja con texto amarillo:
 
-    {"fondo": {"imagen": "miniatura/<escena>/fotos/mini/t031.20.jpg"},   una foto limpia (`foto`), o {"t": 12.4} del máster
-     "encuadre": {"x": 0.5, "y": 0.45, "zoom": 1.2},
-     "texto": "¡UN PUENTE|FLOJO!", "color": "#FFE600"}
+    {"fondo": {"imagen": "miniatura/<escena>/fotos/mini/t019.00.jpg"},   una foto limpia (`foto`), o {"t": 12.4} del máster
+     "encuadre": {"x": 0.5, "y": 0.6, "zoom": 1.0, "a": 0.6},            el punto (x, y) de la foto cae a la altura `a`
+                                                                           de la portada; zoom de 1 a 2.2
+     "texto": "¿UNA VÍA|CON HOYOS?",                                       4 palabras como mucho, 2 líneas («|» corta)
+     "cinta": "PARTE 1"}                                                   opcional; sin ella, «SE BURLARON DE ÉL #<número>»
 
-`texto`: de 2 a 4 palabras, el objeto del chiste dicho como algo absurdo; va arriba, dentro del recorte 3:4 que enseña la
-cuadrícula del perfil (y lejos de abajo, donde TikTok pone sus botones y el texto del vídeo).
-
-miniatura.json (lo escribe Claude; la receta, en la skill «La miniatura de un largo»):
-
-    {"variantes": [
-      {"fondo": {"video": "<nombre, o nada: este>", "t": 12.4},      un fotograma de un máster…
-       "encuadre": {"x": 0.42, "y": 0.40, "zoom": 1.6},               …recortado: el centro (0-1) y cuánto se acerca (1-2.2)
-       "texto": "¡SE HUNDIÓ!", "lado": "derecha", "color": "#FFE600"},
-      {"fondo": {"imagen": "miniatura/<escena>/fotos/mini/t031.20.jpg"}, ...},   o una foto limpia (`foto`): mejor,
-                                                                      porque el máster lleva los subtítulos quemados
-      ...]}
-
-`texto`: 1 a 3 palabras, en dos líneas como mucho (con «|» se elige el corte); la última línea va en `color`, la primera en
-blanco. `lado`: izquierda, derecha o arriba (nunca abajo a la derecha: ahí YouTube pone la duración).
+Zonas seguras: nada en el 15 % de arriba, el 20 % de abajo ni el 15 % de la derecha.
 """
 from __future__ import annotations
 
@@ -167,9 +158,14 @@ def _hoja(v: Path, hechas: list[Path]) -> Path:
     return destino
 
 
-def foto(nombre: str, tiempos: str, de: str | None = None, carpeta: str = "miniatura") -> list[Path]:
+def foto(nombre: str, tiempos: str, de: str | None = None, carpeta: str = "miniatura", abre: float = 1.0,
+         baja: float = 0.0, lado: float = 0.0) -> list[Path]:
     """Fotos de la escena sin subtítulos: una copia de la escena con `subtitulos: false`, pintada con fotos.py.
-    (`carpeta`: dónde va la copia dentro del vídeo; recopilar.py usa «fondos» para los de sus intermedios.)"""
+    (`carpeta`: dónde va la copia dentro del vídeo; recopilar.py usa «fondos» para los de sus intermedios.)
+    Para la portada, la cámara del plano se puede retocar en la copia, y la foto sale nativa del 3D (nada pegado):
+    `abre` multiplica su campo de visión (1.4: se ve más y los personajes caben enteros), `baja` la inclina hacia arriba
+    (de 0 a 0.3: lo de la foto baja esa fracción de la altura y arriba entra cielo) y `lado` la gira (de -0.3 a 0.3: lo de
+    la foto se mueve esa fracción del ancho a la derecha si es positivo)."""
     import re
     import shutil
     v = VIDEOS / nombre
@@ -188,6 +184,17 @@ def foto(nombre: str, tiempos: str, de: str | None = None, carpeta: str = "minia
     if not n:
         raise Falla("no encuentro dónde quitar los subtítulos en historia.js")
     h.write_text(t2, encoding="utf-8")
+    if abre != 1.0 or baja or lado:
+        m = copia / "motor" / "src" / "motor.js"
+        orig = "aplicarCamara(cam, pose, t, pl.sacudidas, this.fps);"
+        mt = m.read_text(encoding="utf-8") if m.is_file() else ""
+        if orig not in mt:
+            raise Falla("el motor de esta escena no deja retocar la cámara (falta aplicarCamara en motor/src/motor.js)")
+        # tras colocar la cámara: abrir el campo y girarla en su propio eje (lo de la foto baja / se mueve de lado)
+        mt = mt.replace(orig, f"pose.fov = Math.min(110, pose.fov * {abre}); " + orig
+                        + f" {{ const fv = pose.fov * Math.PI / 180, fh = 2 * Math.atan(Math.tan(fv / 2) * aspecto);"
+                        f" cam.rotateX({baja} * fv); cam.rotateY({-lado} * fh); cam.updateMatrixWorld(true); }}", 1)
+        m.write_text(mt, encoding="utf-8")
     r = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "fotos.py"), str(copia), "--at", tiempos, "--entero",
                         "--nombre", "mini"], capture_output=True, text=True)
     hechas = sorted((copia / "fotos" / "mini").glob("t*.jpg"))
@@ -229,38 +236,264 @@ def es_short(e: dict) -> bool:
 
 
 def tiene_portada(v: Path) -> bool:
-    return (v / "renders" / "portada.jpg").is_file()
+    return (v / "renders" / "portada.png").is_file()
+
+
+def _numero(nombre: str) -> int | None:
+    """El número del vídeo en publicar/ (numeros.json): el suyo, el de su original si es una versión, o el siguiente que
+    se va a dar (la portada se hace en la puerta 8, antes de numerar)."""
+    try:
+        d = json.loads((RAIZ / "numeros.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    vs = d.get("videos") or {}
+    if nombre in vs:
+        return int(vs[nombre])
+    de = _encargo(VIDEOS / nombre).get("version_de")
+    if de and de in vs:
+        return int(vs[de])
+    return int(d.get("siguiente") or 1)
+
+
+def _cinta(v: Path, var: dict) -> str:
+    """El texto de la cinta roja: el de portada.json; «PARTE N» si el vídeo es una parte de una serie (`parte` en el
+    encargo o en portada.json); si no, la serie de la fábrica con el número del vídeo."""
+    if str(var.get("cinta") or "").strip():
+        return _nfc(" ".join(str(var["cinta"]).upper().split()))
+    e = _encargo(v)
+    en = (e.get("idioma") or "es").startswith("en")
+    parte = var.get("parte") or e.get("parte")
+    if parte:
+        return f"PART {parte}" if en else f"PARTE {parte}"
+    n = _numero(v.name)
+    serie = "THEY LAUGHED AT HIM" if en else "SE BURLARON DE ÉL"
+    return f"{serie} #{n}" if n else serie
+
+
+# --- la letra de las portadas: Lilita One (Google Fonts, OFL; herramientas/fuentes/). Sus medidas se leen del propio
+# fichero (cmap, hmtx, OS/2) para saber cuánto ocupa cada línea y que tiene todas las letras del español.
+FUENTE_PORTADA = RAIZ / "herramientas" / "fuentes" / "LilitaOne-Regular.ttf"
+ESPANOL = "ÁÉÍÓÚÜÑ¿¡ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#?!.,"
+_MET: dict = {}
+
+
+def _nfc(t: str) -> str:
+    """Las tildes, siempre compuestas (NFC): «Ó» es una letra y no una O seguida de un acento suelto, que con algunas
+    letras se dibuja sobre la letra de al lado."""
+    import unicodedata
+    return unicodedata.normalize("NFC", t)
+
+
+def _metricas(ttf: Path = FUENTE_PORTADA) -> dict:
+    """{'upem', 'cap', 'asc', 'avance': {código: ancho}} leídos de la fuente (formato TrueType, cmap 4 o 12)."""
+    if ttf in _MET:
+        return _MET[ttf]
+    import struct
+    b = ttf.read_bytes()
+    n = struct.unpack(">H", b[4:6])[0]
+    tablas = {b[12 + 16 * k:16 + 16 * k].decode("latin-1"): struct.unpack(">II", b[20 + 16 * k:28 + 16 * k]) for k in range(n)}
+    o = tablas["head"][0]
+    upem = struct.unpack(">H", b[o + 18:o + 20])[0]
+    o = tablas["hhea"][0]
+    asc = struct.unpack(">h", b[o + 4:o + 6])[0]
+    nhm = struct.unpack(">H", b[o + 34:o + 36])[0]
+    o = tablas["hmtx"][0]
+    anchos = [struct.unpack(">H", b[o + 4 * k:o + 4 * k + 2])[0] for k in range(nhm)]
+    o, _ = tablas["OS/2"]
+    ver = struct.unpack(">H", b[o:o + 2])[0]
+    cap = struct.unpack(">h", b[o + 88:o + 90])[0] if ver >= 2 else int(0.7 * upem)
+    mapa: dict[int, int] = {}
+    o = tablas["cmap"][0]
+    for k in range(struct.unpack(">H", b[o + 2:o + 4])[0]):
+        _, _, off = struct.unpack(">HHI", b[o + 4 + 8 * k:o + 12 + 8 * k])
+        st = o + off
+        fmt = struct.unpack(">H", b[st:st + 2])[0]
+        if fmt == 4:
+            seg = struct.unpack(">H", b[st + 6:st + 8])[0] // 2
+            fin = struct.unpack(f">{seg}H", b[st + 14:st + 14 + 2 * seg])
+            ini = struct.unpack(f">{seg}H", b[st + 16 + 2 * seg:st + 16 + 4 * seg])
+            delta = struct.unpack(f">{seg}h", b[st + 16 + 4 * seg:st + 16 + 6 * seg])
+            ro = st + 16 + 6 * seg
+            rang = struct.unpack(f">{seg}H", b[ro:ro + 2 * seg])
+            for q in range(seg):
+                for c in range(ini[q], fin[q] + 1):
+                    if c == 0xFFFF:
+                        continue
+                    if rang[q] == 0:
+                        g = (c + delta[q]) & 0xFFFF
+                    else:
+                        a = ro + 2 * q + rang[q] + 2 * (c - ini[q])
+                        g = struct.unpack(">H", b[a:a + 2])[0]
+                        g = (g + delta[q]) & 0xFFFF if g else 0
+                    if g:
+                        mapa.setdefault(c, g)
+        elif fmt == 12:
+            ng = struct.unpack(">I", b[st + 12:st + 16])[0]
+            for q in range(ng):
+                c0, c1, g0 = struct.unpack(">III", b[st + 16 + 12 * q:st + 28 + 12 * q])
+                for c in range(c0, c1 + 1):
+                    mapa.setdefault(c, g0 + c - c0)
+    avance = {c: anchos[min(g, nhm - 1)] for c, g in mapa.items()}
+    _MET[ttf] = {"upem": upem, "cap": cap, "asc": asc, "avance": avance}
+    return _MET[ttf]
+
+
+def _comprueba_letras(t: str) -> None:
+    """Que la fuente tenga cada letra del texto (y las del español): si falta una, saldría un cuadro o nada."""
+    m = _metricas()["avance"]
+    faltan = sorted({c for c in t + ESPANOL if c != " " and ord(c) not in m})
+    if faltan:
+        raise Falla(f"la fuente {FUENTE_PORTADA.name} no tiene: {' '.join(faltan)}")
+
+
+def _ancho(t: str, z: float) -> float:
+    m = _metricas()
+    return sum(m["avance"].get(ord(c), m["upem"] // 2) for c in t) * z / m["upem"]
+
+
+def elige_frame(nombre: str, cuantos: int = 3) -> list[tuple[float, float]]:
+    """Los mejores segundos del máster para la portada, sin pintar nada (gratis): entre el 20 y el 85 % de la duración,
+    a 8 fotogramas por segundo y en pequeño. Cada uno puntúa por
+      - nitidez: la varianza del laplaciano (sin la franja de los subtítulos quemados, del 58 al 76 % de la altura);
+      - quietud: lo poco que cambia con el siguiente (un corte, una transición o un barrido de cámara cambian mucho);
+      - la zona del título lisa: pocos bordes entre el 12 y el 45 % de la altura (cielo o fondo liso, y ninguna cabeza).
+    Devuelve [(segundo, puntos)], de mejor a peor, separados al menos 2 s."""
+    m = _master(nombre)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(m)],
+                       capture_output=True, text=True)
+    dur = float(r.stdout.strip() or 0)
+    if dur <= 0:
+        raise Falla("no sé cuánto dura el máster")
+    w, h, fps = 90, 160, 8
+    a, b = 0.2 * dur, 0.85 * dur
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", str(m), "-vf",
+                        f"fps={fps},scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    datos = r.stdout
+    n = len(datos) // (w * h)
+    if n < 3:
+        raise Falla("no pude leer fotogramas del máster")
+    fr = [datos[k * w * h:(k + 1) * w * h] for k in range(n)]
+    sub0, sub1 = int(0.58 * h), int(0.76 * h)
+    tit0, tit1 = int(0.12 * h), int(0.45 * h)
+
+    def lap(f: bytes, y0: int, y1: int, saltar=(0, 0)) -> tuple[float, float]:
+        vals = []
+        for y in range(max(1, y0), min(h - 1, y1)):
+            if saltar[0] <= y < saltar[1]:
+                continue
+            o = y * w
+            for x in range(1, w - 1):
+                vals.append(f[o + x - w] + f[o + x + w] + f[o + x - 1] + f[o + x + 1] - 4 * f[o + x])
+        med = sum(vals) / len(vals)
+        return sum((v - med) ** 2 for v in vals) / len(vals), sum(abs(v) for v in vals) / len(vals)
+
+    filas = []
+    for k in range(n - 1):
+        nit, _ = lap(fr[k], 0, h, (sub0, sub1))
+        _, bordes = lap(fr[k], tit0, tit1)
+        mov = sum(abs(p - q) for p, q in zip(fr[k][::7], fr[k + 1][::7])) / len(fr[k][::7])
+        filas.append((a + k / fps, nit, mov, bordes))
+
+    def z(xs):
+        med = sum(xs) / len(xs)
+        sd = (sum((x - med) ** 2 for x in xs) / len(xs)) ** 0.5 or 1
+        return [(x - med) / sd for x in xs]
+
+    import math
+    zn = z([math.log1p(f[1]) for f in filas])
+    zm = z([math.log1p(f[2]) for f in filas])
+    zb = z([math.log1p(f[3]) for f in filas])
+    pts = sorted(((filas[k][0], zn[k] - 1.2 * zm[k] - 1.0 * zb[k]) for k in range(len(filas))), key=lambda x: -x[1])
+    elegidos: list[tuple[float, float]] = []
+    for t, p in pts:
+        if all(abs(t - u) >= 2 for u, _ in elegidos):
+            elegidos.append((round(t, 2), round(p, 2)))
+        if len(elegidos) >= cuantos:
+            break
+    return elegidos
 
 
 def _compone_portada(v: Path, var: dict, destino: Path, tmp: Path) -> None:
+    """La plantilla de todas las portadas (el dueño, 14-12-2026), siempre igual: el fotograma llena los 1080x1920
+    (recortado para cubrir, como object-fit: cover; nunca encogido ni con nada borroso detrás); un degradado negro suave
+    detrás del título; el título en Lilita One, mayúsculas, blanco con borde negro grueso y sombra negra abajo, 2 líneas
+    como mucho, con el tamaño que quepa en el 80 % del ancho, centrado en la zona del 15 al 40 % de la altura; justo
+    debajo, la cinta roja con texto amarillo. El texto lo pone este código. Zonas seguras: nada en el 15 % de arriba, el
+    20 % de abajo ni el 15 % de la derecha (el texto se centra en el 5-85 % del ancho)."""
     fondo = tmp / "fondo.png"
     _fondo(v, var, fondo)
     enc = var.get("encuadre") or {}
+    # zoom de 1 a 2.2 acerca; para alejar o bajar a los personajes no se rellena nada: se rehace la foto con la cámara
+    # más abierta (`foto --abre --baja`), nativa del 3D. (x, y): el punto de la foto que va a la altura `a` de la portada
     z = min(2.2, max(1.0, float(enc.get("zoom", 1.0))))
     cx, cy = float(enc.get("x", 0.5)), float(enc.get("y", 0.5))
-    filtros = [f"scale={PW*2}:{PH*2}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={PW*2}:{PH*2}",
-               f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):min(max(ih*{cy}-ih/{z}/2\\,0)\\,ih-ih/{z})",
-               f"scale={PW}:{PH}:flags=lanczos",
-               "eq=contrast=1.1:saturation=1.3:brightness=0.01", "unsharp=5:5:0.8",
-               # una sombra arriba para que el título se lea sobre cualquier cielo
-               f"drawbox=x=0:y={CUADRICULA[0]}:w=iw:h=520:color=black@0.28:t=fill"]
-    texto = " ".join(str(var.get("texto") or "").split())
+    a = float(enc.get("a", 0.5))
+    texto = _nfc(" ".join(str(var.get("texto") or "").split()))
     if not texto:
-        raise Falla("portada.json no trae texto (de 2 a 4 palabras)")
-    lineas = _lineas(texto)
-    color = str(var.get("color") or "#FFE600").lstrip("#")
-    larga = max(len(x) for x in lineas)
-    z_txt = int(min(230 if len(lineas) == 1 else 200, 0.9 * PW / (max(larga, 3) * 0.64)))
-    y0 = CUADRICULA[0] + 70
+        raise Falla("portada.json no trae texto (el título, 4 palabras como mucho)")
+    if len(texto.replace("|", " ").split()) > 4:
+        raise Falla(f"«{texto}»: el título lleva 4 palabras como mucho")
+    t = texto.upper()
+    lineas = [x.strip() for x in t.split("|") if x.strip()][:2] if "|" in t else _lineas_libres(t)
+    cinta = _cinta(v, var)
+    _comprueba_letras("".join(lineas) + cinta)
+    met = _metricas()
+    cap = met["cap"] / met["upem"]                     # alto de una mayúscula, en tamaños de letra
+    ancho = 0.8 * PW                                   # del 5 al 85 % del ancho
+    centro_x = 0.45 * PW
+    # el tamaño: el mayor que deja la línea más larga (con su borde) en el 80 % del ancho, sin pasar de 175
+    z_txt = 175.0
+    while z_txt > 60 and max(_ancho(l, z_txt) for l in lineas) + 2 * 0.1 * z_txt > ancho:
+        z_txt -= 2
+    borde = max(10, int(z_txt * 0.1))
+    paso = z_txt * 1.3                                  # de una línea base a la siguiente: sitio para tildes y bordes
+    alto_tit = cap * z_txt * 1.25 + (len(lineas) - 1) * paso   # de lo alto de las tildes a la última línea base
+    z_cin = 60.0
+    while z_cin > 30 and _ancho(cinta, z_cin) + 2 * 30 > ancho:
+        z_cin -= 1
+    pad_x, pad_y = int(z_cin * 0.45), int(z_cin * 0.36)
+    alto_cin = int(cap * z_cin + 2 * pad_y)
+    total = alto_tit + borde + 22 + alto_cin
+    y0 = int(0.275 * PH - total / 2)                  # el bloque entero, centrado en la zona del 15 al 40 %
+    base1 = y0 + cap * z_txt * 1.25                    # la línea base de la primera línea
+    y_cin = int(base1 + (len(lineas) - 1) * paso + borde + 22)
+    w_cin = int(_ancho(cinta, z_cin) + 2 * pad_x)
+    fw, fh = int(PW * z) // 2 * 2, int(PH * z) // 2 * 2
+    ox, oy = int(0.5 * PW - cx * fw), int(a * PH - cy * fh)
+    ox, oy = min(0, max(PW - fw, ox)), min(0, max(PH - fh, oy))     # un recorte que no se sale de la foto
+    fil = [f"[0:v]scale={PW}:{PH}:force_original_aspect_ratio=increase:flags=lanczos,crop={PW}:{PH},"
+           f"eq=contrast=1.08:saturation=1.22:brightness=-0.01,unsharp=5:5:0.6,"
+           f"scale={fw}:{fh}:flags=lanczos,crop={PW}:{PH}:{-ox}:{-oy}[f]",
+           # el degradado negro: oscuro arriba, nada hacia la mitad (detrás del título y la cinta)
+           f"color=black:s={PW}x{int(0.5 * PH)},format=rgba,geq=r=0:g=0:b=0:a='190*pow(1-Y/H\\,1.4)'[deg]",
+           "[f][deg]overlay=0:0[g]"]
+    fl = _esc(str(FUENTE_PORTADA))
+    dib = []
     for i, l in enumerate(lineas):
-        fc = color if i == len(lineas) - 1 else "FFFFFF"
-        filtros.append(f"drawtext=fontfile='{_esc(str(FUENTE))}':text='{_esc(l)}':fontsize={z_txt}:fontcolor=0x{fc}"
-                       f":borderw={max(8, z_txt // 12)}:bordercolor=black:shadowx=0:shadowy={max(5, z_txt // 20)}"
-                       f":shadowcolor=black@0.6:x=(w-text_w)/2:y={int(y0 + i * z_txt * 1.04)}")
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fondo), "-vf", ",".join(filtros), "-frames:v", "1",
-                        "-q:v", "2", str(destino)], capture_output=True, text=True)
+        base = base1 + i * paso
+        # y en drawtext: lo alto de la caja de la fuente; con la línea base fija, las tildes no mueven nada
+        dib.append(f"drawtext=fontfile='{fl}':text='{_esc(l)}':fontsize={z_txt:.0f}:fontcolor=white"
+                   f":borderw={borde}:bordercolor=black:shadowx=0:shadowy={max(7, int(z_txt * 0.07))}"
+                   f":shadowcolor=black@0.85:x={centro_x:.0f}-text_w/2:y={base:.0f}-ascent")
+    dib.append(f"drawbox=x={int(centro_x - w_cin / 2)}:y={y_cin}:w={w_cin}:h={alto_cin}:color=0xE3161B@1:t=fill")
+    dib.append(f"drawtext=fontfile='{fl}':text='{_esc(cinta)}':fontsize={z_cin:.0f}:fontcolor=0xFFE600"
+               f":x={centro_x:.0f}-text_w/2:y={y_cin + pad_y + cap * z_cin:.0f}-ascent")
+    fil.append("[g]" + ",".join(dib) + "[o]")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fondo), "-filter_complex", ";".join(fil), "-map", "[o]",
+                        "-frames:v", "1", str(destino)], capture_output=True, text=True)
     if r.returncode != 0 or not destino.is_file():
         raise Falla("no se pudo componer la portada: " + (r.stderr or "")[-300:])
+    print(f"  el texto ocupa del {y0 / PH:.0%} al {(y_cin + alto_cin) / PH:.0%} de la altura (la zona del título: 15-40 %):"
+          " ninguna cabeza ahí")
+
+
+def _lineas_libres(t: str) -> list[str]:
+    """Un título de hasta 5 palabras en una línea si es corto, o en dos lo más parejas posible."""
+    p = t.split(" ")
+    if len(t) <= 12 or len(p) == 1:
+        return [t]
+    mejor = min(range(1, len(p)), key=lambda i: abs(len(" ".join(p[:i])) - len(" ".join(p[i:]))))
+    return [" ".join(p[:mejor]), " ".join(p[mejor:])]
 
 
 def _hoja_portada(v: Path, portada: Path) -> Path:
@@ -283,8 +516,16 @@ def portada(nombre: str) -> Path:
     if not f.is_file():
         raise Falla(f"falta {f.relative_to(RAIZ)} (la receta, en la skill: «La portada de un short»)")
     var = json.loads(f.read_text(encoding="utf-8"))
+    if not var.get("fondo"):                        # sin fondo: el mejor segundo del máster, pintado limpio
+        t = elige_frame(nombre, 1)[0][0]
+        c = var.get("camara") or {}
+        hecha = foto(nombre, f"{t:.2f}", abre=float(c.get("abre", 1)), baja=float(c.get("baja", 0)),
+                     lado=float(c.get("lado", 0)))[0]
+        var["fondo"] = {"imagen": str(hecha.relative_to(v))}
+        print(f"  el fotograma: el segundo {t:.2f} (nitidez, quietud y la zona del título lisa)")
     (v / "renders").mkdir(exist_ok=True)
-    d = v / "renders" / "portada.jpg"
+    d = v / "renders" / "portada.png"
+    (v / "renders" / "portada.jpg").unlink(missing_ok=True)   # la de la plantilla anterior
     with tempfile.TemporaryDirectory() as t:
         _compone_portada(v, var, d, Path(t))
     _hoja_portada(v, d)
@@ -292,7 +533,7 @@ def portada(nombre: str) -> Path:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) < 2 or argv[0] not in ("montar", "falta", "foto", "portada", "falta-portada"):
+    if len(argv) < 2 or argv[0] not in ("montar", "falta", "foto", "portada", "falta-portada", "elige"):
         print(__doc__)
         return 2
     v = VIDEOS / argv[1]
@@ -300,6 +541,14 @@ def main(argv: list[str]) -> int:
         return 0 if es_largo(_encargo(v)) and not tiene(v) else 1
     if argv[0] == "falta-portada":
         return 0 if es_short(_encargo(v)) and not tiene_portada(v) else 1
+    if argv[0] == "elige":
+        try:
+            for t, p in elige_frame(argv[1], 5):
+                print(f"  {t:6.2f} s   {p:+.2f}")
+        except Falla as e:
+            print(f"✗ {e}")
+            return 1
+        return 0
     if argv[0] == "portada":
         try:
             d = portada(argv[1])
@@ -310,12 +559,14 @@ def main(argv: list[str]) -> int:
         print(f"  mírala en la cuadrícula: {(v / 'renders' / 'portada-hoja.jpg').relative_to(RAIZ)}")
         return 0
     if argv[0] == "foto":
-        a = {k: argv[i + 1] for i, k in enumerate(argv) if k in ("--at", "--de") and i + 1 < len(argv)}
+        a = {k: argv[i + 1] for i, k in enumerate(argv) if k in ("--at", "--de", "--abre", "--baja", "--lado")
+             and i + 1 < len(argv)}
         if "--at" not in a:
             print("falta --at 12.4,31")
             return 2
         try:
-            for x in foto(argv[1], a["--at"], a.get("--de")):
+            for x in foto(argv[1], a["--at"], a.get("--de"), abre=float(a.get("--abre", 1)),
+                          baja=float(a.get("--baja", 0)), lado=float(a.get("--lado", 0))):
                 print(f"✓ {x.relative_to(v)}")
         except Falla as e:
             print(f"✗ {e}")

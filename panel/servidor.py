@@ -375,6 +375,9 @@ class Panel(BaseHTTPRequestHandler):
             return self.fichero(v / "renders" / f"miniatura-{m.group(1).upper()}.jpg", "image/jpeg",
                                 f"{n}-miniatura-{m.group(1).upper()}.jpg" if descargar else None)
         if tipo == "portada":                                       # la portada de un short, para TikTok
+            png = v / "renders" / "portada.png"                    # la plantilla de 14-12-2026; antes, .jpg
+            if png.is_file():
+                return self.fichero(png, "image/png", f"{n}-portada.png" if descargar else None)
             return self.fichero(v / "renders" / "portada.jpg", "image/jpeg", f"{n}-portada.jpg" if descargar else None)
         return self.error("no existe", 404)
 

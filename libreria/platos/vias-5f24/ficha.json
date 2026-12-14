@@ -1,0 +1,29 @@
+{
+ "id": "vias-5f24",
+ "plato": "vias",
+ "version": 1,
+ "de": "dejo-hueco-entre-cada-riel-5f24",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Dejó un hueco entre cada riel, a propósito, del ancho de un dedo.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «vias»: las afueras del pueblo, dos vías de prueba paralelas a lo largo de Z sobre un prado.\nMaestro a la izquierda (vía lisa, doblable), aprendiz a la derecha (vía con huecos), el pueblo riéndose a la derecha.",
+ "objetos": [
+  {
+   "nombre": "tren",
+   "desc": "Locomotora de vapor (unos 5,5 m; ancho 1,8) con el morro hacia +Z: caldera, chimenea, cabina, faro que emite y quitapiedras rojo. `vagon: true` añade un vagón de pasajeros detrás (−Z). `sobre`: altura de la cabeza del riel (0,38 para la pieza «via»). partes.rueda0..N giran en X. El origen es el centro de la locomotora, a ras de riel."
+  },
+  {
+   "nombre": "via",
+   "desc": "Vía de tren a lo largo de Z (centrada; largo m), balasto, durmientes y dos rieles. hueco: separación entre riel y riel (m) cada `riel` m, con bridas; 0 = soldada lisa. `doblable: true` la hace en rodajas (partes s0..sN) para doblaVia(). placa: z de una placa dorada atornillada al riel derecho (parte «placa»). La cabeza del riel queda a y = 0,38."
+  }
+ ],
+ "piezas": [
+  "tren.js",
+  "via.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "3a894e72ccb1",
+ "huella": "1af0c0bde797",
+ "fecha": "2026-12-13"
+}

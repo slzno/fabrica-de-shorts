@@ -360,7 +360,7 @@ python herramientas/manos.py limpiar                 # ninguna máquina se queda
 ```
 
 Mira las hojas del máster una última vez. En un short vertical, haz también **la portada de TikTok** (la sección «La
-portada de un short»: `V/portada.json` y `python herramientas/miniatura.py portada V`). Completa `V/renders/descripcion.txt` (después de la última `mezcla.py`, que lo
+portada de un short»: `V/portada.json` y `python herramientas/miniatura.py portada V`, que deja `renders/portada.png`). Completa `V/renders/descripcion.txt` (después de la última `mezcla.py`, que lo
 reescribe con los créditos), todo en el idioma del vídeo, con este orden y estos encabezados tal cual:
 
 ```
@@ -494,17 +494,37 @@ En TikTok, quien entra al perfil decide si seguir mirando la cuadrícula. Con fo
 no sabe de qué va cada historia y se va (el dueño, 11-12-2026). Cada short lleva una **portada de 1080×1920 con un título
 grande**, que se sube en TikTok con «Editar portada».
 
-1. **El fondo, una foto limpia** (el máster lleva los subtítulos quemados): `python herramientas/miniatura.py foto <nombre>
-   --at <s>`. El momento en que **se ve la cosa absurda** entera (el puente colgando, la llave goteando, el muro café),
-   mejor con el raro al lado; no el desastre final, que es el giro y no se regala.
-2. **`V/portada.json`** (la forma, en `herramientas/miniatura.py`): **de 2 a 4 palabras** que digan la cosa absurda como
-   un escándalo («¡UN PUENTE FLOJO!», «LA LLAVE QUE GOTEA», «¿MURO DE CHOCOLATE?»), en el idioma del vídeo; con «|» se
-   elige el corte, y la última línea va en `color` (amarillo `#FFE600`, rojo `#FF3B3B` o verde `#7CFF4F`). El título va
-   arriba, solo: que el objeto quede en el centro (`encuadre` con `y` de 0.45 a 0.6 y `zoom` de 1 a 1.5).
-3. `python herramientas/miniatura.py portada <nombre>` y **mira `renders/portada-hoja.jpg`**: a la izquierda, cómo sale
-   en la cuadrícula del perfil (el recorte 3:4, pequeño); a la derecha, entera. Si en la pequeña no se lee el título o no
-   se entiende la cosa, cambia el texto o el encuadre y vuelve a montar.
-4. `publicar.py` la deja en `publicar/` con su número e idioma (`001 - portada (ES).jpg`), y el panel la enseña para
+**Todas con la misma plantilla** (el dueño, 14-12-2026): misma letra, mismos colores y mismo sitio. **El texto lo pone
+`miniatura.py`, con código**: tú eliges el fotograma, el encuadre y el título.
+
+1. **El fotograma**: `python herramientas/miniatura.py elige <nombre>` propone los 5 mejores segundos del máster entre el
+   20 y el 85 % (nítidos por la varianza del laplaciano, sin corte ni barrido, y con la zona del título lisa), gratis y
+   sin pintar nada. No sabe dónde están los personajes: mira esos segundos y las hojas (`renders/hojas/`) y quédate con
+   uno donde se vean
+   **juntos el protagonista y el que se burla de él**, los dos enteros y con la cara clara; **el que se burla, riéndose o
+   señalando**. Mejor con **cielo o fondo liso arriba**. Sin desenfoque de movimiento ni transición. Saca su foto limpia,
+   sin subtítulos (el máster los lleva quemados): `python herramientas/miniatura.py foto <nombre> --at <s>[,<s2>]`, y
+   **mírala**: puede salir con otro encuadre que el del máster.
+2. **El encuadre, con la cámara y no pegando** (el dueño, 14-12-2026: alejar la foto y rellenar alrededor con ella misma
+   desenfocada se ve pegado, no nativo; la plantilla ya no lo hace). Los dos personajes van **del 50 al 80 % de la
+   altura**, sin que nadie quede cortado, y arriba entra cielo de verdad: rehaz la foto con la cámara del plano retocada,
+   `python herramientas/miniatura.py foto <nombre> --at <s> --abre <1 a 1.4> --baja <0 a 0.3> [--lado <-0.3 a 0.3>]`.
+   `--abre` abre el campo de visión (para que quepan enteros; cuanto menos, más grandes se ven en la cuadrícula),
+   `--baja` inclina la cámara hacia arriba (lo de la foto baja esa fracción de la altura) y `--lado` la gira (positivo:
+   lo de la foto va a la derecha). En el riel: `--abre 1.12 --baja 0.2`. **Mira la foto** y ajusta hasta que las cabezas
+   queden hacia el 50 % y los pies hacia el 80 %. Apúntalo en `portada.json` (`"camara": {"t": 19.0, "abre": 1.12, "baja": 0.2}`; sin `fondo`, la portada pinta sola el mejor segundo de `elige` con esa cámara) y deja
+   `encuadre` en `{"x": 0.5, "y": 0.5, "zoom": 1, "a": 0.5}` (el `zoom` de 1 a 2.2 solo acerca).
+   La zona del título (del 15 al 40 %) queda sobre el cielo, y la plantilla la oscurece con un degradado negro de arriba
+   abajo.
+3. **El título** (`texto`): **4 palabras como mucho**, 2 líneas como mucho (con «|» eliges el corte), que diga la cosa
+   absurda («¿UNA VÍA|CON HOYOS?», «¡UN PUENTE|FLOJO!»), en el idioma del vídeo. **Revisa la ortografía y las tildes**
+   (¿VÍA?, ¿AÉREO?, ¿ÉL?) y los signos de apertura (¿ ¡) antes de montar. La cinta roja con «SE BURLARON DE ÉL
+   #<número>» (en inglés, «THEY LAUGHED AT HIM #<número>») la pone sola, con el número del vídeo en `publicar/`.
+4. `python herramientas/miniatura.py portada <nombre>` (deja `renders/portada.png` y dice entre qué alturas va el texto)
+   y **mira `renders/portada-hoja.jpg`**: a la izquierda, cómo sale en la cuadrícula del perfil (el recorte 3:4,
+   pequeño); a la derecha, entera. **El texto nunca toca una cabeza**; nada importante en el 15 % de arriba, el 20 % de
+   abajo ni el 15 % de la derecha. Si no, cambia el encuadre (o el fotograma) y vuelve a montar.
+5. `publicar.py` la deja en `publicar/` con su número e idioma (`001 - portada (ES).png`), y el panel la enseña para
    descargarla.
 
 ## La miniatura de un largo (horizontales de 3-4 minutos y recopilaciones; los shorts y sus copias en 16:9, no)

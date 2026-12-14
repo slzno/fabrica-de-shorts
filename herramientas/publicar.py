@@ -162,9 +162,9 @@ def publica(nombre: str) -> str:
         m = v / "renders" / f"miniatura-{x}.jpg"
         if m.is_file():
             shutil.copy2(m, PUBLICAR / f"{serie} - miniatura {x}.jpg")
-    p = v / "renders" / "portada.jpg"                     # la portada de un short, para TikTok (una por idioma)
-    if p.is_file():
-        shutil.copy2(p, PUBLICAR / f"{serie} - portada ({(e.get('idioma') or 'es').split('-')[0].upper()}).jpg")
+    p = next((x for x in (v / "renders" / "portada.png", v / "renders" / "portada.jpg") if x.is_file()), None)
+    if p:                                                 # la portada de un short, para TikTok (una por idioma)
+        shutil.copy2(p, PUBLICAR / f"{serie} - portada ({(e.get('idioma') or 'es').split('-')[0].upper()}){p.suffix}")
     if e.get("tipo") == "recopilacion":
         texto = (v / "renders" / "descripcion.txt").read_text(encoding="utf-8").strip()
         pegar = plataformas.textos(v)

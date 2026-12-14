@@ -31,7 +31,8 @@ TEXTO_MINIATURA = ("Haz la miniatura de este vídeo largo: tres variantes (A, B 
                    "foto`, `miniatura.json`, `herramientas/miniatura.py montar` y mirar `renders/miniaturas-hoja.jpg` hasta que a "
                    "168 px se lea el texto y se entienda la cara. No toques el máster, la voz, el sonido ni la descripción.")
 TEXTO_PORTADA = ("Haz la portada de este short para TikTok con la sección «La portada de un short» de la skill short-animado: "
-                 "una foto limpia con `herramientas/miniatura.py foto`, `portada.json`, `herramientas/miniatura.py portada` y "
+                 "el fotograma con el protagonista y el que se burla, su foto limpia con `herramientas/miniatura.py foto`, `portada.json` "
+                 "(encuadre con los dos del 50 al 80 % y título revisado), `herramientas/miniatura.py portada` y "
                  "mirar `renders/portada-hoja.jpg` hasta que en la cuadrícula se lea el título y se entienda la cosa absurda. "
                  "No toques el máster, la voz, el sonido ni la descripción.")
 DURACIONES = (58, 62, 65)          # las que se eligen en el panel (fabrica.py duraciones() les pone mínimo y tope)

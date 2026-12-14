@@ -1,4 +1,5 @@
-// Plató «feria»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,
+ v1 (python herramientas/libreria.py ver feria-cd48)
+// Plató «plaza»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,
 // público vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.
 export default {
   luz: { base: 'dia', sol: { az: 55, el: 32 }, grado: { saturacion: 1.12, contraste: 1.08 } },
@@ -11,7 +12,9 @@ export default {
   ],
   marcas: {
     alcalde: [2.5, 0.5, -4.6],      // encima de la tarima
-    tortuga: [0, 0, 3],             // delante, con el público detrás
+    maestro: [-0.9, 0, 3],          // los dos rivales delante, con el público detrás
+    aprendiz: [0.9, 0, 3],
+    salida: [9, 0, 6],              // el camino fuera del pueblo
     cartel: [5.3, 0, -2.8],         // el cartel «1er GRANERO LLENO GANA»
     tarima: [2.5, 0, -4.5],
     publico: [-2.7, 0, -0.3],         // centro de la multitud
@@ -33,7 +36,7 @@ export default {
     ['arbol', { en: [-11.5, 0, 5], alto: 5, semilla: 9 }],
 
     // la fiesta: pancarta, banderines
-    ['pancarta', { id: 'pancarta', en: [0, 0, -9.5], ancho: 8.5, alto: 5.8, texto: 'FERIA DEL VERANO', fondo: '#fff3d1', colorTexto: '#c0392b' }],
+    ['pancarta', { id: 'pancarta', en: [0, 0, -9.5], ancho: 8.5, alto: 5.8, texto: '¡LLEGA EL TREN!', fondo: '#fff3d1', colorTexto: '#c0392b' }],
     ['banderines', { en: [0.5, 6.6, -8], largo: 26, n: 44, caida: 0.8 }],
     ['banderines', { en: [0.5, 5.0, -2.5], largo: 28, n: 46, caida: 1.3 }],
     ['banderines', { en: [0.5, 4.6, 2], largo: 28, n: 46, caida: 1.0 }],
@@ -45,7 +48,7 @@ export default {
     ['cortina', { en: [2.5, 0.5, -5.95], ancho: 5, alto: 3.2, color: '#f2c230', abierta: false }],
     ['jarron', { en: [0.45, 0.5, -5.5], alto: 0.6, color: '#3d7fd9' }],
     ['jarron', { en: [4.55, 0.5, -5.5], alto: 0.6, color: '#3d7fd9' }],
-    ['cartel', { id: 'cartel', en: [5.3, 0, -2.8], gira: -12, tipo: 'poste', texto: '1er GRANERO LLENO GANA', ancho: 2.4, altoCartel: 0.9, alto: 2.9, fondo: '#1f6fd0', colorTexto: '#fff6a8' }],
+    ['cartel', { id: 'cartel', en: [5.3, 0, -2.8], gira: -12, tipo: 'poste', texto: '¡UNA SOLA VÍA!', ancho: 3.2, altoCartel: 1.2, alto: 3.2, fondo: '#1f6fd0', colorTexto: '#fff6a8' }],
 
     // puestos y género a los lados
     ['puesto', { en: [-8.6, 0, -4], gira: 35, genero: 'fruta', color: '#2f8f6a', semilla: 2 }],

@@ -121,6 +121,11 @@ def _version_de(v: Path, e: dict) -> tuple[str, str | None]:
     return corto.upper(), (nombre if (v.parent / nombre / "encargo.json").is_file() else None)
 
 
+def _portada(v: Path) -> Path | None:
+    """La portada de TikTok de un short: portada.png (la plantilla de 14-12-2026) o la .jpg de antes."""
+    return next((p for p in (v / "renders" / "portada.png", v / "renders" / "portada.jpg") if p.is_file()), None)
+
+
 def _es_largo(e: dict) -> bool:
     """Como herramientas/miniatura.py es_largo: una recopilación o un horizontal de 2 minutos o más."""
     if e.get("tipo") == "recopilacion":
@@ -138,7 +143,7 @@ def _accion_vale(a: str, v: Path, e: dict) -> bool:
         return _es_largo(e) and not (v / "renders" / "miniatura-A.jpg").is_file()
     if a == "portada":                       # «Crear portada»: solo en un short vertical que aún no la tiene
         return (not recop and (e.get("formato") or "vertical") == "vertical"
-                and not (v / "renders" / "portada.jpg").is_file())
+                and not _portada(v))
     if a == "version":
         return not recop and not e.get("version_de") and not e.get("horizontal_de") and not _version_de(v, e)[1]
     if a == "horizontal":
@@ -832,8 +837,7 @@ class Estados:
             "formato": e.get("formato") or "vertical", "partes": e.get("partes") or [], "largo": _es_largo(e),
             "miniaturas": [f"/api/videos/{v.name}/archivo/miniatura-{x.lower()}?t={int(mtime(v / 'renders' / f'miniatura-{x}.jpg'))}"
                            for x in "ABC" if (v / "renders" / f"miniatura-{x}.jpg").is_file()],
-            "portada": (f"/api/videos/{v.name}/archivo/portada?t={int(mtime(v / 'renders' / 'portada.jpg'))}"
-                        if (v / "renders" / "portada.jpg").is_file() else None),
+            "portada": (f"/api/videos/{v.name}/archivo/portada?t={int(mtime(_portada(v)))}" if _portada(v) else None),
             "pct": pr["pct"], "eta_min": pr["eta"], "paso": pr["paso"], "paso_txt": pr["paso_txt"], "fase_desc": pr["parte_txt"],
             "pasos": pr["pasos"], "revisa": trabajo.get("modo") == "guion" or estado == "revision", "ocupado": bool(ocupado),
             "ahora": prog["ahora"] if corriendo or estado == "voz" else None, "dice": prog["dice"],

@@ -1072,6 +1072,35 @@
    "huella": "95cd0579adc3",
    "fecha": "2026-12-11"
   },
+  "estacion-5f24": {
+   "id": "estacion-5f24",
+   "plato": "estacion",
+   "version": 1,
+   "de": "dejo-hueco-entre-cada-riel-5f24",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Dejó un hueco entre cada riel, a propósito, del ancho de un dedo.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «estacion»: la estación nueva del pueblo el día de la inauguración, a pleno sol.\nLa vía del maestro a lo largo de Z en x = 0; andén de madera a la derecha (x 1,6..5) con la caseta, el público y el alcalde.\nLa placa dorada va atornillada al riel derecho (x = +0,62) en z = +3, mirando a +X (al andén).",
+   "objetos": [
+    {
+     "nombre": "tren",
+     "desc": "Locomotora de vapor (unos 5,5 m; ancho 1,8) con el morro hacia +Z: caldera, chimenea, cabina, faro que emite y quitapiedras rojo. `vagon: true` añade un vagón de pasajeros detrás (−Z). `sobre`: altura de la cabeza del riel (0,38 para la pieza «via»). partes.rueda0..N giran en X. El origen es el centro de la locomotora, a ras de riel."
+    },
+    {
+     "nombre": "via",
+     "desc": "Vía de tren a lo largo de Z (centrada; largo m), balasto, durmientes y dos rieles. hueco: separación entre riel y riel (m) cada `riel` m, con bridas; 0 = soldada lisa. `doblable: true` la hace en rodajas (partes s0..sN) para doblaVia(). placa: z de una placa dorada atornillada al riel derecho (parte «placa»). La cabeza del riel queda a y = 0,38."
+    }
+   ],
+   "piezas": [
+    "tren.js",
+    "via.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "f51eef08d620",
+   "fecha": "2026-12-13"
+  },
   "estomago-7cf0": {
    "id": "estomago-7cf0",
    "plato": "estomago",
@@ -1176,20 +1205,24 @@
   },
   "feria-cd48": {
    "id": "feria-cd48",
-   "plato": "feria",
-   "version": 1,
+   "plato": "plaza",
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-cd48",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "dejo-hueco-entre-cada-riel-5f24"
+   ],
+   "usado_en": [
+    "dejo-hueco-entre-cada-riel-5f24"
+   ],
    "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «feria»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,\npúblico vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.",
+   "que_es": "Plató «plaza»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,\npúblico vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.",
    "objetos": [],
    "piezas": [],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "4996dd6737c5",
-   "fecha": "2026-12-09"
+   "huella": "ec7be281e820",
+   "fecha": "2026-12-13"
   },
   "fuerte-3aea": {
    "id": "fuerte-3aea",
@@ -3179,6 +3212,35 @@
    "motor": "3a894e72ccb1",
    "huella": "e1f7d55837b7",
    "fecha": "2026-12-09"
+  },
+  "vias-5f24": {
+   "id": "vias-5f24",
+   "plato": "vias",
+   "version": 1,
+   "de": "dejo-hueco-entre-cada-riel-5f24",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Dejó un hueco entre cada riel, a propósito, del ancho de un dedo.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «vias»: las afueras del pueblo, dos vías de prueba paralelas a lo largo de Z sobre un prado.\nMaestro a la izquierda (vía lisa, doblable), aprendiz a la derecha (vía con huecos), el pueblo riéndose a la derecha.",
+   "objetos": [
+    {
+     "nombre": "tren",
+     "desc": "Locomotora de vapor (unos 5,5 m; ancho 1,8) con el morro hacia +Z: caldera, chimenea, cabina, faro que emite y quitapiedras rojo. `vagon: true` añade un vagón de pasajeros detrás (−Z). `sobre`: altura de la cabeza del riel (0,38 para la pieza «via»). partes.rueda0..N giran en X. El origen es el centro de la locomotora, a ras de riel."
+    },
+    {
+     "nombre": "via",
+     "desc": "Vía de tren a lo largo de Z (centrada; largo m), balasto, durmientes y dos rieles. hueco: separación entre riel y riel (m) cada `riel` m, con bridas; 0 = soldada lisa. `doblable: true` la hace en rodajas (partes s0..sN) para doblaVia(). placa: z de una placa dorada atornillada al riel derecho (parte «placa»). La cabeza del riel queda a y = 0,38."
+    }
+   ],
+   "piezas": [
+    "tren.js",
+    "via.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "3a894e72ccb1",
+   "huella": "1af0c0bde797",
+   "fecha": "2026-12-13"
   },
   "viejo-77b2": {
    "id": "viejo-77b2",
