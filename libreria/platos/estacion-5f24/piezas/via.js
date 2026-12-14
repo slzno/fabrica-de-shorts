@@ -58,7 +58,9 @@ registrar('via', {
     }
   }
   if (o.placa != null) {
-    const pl = p.parte('placa', { en: [a2 + 0.07, 0.3, o.placa] });
+    // separada 2 cm del pie del riel (que llega a a2 + 0,10): pegada a él, la cara del cartel caía en el mismo plano que el
+    // extremo del pie y la tarjeta los pintaba a ratos uno y a ratos otro (una franja negra que parpadeaba; el riel, 14-12-2026)
+    const pl = p.parte('placa', { en: [a2 + 0.14, 0.3, o.placa] });
     pl.caja({ tam: [0.04, 0.32, 0.7], en: [0, -0.16, 0], color: '#f2c230', emite: '#5a4000', fuerza: 0.4 });
     pl.cartel({ texto: o.textoPlaca, tam: [0.62, 0.24], fondo: '#f6c32c', colorTexto: '#5a3a00', en: [0.03, 0, 0], gira: [0, 90, 0] });
     for (const z of [-0.3, 0.3]) pl.cilindro({ radio: 0.03, alto: 0.03, gira: [0, 0, 90], centro: true, en: [0.03, 0.1, z], color: '#8a6a10' });

@@ -115,7 +115,9 @@ export function matSombraTarjeta(mapa) {
 export function matLetrero(mapa, { alfa = 0 } = {}) {
   const k = 'letrero|' + mapa.uuid + '|' + alfa;
   if (CACHE.has(k)) return CACHE.get(k);
-  const m = new THREE.MeshBasicMaterial({ map: mapa, side: THREE.FrontSide });
+  // un letrero va pegado a algo (una pared, una placa, un riel): siempre se pinta delante de lo que tenga justo detrás, aunque
+  // esté en su mismo plano (si no, la tarjeta pinta a ratos uno y a ratos otro y la tinta hace una franja negra que parpadea)
+  const m = new THREE.MeshBasicMaterial({ map: mapa, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   if (alfa) { m.alphaTest = alfa; m.alphaToCoverage = true; }
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uLetrero = UNI.uLetrero;
@@ -192,6 +194,9 @@ export function matTinta() {
     const mapa = src && src.alphaTest > 0 ? src.map : null;
     u.tCorte.value = mapa; u.uCorte.value = mapa ? src.alphaTest : 0;
     if (mapa) { mapa.updateMatrix(); u.uvCorte.value.copy(mapa.matrix); }
+    // el mismo empuje de profundidad que su material (los letreros, delante de lo que tienen detrás), también en la tinta
+    m.polygonOffset = !!(src && src.polygonOffset);
+    m.polygonOffsetFactor = src ? src.polygonOffsetFactor : 0; m.polygonOffsetUnits = src ? src.polygonOffsetUnits : 0;
     u.uBase.value = objeto.userData.tintaBase || 0;
     u.uClase.value = objeto.userData.tinta || 1;
     m.uniformsNeedUpdate = true;

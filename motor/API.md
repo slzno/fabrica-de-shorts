@@ -367,6 +367,11 @@ registrar('noria', { mundo: 'comun', desc: 'Noria de feria de 9 m; gira sola.', 
 - **`dia` apaga las lámparas** (`puntuales` 0,22): una antorcha de día apenas tiñe. De noche y en interiores cuentan enteras.
 - **Solo 10 luces puntuales por plató**: en lo pequeño, `luz: false`.
 - **Lo pegado al suelo** (alfombras, caminos, charcos) va 1-2 cm por encima; lo colgado de una pared, 1 cm por delante.
+- **Caras en el mismo plano** (una placa contra el pie de un riel, un marco a ras de la fachada) parpadean en el vídeo:
+  franja negra dentada que cambia en cada fotograma y que en una foto suelta casi no se ve. El motor lo arregla al montar
+  cada plató (`motor/src/revision.js`: de cada pareja, la cara de la pieza pequeña sale 3 mm hacia fuera) y los
+  `cartel` y letreros se pintan siempre delante de lo que tienen detrás. Lo que quede sin arreglar, `--comprobar` no lo
+  deja pasar (pantalla roja con las piezas y dónde). Una pieza que se solape a propósito: `userData.sinRevision = true`.
 - **Un personaje junto a una lámpara o una pantalla no se quema** (tope de luz), pero sí se tiñe: es lo que se busca.
 - **Las tarjetas miran siempre a la cámara**: un `lado` de cámara muy grande no enseña el perfil del personaje.
 - **Sombras**: una caja fija por plano alrededor de lo que encuadra; en un plano muy abierto con detalle lejos, `radioSombra: 60`.

@@ -63,7 +63,13 @@ Si sale roja, lee el mensaje. Repite hasta que, en cada cámara de sus planos:
   Los personajes (los figurantes del banco) destacan del fondo: el fondo no lleva el color del protagonista.
 - **Escala**: los figurantes miden 1,7 m; las puertas, las mesas y las sillas, lo que toca a su lado.
 - La franja del 62 al 78 % de la altura (subtítulos) no tapa lo importante en las cámaras de los planos.
-- Nada flota, nada atraviesa a nada, nada parpadea (lo pegado al suelo, 1-2 cm por encima).
+- Nada flota, nada atraviesa a nada, nada parpadea (lo pegado al suelo, 1-2 cm por encima). **Dos caras nunca en el mismo
+  plano**: lo que va pegado a otra pieza (una placa al riel, un cartel a la pared, una ventana a la fachada) se separa 1-2
+  cm de **todo** lo que tiene detrás, también de los bordes y pies que sobresalen; si coinciden, la tarjeta pinta a ratos
+  una y a ratos otra y sale una franja negra que parpadea, que en una foto suelta no se ve (el riel, 14-12-2026: la placa
+  «1er LUGAR» en el plano del pie del riel). El motor ya separa solo 3 mm las que coinciden (`motor/src/revision.js`) y
+  `--comprobar` no pasa si queda alguna (la pantalla roja dice cuáles y dónde), pero sepáralas tú: que nada dependa del
+  arreglo. Para verlo, `fotos.py --de <s> --a <s+0.3> --fps 10` y mira si cambia.
 
 Tres vueltas como mucho por cámara: si una pieza no acaba de salir, simplifícala hasta que se reconozca.
 

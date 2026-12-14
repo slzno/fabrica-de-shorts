@@ -5,6 +5,7 @@ import '../kit/index.js';
 import { Plato } from './plato.js';
 import { Actor, prepararFicha, evaluarActor } from './reparto.js';
 import { prepararCamara, evaluarCamara, aplicarCamara, PLANOS } from './camara.js';
+import { carasPisadas, arreglaPisadas } from './revision.js';
 import { Tuberia } from './post.js';
 import { Subtitulos } from './subtitulos.js';
 import { Efectos } from './efectos.js';
@@ -99,6 +100,25 @@ class Corto {
       const t1 = performance.now();
       this.platos[nombre] = new Plato(nombre, pd, { calidad: this.calidad });
       this.tiempos['plato:' + nombre] = Math.round(performance.now() - t1);
+    }
+    // la revisión de la geometría: caras en el mismo plano que se pisan (parpadean en el vídeo). En la puerta del motor
+    // (fotos.py --comprobar pone window.__fabricaPuerta) no se deja pasar; en las fotos y el render, solo se avisa.
+    this.pisadas = {};
+    for (const [nombre, pl] of Object.entries(this.platos)) {
+      const t1 = performance.now();
+      const movidas = arreglaPisadas(pl.escena);
+      if (movidas) this.tiempos['separadas:' + nombre] = movidas;
+      const p = carasPisadas(pl.escena);
+      if (p.length) this.pisadas[nombre] = p;
+      this.tiempos['revision:' + nombre] = Math.round(performance.now() - t1);
+    }
+    if (Object.keys(this.pisadas).length) {
+      const lineas = [];
+      for (const [nombre, ps] of Object.entries(this.pisadas)) for (const p of ps)
+        lineas.push(`${nombre}: ${p.a} ↔ ${p.b} (${Math.round(p.area * 1e4)} cm², en ${p.en.join(', ')}; n ${p.n.join(',')}, d ${p.d.join('/')}; movidas ${this.tiempos['separadas:' + nombre] || 0})`);
+      const texto = 'CARAS EN EL MISMO PLANO (parpadean en el vídeo; separa 1-2 cm lo pegado):\n' + lineas.join('\n');
+      console.warn('[motor] ' + texto);
+      if (window.__fabricaPuerta) throw new Error(texto);
     }
     // reparto
     this.reparto = {};

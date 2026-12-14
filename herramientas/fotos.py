@@ -355,8 +355,20 @@ def _recuerdo(proyecto: Path) -> Path:
     return proyecto.parent / "tmp" / ".sintaxis.json"
 
 
+def _modo_puerta(tmp: Path) -> None:
+    """La copia de la escena, en modo puerta: el motor revisa la geometría de cada plató al montarlo y, si hay caras en el
+    mismo plano que se pisan (parpadean en el vídeo), no monta y lo dice en la pantalla roja (motor/src/revision.js)."""
+    i = tmp / "index.html"
+    if i.is_file():
+        t = i.read_text(encoding="utf-8")
+        if "__fabricaPuerta" not in t:
+            t = t.replace('<script type="module"', '<script>window.__fabricaPuerta = 1;</script>\n    <script type="module"', 1)
+            i.write_text(t, encoding="utf-8")
+
+
 def comprobar(proyecto: Path) -> int:
     tmp = _copia(proyecto)
+    _modo_puerta(tmp)
     try:
         malos = _sintaxis(tmp, _recuerdo(proyecto))
         if malos:
@@ -422,7 +434,8 @@ def _puerta_ligera(proyecto: Path, tmp: Path) -> int:
     colores = [_color(c) for c in crudas]
     rojo = (122, 13, 26)                                   # el fondo de «ERROR AL MONTAR EL CORTO» (motor.js)
     if any(c and sum((a - b) ** 2 for a, b in zip(c, rojo)) ** 0.5 < 45 for c in colores):
-        print("✗ la escena NO pasa la puerta: el motor da error al montarla. Pide una foto (`--at 1`) y léelo en la pantalla roja")
+        print("✗ la escena NO pasa la puerta: el motor da error al montarla (también si hay caras en el mismo plano que "
+              "parpadearían). Pide una foto (`--at 1`) y léelo en la pantalla roja")
         return 1
     if all(c and max(c) < 5 for c in colores):
         print("✗ la escena NO pasa la puerta: las tres fotos de prueba salen negras")
