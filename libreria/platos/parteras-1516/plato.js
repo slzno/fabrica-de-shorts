@@ -1,3 +1,6 @@
+ v1 (python herramientas/libreria.py ver parteras-1516)
+// AJUSTADO para ni-quejido: el pabellón de los enfermos (camas en fila), con la pizarra de la cifra, ratas y gato (ocultos en reposo).
+import '../piezas/bichos.js';
 // La sala de las parteras (planos 3, 9 y 14): cálida, amarilla, con flores y sol por la ventana de la derecha.
 // Contrasta con la sala fría de los doctores. Sala 10 × 7 × 3,6; camas contra la pared del fondo; puerta a la izquierda.
 const CAMAS_X = [-3.6, -1.2, 1.2, 3.6];
@@ -12,6 +15,13 @@ const MARCAS = {
   partera1: [-2.4, 0, -1.55],               // entre las camas 1 y 2
   partera2: [0, 0, -1.55],                  // entre las camas 2 y 3
   puerta: [-4.45, 0, 1.8],                  // el joven asomando por la puerta de la izquierda
+  contadedos: [-0.9, 0, 0.6],               // el enfermero, delante de la alfombra
+  director: [1.3, 0, 0.9],                  // el director, a la derecha
+  nino: [-1.2, 0, -1.35],                   // el paciente favorito, junto al banco
+  pizarra: [0, 1.9, -3.45],                 // centro de la pizarra de la pared del fondo
+  pizarra2: [2.6, 1.3, 0.2],                // centro de la pizarra de pie (1 DE CADA 40)
+  rata: [-1.05, 0.55, -2.3],                // sobre la cama 2, junto a la mano de quien duerme
+  gato: [-0.3, 0, -1.2],
 };
 
 const CAMARAS = [
@@ -71,8 +81,11 @@ export default {
     ['jarron', { en: [-4.4, 0, -1.6], alto: 0.6, color: '#e2732f', franja: '#fff3d6' }],
 
     // pared del fondo: reloj, guirnalda y estante
-    ['reloj_pared', { en: [0, 2.55, -3.49], hora: 9.2, anda: false }],
-    ['banderines', { en: [0, 3.25, -3.3], largo: 9.4, n: 17, caida: 0.35, colores: ['#e23b3b', '#f6c32c', '#3d7fd9', '#4faa3c', '#ffffff'] }],
+    ['pizarra', { pie: false, en: [0, 1.35, -3.49], ancho: 1.7, alto: 1.1, texto: '1 DE CADA 8', id: 'pizarra_antes' }],
+    ['pizarra', { pie: true, en: [2.6, 0, 0.2], ancho: 1.6, alto: 1.0, texto: '1 DE CADA 40', id: 'pizarra_despues' }],
+    ['pab_rata', { en: [-1.05, 0.55, -2.3], gira: 20, id: 'rata1' }],
+    ['pab_rata', { en: [1.35, 0.55, -2.0], gira: 160, id: 'rata2' }],
+    ['pab_gato', { en: [-0.3, 0, -1.2], id: 'gato' }],
     ['estante', { en: [4.99, 1.55, -2.5], gira: -90, ancho: 1.3, semilla: 3 }],
     ['cuadro', { en: [-4.99, 1.8, -1.6], gira: 90, ancho: 0.9, alto: 0.7, tipo: 'paisaje', semilla: 4 }],
 
@@ -101,6 +114,9 @@ export default {
     ['maceta', { en: [4.3, 0, 2.6], alto: 1.2, semilla: 6 }],
     ['libros', { en: [3.6, 0.5, -1.0], n: 3 }],
   ],
+  montar(pl) {   // ocultos en reposo: los saca el plano que los usa (alFotograma: piezas.x.visible = true)
+    for (const id of ['pizarra_despues', 'rata1', 'rata2', 'gato']) pl.piezas[id].visible = false;
+  },
   banco: {
     centro: [0, 0, -1.5],
     amplitud: 10,

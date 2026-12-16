@@ -1,3 +1,4 @@
+ v1 (python herramientas/libreria.py ver calle-1516)
 // Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,
 // rótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).
 import '../piezas/calle-hospital.js';
@@ -13,6 +14,9 @@ export default {
     { tipo: 'ciudad', distancia: 120, alto: 28, base: -2, color: '#c79a86', bruma: 0.25, semilla: 8 },
   ],
   marcas: {
+    // ni-quejido: el patio del pabellón. Banco de los enfermos a la izquierda, tendedero de sábanas a la derecha.
+    enfermo1: [-2.6, 0, 1.6], enfermo2: [-1.6, 0, 1.6], nino: [HX - 0.35, 0.9, -3.75], contadedos: [HX + 0.9, 0.9, -3.35],
+    lavadero: [2.6, 0, 2.2], tendedero: [3.2, 0, 0.6],
     madre: [-2.2, 0, 2.5],
     vecina: [-1.0, 0, 2.8],
     escalinata: [HX, 0.9, -3.2],
@@ -24,7 +28,7 @@ export default {
   },
   piezas: [
     // el hospital
-    ['calle_hospital', { en: [HX, 0, HZ], id: 'hospital' }],
+    ['calle_hospital', { en: [HX, 0, HZ], id: 'hospital', rotulo: 'PABELLÓN', fondoRotulo: '#2a8f6f' }],
     ['puerta', { en: [HX, 0.9, HZ - 0.3], ancho: 2.4, alto: 3.4, color: '#7a4a2a', id: 'puerta_hospital' }],
     ['escalera', { en: [HX, 0, -1.5], ancho: 5, peldanos: 5, huella: 0.3, contrahuella: 0.18, color: '#d8cbb0', id: 'escalinata' }],
     ['estandarte', { en: [HX - 5.0, 4.7, HZ + 0.02], color: '#ffffff', color2: '#d62f2f', emblema: 'cruz', ancho: 1.0, alto: 2.2 }],
@@ -44,8 +48,14 @@ export default {
     ['casa', { en: [18.6, 0, -6.0], pisos: 2, ancho: 5.4, color: '#e9b7a8', tejado: '#8a3a2a', semilla: 7 }],
     ['casa', { en: [-21, 0, -5], pisos: 2, ancho: 5, color: '#d6c7ee', tejado: '#9c3d30', semilla: 9, gira: 20 }],
     ['casa', { en: [24.5, 0, -5], pisos: 2, ancho: 5, color: '#bcd3e8', tejado: '#9c3d30', semilla: 11, gira: -20 }],
+    // ni-quejido: el banco de los enfermos, el tendedero con sábanas y la tina de lavar
+    ['banco_madera', { en: [-2.1, 0, 1.25], largo: 2.0, id: 'banco_enfermos' }],
+    ['valla', { en: [3.4, 0, 0.0], largo: 3.6, alto: 0.1, tipo: 'madera', color: '#a9703c' }],
+    ['cortina', { en: [2.5, 0.6, -0.05], ancho: 1.2, alto: 1.4, color: '#f6f3ea', id: 'sabana1' }],
+    ['cortina', { en: [4.2, 0.6, -0.05], ancho: 1.2, alto: 1.4, color: '#eef4ff', id: 'sabana2' }],
+    ['cubo', { en: [2.6, 0, 1.9], alto: 0.45, escala: [2.2, 1, 2.2], color: '#9aa4b2', agua: '#cfe9ff', id: 'tina' }],
     // la calle
-    ['carro', { en: [-6.6, 0, 0.0], carga: 'heno', gira: 15 }],
+    ['carro', { en: [-7.6, 0, -0.6], carga: 'heno', gira: 15 }],
     ['farola', { en: [-4.6, 0, -1.6], alto: 4.4, color: '#2f3340' }],
     ['farola', { en: [6.4, 0, -1.6], alto: 4.4, color: '#2f3340', gira: 180 }],
     ['puesto', { en: [9.2, 0, 0.4], gira: -25, color: '#2a8f6f', genero: 'fruta' }],
@@ -54,7 +64,7 @@ export default {
     ['fardo', { en: [7.6, 0, -2.6], n: 3 }],
     ['saco', { en: [8.3, 0, -2.0], tumbado: true }],
     ['caja', { en: [-9.2, 0, -1.4], tam: 0.8 }],
-    ['cubo', { en: [-3.4, 0, 1.6] }],
+    
     ['charco', { en: [3.4, 0.012, 1.4], ancho: 1.8, fondo: 1.0, color: '#7fb6e6', borde: '#8f8478' }],
     ['charco', { en: [-5.0, 0.012, 3.6], ancho: 1.2, fondo: 0.7, color: '#7fb6e6', borde: '#8f8478' }],
     ['arbol', { en: [-12.4, 0, -2.0], alto: 6, semilla: 3 }],
@@ -63,7 +73,7 @@ export default {
     ['hierba', { en: [-6.2, 0, -4.1], ancho: 0.9 }],
     ['hierba', { en: [10.2, 0, -4.0], ancho: 0.8 }],
     ['roca', { en: [4.8, 0, 3.4], tam: 0.4, semilla: 2 }],
-    ['taburete', { en: [-3.0, 0, 0.6] }],
+    
     // a los pies del pórtico, a los lados de la escalinata
     ['barril', { en: [-1.7, 0, -2.3], alto: 0.85 }],
     ['saco', { en: [-1.1, 0, -1.9], alto: 0.7 }],

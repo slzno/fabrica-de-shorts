@@ -1,14 +1,30 @@
 {
  "id": "sala-d2d2",
- "plato": "sala",
- "version": 1,
+ "plato": "cocina",
+ "version": 2,
  "de": "actua-como-guionista-director-youtube-d2d2",
- "mejorado_en": [],
- "usado_en": [],
+ "mejorado_en": [
+  "ni-quejido-aun-asi-pierden-c53a"
+ ],
+ "usado_en": [
+  "ni-quejido-aun-asi-pierden-c53a"
+ ],
  "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
  "idioma_video": "es-MX",
  "que_es": "Plató «sala»: la sala-cocina grande y moderna del vecino perfecto (9 × 7 × 3,2 m).\nPared del fondo (z = −3,5), de izquierda a derecha: nevera y muebles bajo la ventana grande (con el termómetro por fuera),\nel fregadero, el medidor, los tubos de cobre (con el estallido oculto delante) y el radiador. En el centro, la mesa con\nla copa; a la derecha, el sofá; a la izquierda delante, los invitados de la fiesta.",
  "objetos": [
+  {
+   "nombre": "pab_rata",
+   "desc": "Rata gris de dibujos (0,35 m de hocico a culo, cola aparte), a cuatro patas; mira a +X. partes.cabeza."
+  },
+  {
+   "nombre": "pab_gato",
+   "desc": "Gato naranja sentado (0,5 m de alto), mira a +Z, mueve la cola. partes.cola."
+  },
+  {
+   "nombre": "coc_detector",
+   "desc": "Detector de humo de techo (disco blanco de 0,3 m) DESCONECTADO: tapa colgando de su cable y piloto apagado. Origen = punto del techo; cuelga hacia abajo."
+  },
   {
    "nombre": "sala_cocina",
    "desc": "Muebles bajos de cocina moderna con encimera (largo × 0,6 m, 0,89 de alto); espalda en z = 0. `nevera` añade una nevera alta a la izquierda."
@@ -19,11 +35,12 @@
   }
  ],
  "piezas": [
+  "bichos.js",
   "sala-cocina.js",
   "tuberia.js"
  ],
  "foto": "foto.jpg",
- "motor": "3a894e72ccb1",
- "huella": "502d62aa57a0",
- "fecha": "2026-12-09"
+ "motor": "734c96827e2c",
+ "huella": "adc0768bdb21",
+ "fecha": "2026-12-16"
 }

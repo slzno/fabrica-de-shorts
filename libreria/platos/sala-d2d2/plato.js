@@ -1,9 +1,12 @@
+ v1 (python herramientas/libreria.py ver sala-d2d2)
 // Plató «sala»: la sala-cocina grande y moderna del vecino perfecto (9 × 7 × 3,2 m).
 // Pared del fondo (z = −3,5), de izquierda a derecha: nevera y muebles bajo la ventana grande (con el termómetro por fuera),
 // el fregadero, el medidor, los tubos de cobre (con el estallido oculto delante) y el radiador. En el centro, la mesa con
 // la copa; a la derecha, el sofá; a la izquierda delante, los invitados de la fiesta.
 import '../piezas/tuberia.js';
 import '../piezas/sala-cocina.js';
+import '../piezas/bichos.js';
+// AJUSTADO para ni-quejido: la cocina de noche con la olla en el fuego y el detector de humo desconectado; alguien duerme en el sofá.
 
 const ZP = -3.49;   // lo colgado de la pared del fondo (1 cm por delante)
 
@@ -25,6 +28,7 @@ export default {
   },
   marcas: {
     vecino: [0, 0, 0],
+    olla: [-0.54, 0.91, -3.2], detector: [-0.5, 3.2, -2.3], dormido: [3.6, 0, -0.1],
     vecino_fregadero: [-0.8, 0, -2.3],
     vecino_radiador: [2.0, 0, -2.5],
     inspector: [-1.8, 0, 0.6],
@@ -44,9 +48,6 @@ export default {
 
     // ---- pared del fondo: la cocina
     ['ventana', { en: [-2.4, 1.3, -3.625], ancho: 2.4, alto: 1.5 }],
-    ['tuberia', { tipo: 'termometro', grados: -5, en: [-3.1, 1.9, -3.9], id: 'termo5' }],
-    ['tuberia', { tipo: 'termometro', grados: -15, en: [-3.1, 1.9, -3.91], id: 'termo15' }],
-    ['tuberia', { tipo: 'termometro', grados: -30, en: [-3.1, 1.9, -3.92], id: 'termo30' }],
     ['sala_cocina', { largo: 2.24, nevera: true, en: [-3.36, 0, -3.5] }],
     ['tuberia', { tipo: 'fregadero', flujo: 'nada', en: [-1.6, 0, -3.19], id: 'fregadero_vecino' }],
     ['sala_cocina', { largo: 0.88, en: [-0.54, 0, -3.5] }],
@@ -66,10 +67,12 @@ export default {
     ['lampara', { tipo: 'techo', en: [1.8, 3.2, -1.2], alto: 0.7, color: '#e23b3b', fuerza: 1.4, alcance: 6 }],
     ['lampara', { tipo: 'pie', en: [4.05, 0, -1.75], color: '#2fa866', fuerza: 1.6, alcance: 5 }],
 
+    ['cubo', { en: [-0.54, 0.91, -3.2], alto: 0.3, escala: [1.3, 1, 1.3], color: '#3a3d4a', agua: '#c0392b', id: 'olla' }],
+    ['coc_detector', { en: [-0.5, 3.2, -2.3], id: 'detector' }],
     // ---- centro: la mesa con la copa
     ['alfombra', { en: [0.6, 0.012, -0.4], ancho: 3.4, largo: 2.8, color: '#d6455a', borde: '#f6c32c', motivo: '#8e1f3a' }],
     ['mesa_simple', { en: [0.6, 0, -0.7], ancho: 1.4, mantel: '#ffffff' }],
-    ['tuberia', { tipo: 'copa', en: [0.6, 0.77, -0.7], id: 'copa_sala' }],
+    ['jarra', { en: [0.6, 0.77, -0.7], id: 'copa_sala' }],
     ['jarron', { en: [1.1, 0.77, -0.85], alto: 0.36, color: '#3d7fd9' }],
     ['silla', { en: [1.75, 0, -0.9], gira: -70, color: '#a56c3a', id: 'silla_der' }],
     ['silla', { en: [-0.45, 0, -1.3], gira: 60, color: '#a56c3a' }],

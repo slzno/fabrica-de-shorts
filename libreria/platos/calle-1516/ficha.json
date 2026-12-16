@@ -1,10 +1,15 @@
 {
  "id": "calle-1516",
- "plato": "calle",
- "version": 1,
+ "plato": "patio",
+ "version": 2,
  "de": "tema-medicina-antigua-tipo-opcional-1516",
- "mejorado_en": [],
- "usado_en": [],
+ "mejorado_en": [
+  "ni-quejido-aun-asi-pierden-c53a"
+ ],
+ "usado_en": [
+  "ni-quejido-aun-asi-pierden-c53a",
+  "ninos-campamento-se-mueren-sed-b11f"
+ ],
  "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
  "idioma_video": "es-MX",
  "que_es": "Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,\nrótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).",
@@ -18,7 +23,7 @@
   "calle-hospital.js"
  ],
  "foto": "foto.jpg",
- "motor": "3a894e72ccb1",
- "huella": "e47d1e778c26",
- "fecha": "2026-12-11"
+ "motor": "734c96827e2c",
+ "huella": "c33ccbb8fb1c",
+ "fecha": "2026-12-16"
 }
