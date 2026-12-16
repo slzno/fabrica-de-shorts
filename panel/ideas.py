@@ -332,7 +332,36 @@ def de_videos(carpetas: list[Path] | None = None) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------ el encargo
 
-def _prompt(nicho: str, idioma: str, hist: list[dict], tema: str, angulo: str, numero: int, repetida: dict | None = None) -> str:
+# lo que cambia del encargo según el esqueleto del guion (el selector del panel; biblia § 3.1 quater y ter)
+ESQUELETO_CANDIDATAS = {
+    "subestimado": ("Las {n} siguen el esqueleto del subestimado (§ 3.1 quater de la receta, el de «parir en la calle»): algo "
+                    "malo que pasa una y otra vez y nadie entiende; alguien joven o despreciado que pregunta por qué; una "
+                    "autoridad que se burla de él; arreglos que fallan; un mecanismo real (ciencia, psicología, una ley o un "
+                    "truco) que se explica en dos frases con una comparación de casa; una prueba con un número de antes y "
+                    "después («de una de cada diez a una de cada ochenta»); y, justo cuando él cree que ganó, la "
+                    "humillación: lo echan, lo castigan o se burlan de él. La que no lo tenga, no vale."),
+    "duelo": ("Las {n} son un duelo (el «modo duelo», § 3.1 ter de la receta): el estrella lo hace perfecto, el más joven y "
+              "raro hace algo que parece tonto a propósito, una autoridad se burla, y un mecanismo real de física, química, "
+              "ingeniería o naturaleza hace que lo perfecto falle en grande y se lleve el premio. La que no lo sea, no vale."),
+}
+ESQUELETO_IDEA = {
+    "subestimado": ("(sin título y sin comillas: primero la paradoja, una frase de 14 palabras como mucho que empieza por la "
+                    "palabra que choca, nunca por el sitio o el tiempo («En esa ciudad», «Hace años»); luego el número que la "
+                    "confirma, comparado en el mismo formato («una de cada diez» contra «una de cada treinta», nunca "
+                    "porcentajes); luego, en un solo párrafo de 5 a 7 frases, quién pregunta por qué, cómo se burla la "
+                    "autoridad (y el apodo que le pone), los dos arreglos que fallan, la pista dolorosa, el mecanismo real "
+                    "con una comparación de cocina o de casa, la prueba con su número de antes y después, y la humillación "
+                    "final justo cuando cree que ganó. Como mucho 150 palabras)"),
+    "duelo": ("(sin título y sin comillas: primero el gancho, una frase que suena absurda con un número (el raro hace la cosa "
+              "tonta, a propósito); luego la apuesta: solo uno gana y el que pierde paga caro; luego, en un solo párrafo de "
+              "4 a 6 frases, quién hizo qué, quién se rió o se opuso, el mecanismo real explicado con una comparación de "
+              "andar por casa (ahí va lo que se aprende) y el remate. Como mucho 130 palabras)"),
+}
+
+
+def _prompt(nicho: str, idioma: str, hist: list[dict], tema: str, angulo: str, numero: int, repetida: dict | None = None,
+            esqueleto: str = "subestimado") -> str:
+    esqueleto = esqueleto if esqueleto in ESQUELETO_IDEA else "subestimado"
     nombre, _, deque, se_lleva, _temas = NICHOS[nicho]
     lengua = IDIOMAS.get(idioma, {}).get("guion") or "español de España"
     otra_vez = ""
@@ -362,9 +391,7 @@ Cómo se elige, para que no salga siempre la primera que viene a la cabeza:
 1. Apunta {CANDIDATAS} candidatas distintas entre sí (otro protagonista y, si puede ser, otro país u otra época; no variantes de
    la misma), una por línea y en menos de 15 palabras: quién, qué hizo, dónde y cuándo. Las {CANDIDATAS} tienen que cumplir las
    cuatro cosas de la receta.
-   Las {CANDIDATAS} son un duelo (el «modo duelo», § 3.1 ter de la receta): el estrella lo hace perfecto, el más joven y
-   raro hace algo que parece tonto a propósito, una autoridad se burla, y un mecanismo real de física, química, ingeniería
-   o naturaleza hace que lo perfecto falle en grande y se lleve el premio. La que no lo sea, no vale.
+   {ESQUELETO_CANDIDATAS[esqueleto].format(n=CANDIDATAS)}
 2. Desarrolla la número {numero}. Si al escribirla ves que le falta alguna de las cuatro cosas, que solo roza el canal o que
    no estás seguro de que sea verdad, pasa a la siguiente de la lista.
 
@@ -374,10 +401,7 @@ lo que haces:
 CANDIDATAS
 (las {CANDIDATAS}, numeradas)
 IDEA
-(sin título y sin comillas: primero el gancho, una frase que suena absurda con un número (el raro hace la cosa tonta, a
-propósito); luego la apuesta: solo uno gana y el que pierde paga caro; luego, en un solo párrafo de 4 a 6
-frases, quién hizo qué, quién se rió o se opuso, el mecanismo real explicado con una comparación de andar por casa (ahí va lo
-que se aprende) y el remate. Como mucho 130 palabras)
+{ESQUELETO_IDEA[esqueleto]}
 FICHA
 protagonista: (nombre y apellido de quien lo hizo; si fue un grupo, cuál)
 suceso: (qué pasó, dónde y en qué año, en menos de 14 palabras)
@@ -445,7 +469,7 @@ def _llama(claude: str, modelo: str, entorno: dict, prompt: str, limite: float =
 
 
 def genera(cuenta: Path | None, claude: str | None, entorno: dict, nicho: str, idioma: str, modelo: str,
-           evitar: list[str]) -> dict:
+           evitar: list[str], esqueleto: str = "subestimado") -> dict:
     if nicho == "sorpresa" or nicho not in NICHOS:
         nicho = _saca("nichos", list(NICHOS))
     if modelo not in MODELOS:
@@ -465,7 +489,7 @@ def genera(cuenta: Path | None, claude: str | None, entorno: dict, nicho: str, i
         while True:
             intentos += 1
             limite = SEGUNDOS if intentos == 1 else max(60.0, TOPE_TOTAL - (time.time() - t0))
-            texto, d = _llama(claude, modelo, entorno, _prompt(nicho, idioma, _historia(evitar), tema, angulo, numero, repetida),
+            texto, d = _llama(claude, modelo, entorno, _prompt(nicho, idioma, _historia(evitar), tema, angulo, numero, repetida, esqueleto),
                               limite)
             coste += float(d.get("total_cost_usd") or 0)
             idea, ficha, _candidatas = _trocea(texto)

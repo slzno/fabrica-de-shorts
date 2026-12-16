@@ -526,7 +526,7 @@ class Panel(BaseHTTPRequestHandler):
             try:
                 r = generador.genera(carpeta, _claude_bin(), _entorno_cli(carpeta) if carpeta else {},
                                  str(d.get("nicho") or "sorpresa"), str(d.get("idioma") or "es-ES"),
-                                 str(d.get("modelo") or ""), hechas)
+                                 str(d.get("modelo") or ""), hechas, str(d.get("esqueleto") or "subestimado"))
             except RuntimeError as e:
                 return self.error(str(e))
             return self.json({"ok": True, **r})

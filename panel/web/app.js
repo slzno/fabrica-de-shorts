@@ -679,7 +679,7 @@ async function generaIdea(i) {
   try {
     // que no repita ni las de antes ni las que ya hay escritas en las otras cajas
     const evitar = [...S.ideasHechas, ...b.ideas.filter((x, k) => k !== i && x.trim()).map((x) => x.slice(0, 140))];
-    const r = await api("/api/idea", { nicho: b.nichos[i] || "sorpresa", idioma: b.idioma, modelo: b.modelo, evitar });
+    const r = await api("/api/idea", { nicho: b.nichos[i] || "sorpresa", idioma: b.idioma, modelo: b.modelo, evitar, esqueleto: b.esqueleto || "subestimado" });
     if (!S.pensando[id]) return;                       // esa idea se quitó (o se lanzó el vídeo) mientras pensaba
     delete S.pensando[id];
     S.ideasHechas.push(r.idea.slice(0, 140));
