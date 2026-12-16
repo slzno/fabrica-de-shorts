@@ -7,11 +7,13 @@ repositorio).
 
 ## 1. El formato en cuatro líneas
 
-- Un short vertical de **56 a 59 s** por defecto (58 s, lo que duró el puente, 992.000 visualizaciones; o de 61 en
-  adelante si el encargo pide 62 o 65, § 2) que cuenta **un duelo**: una fábula con un mecanismo real escondido, en uno de
-  **cuatro tipos de historia que se van turnando** (§ 3.1 bis), todos con **el modo duelo** (§ 3.1 ter): el estrella lo
-  hace perfecto, el más joven y raro hace algo que parece tonto a propósito, todos se ríen de él, y la naturaleza le da
-  la razón destruyendo lo perfecto.
+- Un short vertical de **56 a 59 s** por defecto (o de 61 en adelante si el encargo pide 62 o 65, § 2): una fábula con
+  un mecanismo real, en uno de **cuatro tipos de historia que se van turnando** (§ 3.1 bis), con uno de **dos esqueletos**
+  (`"esqueleto"` en el encargo): **el subestimado** (§ 3.1 quater, el de por defecto desde el 15-12-2026: el de «parir en
+  la calle», 83,7 % se quedaron a ver y la curva plana desde el segundo 3: una paradoja, un número, dos fracasos con
+  burla, una pista dolorosa, la explicación en dos frases, la prueba con su número y un final injusto que da la vuelta)
+  o **el duelo** (§ 3.1 ter: el del puente, 992.000 visualizaciones: lo perfecto contra lo que parece tonto, y la
+  naturaleza destruye lo perfecto).
 - Una sola voz de narrador, rápida y sin pausas, desde el primer fotograma. Sin intro, sin logo, sin despedida, sin «sígueme».
 - Personajes de dibujo plano (cabeza blanca y redonda, cuerpo de tubo, brazos de palo) dentro de mundos 3D de dibujos con
   mucho color. Cada frase se ve, literalmente, y la imagen cambia casi cada segundo.
@@ -53,8 +55,8 @@ Tiene que tener las cuatro cosas. Si falta una, se busca otra historia.
 2. **Alguien que se ríe o se enfada** (el jefe, el capitán, el rival, la corte entera) y hace lo «sensato», y durante un rato
    parece que gana.
 3. **Un mecanismo real** que lo explica: física, química, ingeniería, naturaleza. Tiene que ser verdad y comprobado, pero
-   **en la voz no se explica** (modo duelo, § 3.1 ter): se ve en el golpe, y la explicación va en la descripción, en el
-   «Dato real:».
+   con el duelo (§ 3.1 ter) **en la voz no se explica**: se ve en el golpe, y la explicación va en la descripción, en el
+   «Dato real:»; con el subestimado (§ 3.1 quater), en dos frases y una comparación de casa, en el golpe 8 y solo ahí.
 4. **Un remate con ironía**: el mecanismo actúa en el último segundo, casi siempre sobre el que se reía.
 
 **Fábula, no documental** (el dueño, 09-12-2026): lo verdadero es **el mecanismo**, y la historia se inventa a su
@@ -164,6 +166,68 @@ barco de casco flexible frente al rígido en la tormenta.
 («Verás,» + solo uno gana y el que pierde paga caro) tiene que estar dicha antes: nada de contexto suelto («Verás, en su
 pueblo…») sin lo que se juega.
 
+### 3.1 quater El subestimado: los diez golpes (el esqueleto de por defecto)
+
+**El esqueleto de «parir en la calle»** (el dueño, 15-12-2026): de todos los shorts de la fábrica, el que más gente
+retuvo al principio (**83,7 % se quedaron a ver**, la curva plana desde el segundo 3). La meta es **millones de vistas y
+miles de comentarios y me gusta**, y esto es lo que la persigue: la gente no se va porque **cada 4-6 s pasa algo nuevo**
+(una burla, un fracaso, una pista, una pregunta, un número), y comenta porque el final es **injusto**. Lo eliges con
+`"esqueleto": "subestimado"` en el encargo (lo normal); el duelo (§ 3.1 ter) sigue a mano (`--esqueleto duelo`).
+
+**La historia.** Algo malo pasa una y otra vez y nadie sabe por qué (o todos creen saberlo). **Un subestimado** (el más
+joven, el nuevo, la ayudante, el aprendiz) pregunta por qué. **Una autoridad** (el jefe, el director, el capitán) se ríe
+de él, **le pone un apodo** y lo usa desde ahí (lo que hizo funcionar el puente: «el Tendedero»). Él prueba arreglos que
+fallan, le pasa algo a alguien cercano que es a la vez tragedia y pista, lo entiende, lo prueba con un número, y **lo
+castigan por tener razón**. El mecanismo es real y comprobado (ciencia, psicología, una ley o un truco); la historia, una
+fábula sin nombres ni años en la voz.
+
+**Los diez golpes, en 58 s** (de 200 a 215 palabras; con 62 o 65 s, más palabras en los fracasos):
+
+| # | Golpe | s | Qué va |
+|---|---|---|---|
+| 1 | **La paradoja** | 0–3,5 | Una frase que se entiende sola y no tiene sentido. **Empieza por la palabra que choca** (no por el sitio ni el tiempo: nada de «En esa ciudad», «Hace años», «Había una vez», «Un día»). Hasta **14 palabras**, sin pregunta. «Preferían parir en la calle antes que con los mejores doctores.» |
+| 2 | **El número** | 3,5–8 | La confirma con un número **en el mismo formato** que se compara: «una de cada diez» contra «una de cada treinta». **Nunca porcentajes ni «veces menos»**. Desde aquí hay algo en juego |
+| 3 | **La pregunta y la burla** | 8–15 | El subestimado pregunta por qué. La autoridad se ríe con una frase con chiste, entre comillas, y le pone el apodo |
+| 4 | **Fracaso 1** | 15–24 | Prueba una teoría absurda pero creíble, en **una o dos frases**. Una frase de **2 a 6 palabras** que lo cierra: «Y siguen muriendo.» La autoridad se burla (con el apodo) |
+| 5 | **Fracaso 2** | 24–33 | Prueba otra cosa. Otra vez la frase corta: «Siguen muriendo.» Una burla **más graciosa y más cruel** que la primera |
+| 6 | **La pista dolorosa** | 33–39 | Le pasa algo a alguien cercano: tragedia y pista a la vez. Se cuenta, no se enseña: nada de sangre ni de heridas a la vista (la silla vacía, el sombrero en el suelo) |
+| 7 | **«Espera, ¿cómo…?»** | 39–41 | La voz dice en alto la pregunta que se está haciendo quien mira: «Espera, ¿cómo enferma un muerto a una madre sana?» |
+| 8 | **La explicación** | 41–48 | **Dos frases como mucho** y **una comparación de cocina o de casa** («como cortar pollo crudo y luego la ensalada con el mismo cuchillo»). Es el único sitio donde la voz explica |
+| 9 | **La prueba** | 48–53 | Una acción sencilla y el número de antes y después, en el mismo formato que el golpe 2: «de una de cada diez a una de cada ochenta» |
+| 10 | **El golpe final** | 53–58 | Irónico e injusto: lo castigan, se burlan de él o pasa lo contrario de lo justo. **Corta en seco** en la última palabra, sin moraleja. Y la última imagen **empalma con la primera** (el mismo sitio y el mismo encuadre que el gancho), para que el vídeo dé la vuelta y se vea dos veces |
+
+**Lo que lo hace enganchar más** (sobre la versión de «parir», que tenía dos huecos de 9 y 10 s sin nada nuevo):
+
+- **Nunca más de 6 s sin un golpe nuevo.** Cada fracaso cabe en dos frases (la campanita tardó 9 s en contarse y ahí no
+  pasaba nada) y la explicación, en dos frases y la comparación (allí fueron tres y 10 s). Lo mide `guion.py` con los
+  tiempos de la voz.
+- **El apodo** en la primera burla, y la autoridad lo usa en las siguientes: quien mira se pone de su lado.
+- **Cada burla, más cruel y más graciosa que la anterior**: la tensión crece, no se repite.
+- **Los dos números, en pantalla**: el golpe 2 y el 9 llevan la cifra grande en un letrero o una pizarra del plató (lo
+  que hace que se entienda sin sonido, y lo que más se comparte).
+- **El final injusto hace comentar**: la gente escribe para defender al subestimado. Por eso nunca se arregla en la voz
+  («años después le dieron la razón» va en la descripción, en el «Dato real:», no en el vídeo).
+- **La vuelta**: la última imagen es la primera, y la última frase no cierra nada. Quien no se ha ido lo ve otra vez:
+  el porcentaje visto pasa del 100 %.
+- **El comentario fijado**: con el vídeo va una pregunta que divide a la gente («¿Tú lo habrías echado o le habrías
+  hecho caso?»), en el apartado «Comentario fijado:» de la descripción (puerta 8). Se publica como primer comentario y se
+  fija arriba: va en los comentarios, **nunca en la voz**.
+
+**Cómo se escribe**: frases de **15 palabras como mucho**, en presente narrativo, una idea por frase; en español, el de
+México neutro si el idioma es `es-MX`. Cada «lo», «la», «le» deja claro a quién se refiere: nada que obligue a pensar
+medio segundo. De dos a cuatro frases de personajes entre comillas (las burlas). Las cifras, en letra.
+
+**El primer cuadro**: la paradoja ya dibujada y en movimiento (una mujer pariendo en la calle con el hospital detrás),
+sin negro ni logo, y la voz desde el cuadro 0.
+
+**Prohibido**: preguntas al público en la voz, moraleja, «sígueme», despedidas; porcentajes y «veces más/menos»; nombres
+propios, años o países en la voz (salvo el apodo, que es el chiste); enseñar sangre, heridas o muertos; pasar de 59 s;
+copiar historias, frases o nombres de otros canales.
+
+**En cada tipo** (§ 3.1 bis): en `porque`, tal cual (es su forma natural); en `raro`, lo que todos creen que es la causa
+y el raro que busca otra; en `tu`, el subestimado eres tú («Preguntas por qué y tu jefe se ríe…»); en `engaño`, el
+misterio es el plan de otro y el subestimado lo descubre.
+
 ### 3.2 El gancho: la primera frase
 
 Una sola frase, de 8 a 16 palabras, que es un **hecho paradójico dicho sin preparación**. Empieza en el fotograma 1 y ya se
@@ -186,7 +250,8 @@ que conocer, ninguna fecha delante. Y lo que promete se cumple antes de que acab
 
 ### 3.3 La estructura, frase a frase
 
-La del modo duelo (§ 3.1 ter), con sus tiempos: gancho (0–2), la apuesta con «Verás,» (2–6), los rivales (6–15), la
+**Con el subestimado** (lo normal), los diez golpes del § 3.1 quater con sus segundos; la explicación va en el golpe 8,
+dos frases y la comparación de casa, y en ningún otro sitio. **Con el duelo**, la del § 3.1 ter, con sus tiempos: gancho (0–2), la apuesta con «Verás,» (2–6), los rivales (6–15), la
 burla y el apodo (15–28), el premio pegado a la obra (28–30), «Pero pasan los meses y pasa algo raro» con tres etapas
 medidas y una segunda burla (30–44) y el peor día (44–58). Sin pregunta al público y sin tramo de explicación: el
 mecanismo se ve en el golpe. Con 62 o 65 s, la misma estructura, con más palabras en los rivales y en las tres etapas.
@@ -205,7 +270,8 @@ mecanismo se ve en el golpe. Con 62 o 65 s, la misma estructura, con más palabr
 - **El raro es el más joven y raro, pero no siempre el mismo**: el aprendiz, la hija del herrero, el soldado nuevo, el
   grumete, el hijo del carpintero; y el oficio, el sitio y la autoridad cambian en cada vídeo (un rey, un coronel, un
   inspector, un capitán de puerto).
-- **Frases de 4 a 12 palabras**, en presente y con tono de chisme del pueblo (§ 3.1 ter).
+- **Frases cortas**: con el subestimado, de 15 palabras como mucho (las de después de cada fracaso, de 2 a 6); con el
+  duelo, de 4 a 12, en presente y con tono de chisme del pueblo (§ 3.1 ter).
 - **Diálogo en personaje**: dos o tres frases cortas dichas por alguien de la historia, sin «dijo» delante cuando se entiende.
   Son donde van los chistes, y dan aire a la voz.
 - **Uno o dos chistes de exageración**: «ese caballo perdió una carrera contra el carro de la leche, y el carro lo llevaba él».
@@ -343,12 +409,16 @@ cosas en primer término. Los detalles, en la skill (sección «Horizontal y lar
 - [ ] El hecho central y cada cifra tienen fuente en `investigacion.md`.
 - [ ] Las palabras que dice la carta (con 58 s, de 200 a 215); el vídeo dura lo que dice su encargo (de 56 a 59 s por
   defecto, de 61 en adelante con 62 o 65) y acaba en la última palabra: el golpe.
-- [ ] Es un duelo (§ 3.1 ter) con sus tiempos: la apuesta antes del segundo 6, la burla con apodo, el premio pegado a la
-  obra, tres etapas medidas, y lo perfecto falla en grande y se lleva el premio.
-- [ ] La voz no explica la ciencia, no pregunta al público, no tiene moraleja; nadie muere ni sale herido; al menos dos
-  frases de personajes entre comillas.
-- [ ] Lo feo y lo perfecto en el mismo cuadro en el gancho, la burla y el final; un letrero grande en el gancho o la
-  apuesta; el último plano, el premio cayendo o roto.
+- [ ] **Subestimado** (§ 3.1 quater): los diez golpes en orden y `python herramientas/guion.py V` pasa (la paradoja
+  dicha antes de 4 s, ningún hueco de más de 6 s sin golpe nuevo, dos fracasos con su frase corta, «Espera, ¿cómo…?»,
+  la explicación en dos frases con su comparación, los números en el mismo formato y sin porcentajes); el apodo; los
+  dos números en pantalla; el final injusto cortado en seco; **el último plano empalma con el primero**; nada de sangre
+  ni heridas a la vista; el «Comentario fijado:» en la descripción.
+- [ ] **Duelo** (§ 3.1 ter): sus tiempos: la apuesta antes del segundo 6, la burla con apodo, el premio pegado a la
+  obra, tres etapas medidas, y lo perfecto falla en grande y se lleva el premio. La voz no explica la ciencia; nadie
+  muere ni sale herido. Lo feo y lo perfecto en el mismo cuadro en el gancho, la burla y el final; un letrero grande en
+  el gancho o la apuesta; el último plano, el premio cayendo o roto.
+- [ ] En los dos: la voz no pregunta al público ni tiene moraleja; al menos dos frases de personajes entre comillas.
 - [ ] Su tipo (§ 3.1 bis) no es el del vídeo anterior; ni nombres propios ni años en la voz (es una fábula).
 - [ ] De 15 a 25 planos; ninguno quieto más de 3 s; al menos dos cambios de luz.
 - [ ] La cámara nunca quieta y con un encuadre nuevo cada 1-2 s: al menos un movimiento que conecta dos sitios,

@@ -1,0 +1,29 @@
+{
+ "id": "cerro-1a3f",
+ "plato": "cerro",
+ "version": 1,
+ "de": "le-hizo-agujeros-su-propio-1a3f",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Le hizo agujeros a su propio muro, uno cada metro.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató `cerro`: las afueras de un pueblo de montaña al pie de un cerro. Dos muros de contención en fila (el liso del\nmaestro a la izquierda, el colador del joven a la derecha) sostienen un terraplén de lodo que sube hasta el cerro;\ndelante (+Z) el camino de tierra y las casas del pueblo. La franja x −8..0, z 0,5..10 queda libre (por ahí salen los\ntrozos del liso cuando truena), salvo el montón de lodo de la marca `lodo`.",
+ "objetos": [
+  {
+   "nombre": "cerro_muro",
+   "desc": ""
+  },
+  {
+   "nombre": "cerro_terraplen",
+   "desc": "Terraplén de lodo detrás de dos muros de contención (cara delantera en z = −0,27, a 2,42 m) que sube hasta un cerro de hierba de ~20 m en z ≈ −28. alturaTerraplen(x, z) da la y del terreno."
+  }
+ ],
+ "piezas": [
+  "cerro-muro.js",
+  "cerro-terraplen.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "734c96827e2c",
+ "huella": "e31d841b29c5",
+ "fecha": "2026-12-14"
+}

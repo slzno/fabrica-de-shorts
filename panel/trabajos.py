@@ -200,6 +200,10 @@ class Trabajos:
             velocidad = idea.get("velocidad") or AJUSTES.get("produccion", "velocidad")
             if velocidad in ("rapido", "completo"):
                 args += ["--modo", velocidad]
+            # el esqueleto del guion: subestimado (los diez golpes, por defecto) o duelo; la idea, o lo último elegido
+            esqueleto = idea.get("esqueleto") or AJUSTES.get("produccion", "esqueleto")
+            if esqueleto in ("subestimado", "duelo"):
+                args += ["--esqueleto", esqueleto]
             r = corre(args, timeout=180)
             if r.returncode != 0 or not (VIDEOS / nombre / "encargo.json").is_file():
                 raise ErrorTrabajo("No se pudo crear el vídeo: " + (r.stderr or r.stdout)[-300:])

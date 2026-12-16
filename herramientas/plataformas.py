@@ -7,6 +7,8 @@ El texto listo para pegar en cada plataforma, sacado de `renders/descripcion.txt
 - **YouTube**: el título (el primero de «Títulos posibles»), la descripción con los capítulos si los hay, sus hashtags y
   los créditos; las etiquetas aparte, para su casilla.
 - **TikTok** (solo los verticales): la descripción, sus hashtags y los créditos.
+- **El comentario fijado** (si la descripción trae «Comentario fijado:»): la pregunta que divide a la gente, para
+  publicarla y fijarla arriba de los comentarios en las tres.
 - **Facebook**: **200 caracteres como mucho, hashtags incluidos** (el dueño, 09-12-2026): lo que se ve sin «Ver más». Si
   la descripción trae un apartado «Facebook (200):» escrito a mano, se usa ese; si no, se arma con el gancho y tantos
   hashtags como quepan. Los créditos, que no caben, van aparte para el primer comentario.
@@ -33,6 +35,8 @@ CABECERAS = {
     "facebook": r"facebook( reels)?",
     "facebook_corto": r"facebook \(200\)|facebook \(m[aá]x\.? ?200\)|texto de facebook.*",
     "etiquetas": r"etiquetas.*|tags.*",
+    # la pregunta que se fija como primer comentario en las tres (biblia § 3.1 quater: divide a la gente y hace comentar)
+    "comentario": r"comentario fijado|pinned comment",
 }
 CREDITO = re.compile(r"^(Music|Sound|Música|Sonido|Musique|Son|Musik)\s*:", re.I)
 
@@ -154,6 +158,10 @@ def textos(video: Path) -> dict | None:
         fb = facebook_corto(desc, _hashtags(r.get("facebook", "")) or _hashtags(r.get("youtube", "")))
     plats.append({"clave": "facebook", "nombre": "Facebook", "texto": fb, "tope": FB_MAX,
                   "extra": [{"nombre": "Primer comentario: los créditos", "texto": cred}] if cred else []})
+    fijado = r.get("comentario", "").strip()
+    if fijado:                         # la pregunta para fijar arriba de los comentarios, en cada plataforma
+        for pl in plats:
+            pl["extra"].insert(0, {"nombre": "Comentario fijado (publícalo tú y fíjalo)", "texto": fijado})
     return {"titulo": titulo, "titulos": r["titulos"], "plataformas": plats}
 
 

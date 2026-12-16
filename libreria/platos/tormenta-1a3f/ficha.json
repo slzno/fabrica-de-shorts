@@ -1,0 +1,34 @@
+{
+ "id": "tormenta-1a3f",
+ "plato": "tormenta",
+ "version": 1,
+ "de": "le-hizo-agujeros-su-propio-1a3f",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Le hizo agujeros a su propio muro, uno cada metro.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató `tormenta`: el mismo `cerro` de noche con aguacero. Mismas marcas y mismos id (liso, colador, terraplen, monton,\ncarretilla, farola, cubo); además `lluvia` (piezas.lluvia.visible = false la oculta en un plano).",
+ "objetos": [
+  {
+   "nombre": "cerro_muro",
+   "desc": ""
+  },
+  {
+   "nombre": "cerro_terraplen",
+   "desc": "Terraplén de lodo detrás de dos muros de contención (cara delantera en z = −0,27, a 2,42 m) que sube hasta un cerro de hierba de ~20 m en z ≈ −28. alturaTerraplen(x, z) da la y del terreno."
+  },
+  {
+   "nombre": "malecon_lluvia",
+   "desc": "Lluvia: `n` trazos inclinados que caen solos dentro de `zona` [x0, z0, x1, z1] (de y = 0 a `alto`). Sin tinta."
+  }
+ ],
+ "piezas": [
+  "cerro-muro.js",
+  "cerro-terraplen.js",
+  "malecon-lluvia.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "734c96827e2c",
+ "huella": "5f8854abafb9",
+ "fecha": "2026-12-14"
+}

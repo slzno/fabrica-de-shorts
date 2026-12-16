@@ -4,6 +4,7 @@
                                      [--duracion 58|62|65] [--voz <nombre>] [--modelo claude-fable-5-2|claude-opus-5-5]
                                      [--modo rapido|completo]   rapido por defecto (FABRICA_MODO lo cambia)
                                      [--formato vertical|horizontal]   9:16 (por defecto) o 16:9; horizontal con --duracion 180 o 240
+                                     [--esqueleto subestimado|duelo]   los diez golpes (por defecto) o el duelo (biblia § 3.1 quater / ter)
         crea videos/<nombre>/ con su encargo y su escena (una copia del motor y la plantilla). El modelo queda en el encargo:
         el vídeo entero (subagentes incluidos) se hace con él, y quien lo retome sigue con el mismo
     python fabrica.py producir <nombre> [--modelo <el del encargo>] [--esfuerzo medium] [--cuenta <carpeta>] [--max-min 300]
@@ -137,6 +138,9 @@ def nuevo() -> int:
                "modo": _arg("--modo", os.environ.get("FABRICA_MODO", "rapido")) or "rapido",
                # vertical (9:16, 1080x1920: Shorts, TikTok, Reels) u horizontal (16:9, 1920x1080: YouTube normal, de 3-4 min)
                "formato": _arg("--formato", "vertical") or "vertical",
+               # el esqueleto del guion (el dueño, 15-12-2026): subestimado (los diez golpes de «parir en la calle», biblia
+               # § 3.1 quater; por defecto, FABRICA_ESQUELETO lo cambia) o duelo (el del puente, § 3.1 ter)
+               "esqueleto": _arg("--esqueleto", os.environ.get("FABRICA_ESQUELETO", "subestimado")) or "subestimado",
                # el guion lo trae hecho e investigado quien encarga (el dueño, 13-12-2026: el switch «Usar mi guion tal
                # cual» del panel): está en guion-propio.txt y no se investiga ni se reescribe; la duración, la de la voz
                "guion_propio": "--guion-propio" in sys.argv,
@@ -145,6 +149,8 @@ def nuevo() -> int:
         sys.exit(f"--modelo: {', '.join(MODELOS)}")
     if encargo["modo"] not in ("rapido", "completo"):
         sys.exit("--modo: rapido o completo")
+    if encargo["esqueleto"] not in ESQUELETOS:
+        sys.exit(f"--esqueleto: {' o '.join(ESQUELETOS)}")
     if encargo["formato"] not in FORMATOS:
         sys.exit(f"--formato: {' o '.join(FORMATOS)}")
     if encargo["duracion_max"] and not 30 <= encargo["duracion_min"] < encargo["duracion_max"] <= 300:
@@ -261,6 +267,7 @@ def _entorno(cuenta: Path | None, modelo: str = MODELO) -> dict:
 HISTORIAS = RAIZ / "historias.jsonl"     # las historias ya contadas en esta fábrica: no se repite ninguna
 
 
+ESQUELETOS = ("subestimado", "duelo")      # el guion: los diez golpes (biblia § 3.1 quater) o el duelo (§ 3.1 ter)
 FORMATOS = {"vertical": (1080, 1920), "horizontal": (1920, 1080)}     # 9:16 (Shorts, TikTok, Reels) y 16:9 (YouTube)
 
 
@@ -339,6 +346,21 @@ def _historias(excepto: str = "") -> list[dict]:
     return [h for n, h in vistas.items() if n != excepto]
 
 
+def _linea_esqueleto(e: dict) -> str:
+    """Lo que la carta dice del esqueleto del guion (`"esqueleto"` del encargo; los de antes del 15-12-2026, duelo)."""
+    if (e.get("esqueleto") or "duelo") == "duelo":
+        return ("**Y es un duelo, sea cual sea el tipo** (el modo duelo, biblia § 3.1 ter: el estrella lo hace "
+                "perfecto, el más joven y raro hace lo tonto a propósito, una autoridad se burla; la apuesta antes "
+                "del segundo 6, el premio pegado a la obra, tres etapas medidas y lo perfecto falla en grande y se "
+                "lleva el premio; la ciencia no se explica en la voz, va en el «Dato real:» de la descripción).")
+    return ("**Y lleva el esqueleto del subestimado, sea cual sea el tipo** (los diez golpes de la biblia § 3.1 quater, el de "
+            "«parir en la calle», 83,7 % se quedaron a ver: la paradoja que empieza por la palabra que choca, el número en el "
+            "mismo formato, la pregunta y la burla con apodo, dos fracasos con su «Y siguen…», la pista dolorosa, «Espera, "
+            "¿cómo…?», la explicación en dos frases con una comparación de casa, la prueba con su número y el final injusto "
+            "que corta en seco y empalma con el principio). **Nunca más de 6 s sin un golpe nuevo**: con el guion, "
+            "`golpes.json`, y `python herramientas/guion.py <vídeo>` tiene que pasar antes y después de locutar.")
+
+
 def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
     e = json.loads((video / "encargo.json").read_text(encoding="utf-8"))
     rel = video.relative_to(RAIZ).as_posix()
@@ -413,11 +435,9 @@ def _carta(video: Path, continuar: bool, hasta: int = 8) -> str:
                        + (f", y mejor ninguno de los que ya ocupan la mitad ({', '.join(sorted({t for t in tipos if tipos.count(t) * 2 >= len(tipos)}))})"
                           if any(tipos.count(t) * 2 >= len(tipos) for t in tipos) else "")
                        + ". Y es una fábula: el mecanismo real, la historia inventada, sin nombres ni años en la voz "
-                         "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan. "
-                         "**Y es un duelo, sea cual sea el tipo** (el modo duelo, biblia § 3.1 ter: el estrella lo hace "
-                         "perfecto, el más joven y raro hace lo tonto a propósito, una autoridad se burla; la apuesta antes "
-                         "del segundo 6, el premio pegado a la obra, tres etapas medidas y lo perfecto falla en grande y se "
-                         "lleva el premio; la ciencia no se explica en la voz, va en el «Dato real:» de la descripción)."]
+                         "(biblia § 3.1); si la idea trae su propia estructura, vale como guía, pero el tipo y la fábula mandan."]
+    if not e.get("guion_propio"):
+        lineas += ["", _linea_esqueleto(e)]
     if continuar:
         lineas += ["", f"Este vídeo ya estaba empezado: lee `{rel}/ESTADO.md` y lo que hay en su carpeta, comprueba qué está hecho "
                        "de verdad y sigue por donde iba. No rehagas lo que ya está bien."]

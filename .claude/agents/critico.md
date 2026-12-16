@@ -56,6 +56,12 @@ Sin enfoque, lo miras todo. Tus hojas van en `videos/<nombre>/renders/critica-<e
   la autoridad en contrapicado, y un **giro que revela el mecanismo** y acaba en el desastre. Y lo de siempre:
   movimientos que marean, encuadres con el sujeto tapado por el subtítulo (la franja del 62 al 78 % de la altura) o
   pegado a un borde. Un cambio de cámara es barato (una clave más en el acto): pídelo con su segundo y la técnica.
+- **Subestimado** (`"esqueleto": "subestimado"` en el encargo; biblia § 3.1 quater): corre `python herramientas/guion.py
+  videos/<nombre>` y lee su tabla de golpes con los segundos (cualquier hueco de más de 6 s sin golpe nuevo es de lo
+  primero que se arregla). Mira además el **primer fotograma** (¿ya es la paradoja en movimiento?), **los dos números en
+  pantalla**, la pista dolorosa **sin sangre ni heridas a la vista**, y **el empalme**: pon lado a lado el último
+  fotograma y el primero (`ffmpeg … -ss <fin-0.05>` y `-ss 0`): tienen que ser el mismo sitio y el mismo encuadre, para
+  que el vídeo dé la vuelta. Y que el final corte en seco, sin fundido ni música que se apaga.
 - **Subtítulos**: que no digan lo que dice la voz, que se salgan, que tapen la cara de quien actúa.
 - **Fallos técnicos**: fotogramas negros, saltos, un objeto que aparece o desaparece sin motivo, texto ilegible en un cartel.
 - **Verdad**: una afirmación del guion que `investigacion.md` no respalda.

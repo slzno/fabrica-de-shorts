@@ -20,12 +20,15 @@ const TEMA_HUECO = "<el nicho o el tema: «guerras navales», «trucos de casino
 const PLANTILLA = `TEMA: ${TEMA_HUECO}
 TIPO (opcional): raro | tu | engaño | porque   (si no lo pones, la fábrica elige el que toca)
 
-Quiero una fábula como las de los mejores shorts de historias animadas:
-- Un mecanismo REAL y poco conocido (física, psicología, una ley, un truco), comprobado.
-- La historia, inventada alrededor: sin nombres propios ni años en la voz ("él", "un rey", "un pueblo").
-- Una primera frase que se entienda sola y suene absurda.
-- Al menos dos aprietos antes del giro, con frases de los personajes que tengan chiste.
-- El final, cortado en seco sobre el golpe, sin moraleja ni despedida.
+Quiero una fábula con el esqueleto del subestimado, el de "Parir en la calle era más seguro" (83,7 % se quedaron a ver):
+1. Una paradoja que se entienda sola y empiece por la palabra que choca (14 palabras como mucho).
+2. Confirmada con un número en el mismo formato ("una de cada diez" contra "una de cada treinta"), sin porcentajes.
+3. El subestimado pregunta por qué; la autoridad se ríe de él y le pone un apodo.
+4-5. Dos fracasos, cada uno cerrado con "Y siguen…" y una burla más cruel que la anterior.
+6. Una pista dolorosa (sin sangre). 7. "Espera, ¿cómo…?". 8. La explicación en dos frases y una comparación de casa.
+9. La prueba con el número de antes y después. 10. Un final injusto que corta en seco y empalma con el principio.
+- Mecanismo REAL y comprobado; la historia, inventada, sin nombres propios ni años en la voz.
+- Algo nuevo cada 4-6 segundos. Frases de 15 palabras como mucho, en presente.
 - Nada de otro canal: ni historias, ni frases, ni nombres.`;
 const EJEMPLOS = ["Una historia curiosa de la Segunda Guerra Mundial", "El chaval que se coló en la red de la NASA",
   "El atraco más absurdo de la historia", "Un error de imprenta que hizo millonario a alguien",
@@ -293,6 +296,7 @@ async function entra() {
   S.borrador.seguido = !p.revisar;
   S.borrador.formato = S.borrador.formato || p.formato || "vertical";
   S.borrador.duracion = S.borrador.duracion || p.duracion || 58;
+  S.borrador.esqueleto = S.borrador.esqueleto || p.esqueleto || "subestimado";
   if (location.search) history.replaceState(null, "", "/" + location.hash);
   pintaApp();
   conecta();
@@ -454,6 +458,8 @@ const DURACIONES = [[58, "58 s · el de siempre (el del puente)"], [62, "62 s ·
 const DURACIONES_H = [[180, "3 min · YouTube"], [240, "4 min · YouTube"]];
 const FORMATOS = [["vertical", "Vertical 9:16 · Shorts, TikTok, Reels"], ["horizontal", "Horizontal 16:9 · YouTube (3-4 min)"]];
 const duracionesDe = (f) => (f === "horizontal" ? DURACIONES_H : DURACIONES);
+// el esqueleto del guion (fabrica.py --esqueleto; biblia § 3.1 quater y ter)
+const ESQUELETOS = [["subestimado", "Subestimado · los 10 golpes (el de «parir»)"], ["duelo", "Duelo · lo perfecto contra lo raro (el del puente)"]];
 function opcionesDuracion(b) {
   const lista = duracionesDe(b.formato);
   if (!lista.some(([s]) => s === +b.duracion)) b.duracion = lista[0][0];
@@ -479,6 +485,8 @@ function pintaCompositor() {
         <div class="campo"><label for="formato">Formato</label><select class="entrada" id="formato">${FORMATOS.map(([k, t]) =>
           `<option value="${k}" ${(b.formato || "vertical") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
         <div class="campo"><label for="duracion">Duración</label><select class="entrada" id="duracion">${opcionesDuracion(b)}</select></div>
+        <div class="campo"><label for="esqueleto">Esqueleto del guion</label><select class="entrada" id="esqueleto">${ESQUELETOS.map(([k, t]) =>
+          `<option value="${k}" ${(b.esqueleto || "subestimado") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
         <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="revisar" ${b.seguido ? "" : "checked"}><span></span></span>
           <span class="txt"><b>Revisar el guion antes del vídeo</b><small>Para leerlo y cambiarlo antes</small></span></label>
         <label class="ajuste-rev"><span class="interruptor"><input type="checkbox" id="propio" ${b.propio ? "checked" : ""}><span></span></span>
@@ -496,6 +504,7 @@ function pintaCompositor() {
   comp.onchange = (e) => {
     if (e.target.id === "voz") { b.voz = e.target.value; recuerda({ voces: { [b.idioma]: b.voz } }); resumenMas(); }
     if (e.target.id === "duracion") { b.duracion = +e.target.value; recuerda({ duracion: b.duracion }); resumenMas(); }
+    if (e.target.id === "esqueleto") { b.esqueleto = e.target.value; recuerda({ esqueleto: b.esqueleto }); resumenMas(); }
     if (e.target.id === "formato") {
       b.formato = e.target.value; $("#duracion").innerHTML = opcionesDuracion(b);
       recuerda({ formato: b.formato, duracion: b.duracion }); resumenMas();
@@ -532,7 +541,7 @@ function pintaCompositor() {
 function resumenMas() {
   const b = S.borrador, el = $("#resumenMas"); if (!el) return;
   const voz = b.voz || (S.ini.voces?.[b.idioma] || [])[0] || "";
-  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${b.seguido ? "directo" : "con revisión"}${b.propio ? " · mi guion" : ""}`;
+  el.textContent = `${S.ini.modelos[b.modelo]?.nombre || ""}${voz ? " · " + nombreVoz(voz) : ""} · ${b.formato === "horizontal" ? "16:9 · " + Math.round((b.duracion || 180) / 60) + " min" : (b.duracion || 58) + " s"} · ${(b.esqueleto || "subestimado") === "duelo" ? "duelo" : "10 golpes"} · ${b.seguido ? "directo" : "con revisión"}${b.propio ? " · mi guion" : ""}`;
 }
 // se guarda lo que se elige, para la próxima vez
 let _recuerda = null, _pendiente = {};
@@ -763,7 +772,7 @@ function actualizaEstimacion() {
 async function generar() {
   const b = S.borrador;
   const ideas = b.ideas.map((t, i) => [t.trim(), b.nichos[i]]).filter(([t]) => t).map(([texto, n]) => ({ texto, idioma: b.idioma, modelo: b.modelo,
-    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", modo: b.seguido ? "todo" : "guion", propio: !!b.propio }));
+    nicho: n && n !== "sorpresa" ? nicho(n).nombre : "", voz: b.voz, duracion: b.duracion || 58, formato: b.formato || "vertical", esqueleto: b.esqueleto || "subestimado", modo: b.seguido ? "todo" : "guion", propio: !!b.propio }));
   const g = $("#generar");
   g.disabled = true; g.innerHTML = `<span class="giro"></span>Creando…`; $("#errComp").textContent = "";
   try {
@@ -1347,12 +1356,6 @@ async function abreDetalle(n) {
       <div class="cuerpo" id="detCuerpo"><div class="giro" style="color:var(--amber)"></div></div></aside>`;
     $("#velo").onclick = () => cierraDetalle();
     $("#cerrar").onclick = () => cierraDetalle();
-    // la rueda del ratón desliza la barra de botones de lado cuando no caben
-    $("#detBotones").addEventListener("wheel", (e) => {
-      const el = e.currentTarget;
-      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      el.scrollLeft += e.deltaY; e.preventDefault();
-    }, { passive: false });
     $("#detBotones").onclick = (e) => { const b = e.target.closest("[data-a]"); if (b && S.detalle) accion(S.detalle.nombre, b.dataset.a, b); };
     document.body.style.overflow = "hidden";
   }

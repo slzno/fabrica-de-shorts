@@ -839,7 +839,9 @@ select.entrada.mini { background-position: right 8px center; background-size: 14
 /* la ficha: la columna de la derecha no se desplaza; lo largo (progreso, guion, actividad…) se desplaza dentro de su pestaña */
 .cajon .cuerpo { overflow: hidden; align-content: stretch; grid-template-rows: minmax(0, 1fr); }
 .cajon .cuerpo > .reproductor { position: static; align-self: start; }
-.det-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* si lo de arriba (portada, vídeo para TikTok, avisos) no deja sitio a las pestañas, la columna entera se desplaza: las
+   pestañas nunca bajan de 420 px */
+.det-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; scrollbar-width: thin; }
 .det-fijo { flex: none; display: flex; flex-direction: column; gap: 10px; }
 .estado-grande { padding: 14px 16px; gap: 10px; }
 .estado-grande > div:empty { display: none; }
@@ -876,7 +878,8 @@ select.entrada.mini { background-position: right 8px center; background-size: 14
 .coste-det .cifra.suma { border-color: rgba(255,51,85,.3); background: rgba(255,51,85,.06); }
 
 .cajon .pestanas { flex: none; margin: 8px 0 0; }
-.paneles { flex: 1; min-height: 0; }
+.paneles { flex: 1 0 420px; min-height: 420px; display: flex; flex-direction: column; }
+.paneles .panel:not([hidden]) { flex: 1 1 0; min-height: 0; }
 .paneles .panel { height: 100%; overflow: auto; padding: 14px 6px 6px 0; overscroll-behavior: contain; }
 .paneles .panel[hidden] { display: none; }
 .paneles .registro { max-height: none; overflow: visible; }
@@ -982,12 +985,11 @@ select.entrada.mini { background-position: right 8px center; background-size: 14
 /* ---------- la ficha ---------- */
 .cajon { width: min(1180px, 100vw); }
 .cajon .cab { gap: 10px; padding: 12px 18px; }
-/* con muchos botones (un vídeo terminado tiene 9) la barra no cabe: se desliza de lado (también con la rueda) y el
-   título conserva su sitio */
-.cab-acc { display: flex; gap: 8px; flex: 0 1 auto; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
-  scrollbar-width: thin; scrollbar-color: var(--line2) transparent; padding-bottom: 2px; }
+/* con muchos botones (un vídeo terminado tiene 9) se acomodan en varias filas: todos a la vista, y el título conserva su sitio */
+.cajon .cab { flex-wrap: wrap; row-gap: 8px; }
+.cajon .cab h2 { flex: 1 0 180px; }
+.cab-acc { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex: 0 1 auto; min-width: 0; }
 .cab-acc .btn { flex: none; }
-.cajon .cab h2 { min-width: 140px; }
 .cab-acc:empty { display: none; }
 .cajon .cuerpo { --col: 300px; grid-template-columns: var(--col) minmax(0, 1fr); padding: 18px 20px 20px; gap: 22px; }
 

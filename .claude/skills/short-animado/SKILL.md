@@ -119,10 +119,17 @@ Apunta en `investigacion.md` con cuáles la has comparado.
 
 **El tipo de historia se turna** (biblia § 3.1 bis: `raro`, `tu`, `engaño`, `porque`): tu carta dice los tipos de los
 últimos vídeos. **Nunca el del último**, y si uno ya ocupa la mitad de los recientes, otro. Si la idea pide algo que solo
-cabe en un tipo, ese, aunque se repita (y lo dices en el informe). **Todas las historias, de cualquier tipo, llevan la
-fórmula del puente** (biblia § 3.1 ter: lo «mal hecho» a propósito contra una intuición de todos, frente a lo «perfecto»,
-la naturaleza de juez, peligro físico, dos aprietos y lo perfecto destruido a la vista): es lo que va por 992.000
-visualizaciones en Facebook. Si una idea no cabe en el esqueleto, se cambia de idea.
+cabe en un tipo, ese, aunque se repita (y lo dices en el informe). **Todas las historias, de cualquier tipo, llevan el
+esqueleto de su encargo** (`"esqueleto"`; sin él, duelo):
+- **`subestimado`** (lo normal desde el 15-12-2026; biblia § 3.1 quater): algo malo que se repite y nadie entiende, un
+  subestimado que pregunta por qué, una autoridad que se burla, dos arreglos que fallan, una pista dolorosa, un
+  mecanismo que cabe en dos frases y una comparación de casa, una prueba con un número de antes y después («de una de
+  cada diez a una de cada ochenta») y un final injusto. Es el de «parir en la calle»: 83,7 % se quedaron a ver.
+- **`duelo`** (biblia § 3.1 ter): lo «mal hecho» a propósito contra una intuición de todos, frente a lo «perfecto», la
+  naturaleza de juez, peligro físico, dos aprietos y lo perfecto destruido a la vista: el del puente, 992.000
+  visualizaciones en Facebook.
+
+Si una idea no cabe en el esqueleto, se cambia de idea.
 
 **Es una fábula, no un documental** (biblia § 3.1): el mecanismo es el real; la historia, los personajes y las escenas,
 inventados y sin nombres. Un caso histórico o un mito (Troya, una batalla, un invento con nombre y fecha) se cuenta como
@@ -133,8 +140,9 @@ Con la historia elegida, comprueba el hecho central, el mecanismo y cada cifra e
 mecanismo y su comparación cotidiana, el remate); lo comprobado con sus enlaces; y lo que es leyenda o no está claro.
 
 **No pasa si**: la historia, su hecho central o su mecanismo, o el objeto del chiste ya los contó otro vídeo de la fábrica;
-no tiene el esqueleto del puente (biblia § 3.1 ter: lo «mal hecho» contra lo «perfecto», la naturaleza de juez, peligro
-físico y lo perfecto destruido a la vista);
+no cabe en el esqueleto de su encargo (subestimado: el problema que se repite, los dos arreglos que fallan, la pista,
+la explicación en dos frases y el número de antes y después; duelo: lo «mal hecho» contra lo «perfecto», la naturaleza
+de juez, peligro físico y lo perfecto destruido a la vista);
 es del mismo tipo que el vídeo anterior (salvo que la idea solo quepa en ese); falta la línea `Tipo:`;
 falta alguno de los cuatro requisitos (se busca otra historia, aunque la idea viniera dada: se cuenta desde
 otro lado o se cambia, y se dice en el informe), o el hecho central tiene una sola fuente.
@@ -145,15 +153,28 @@ otro lado o se cambia, y se dice en el informe), o el hecho central tiene una so
    guiones enteros de `transcripciones.md` para tener el ritmo en el oído. No se copia ninguna frase. Si no existe, la
    tabla de ganchos de la biblia (§ 3.2) basta.
 2. Escribe **tres ganchos** de moldes distintos y elige el que más promete con menos palabras.
-3. Escribe el guion **en modo duelo** (biblia § 3.1 ter, con sus siete tramos y sus segundos), en el idioma del encargo y con sus reglas (§ 3.6): escrito de
-   primeras en ese idioma, no traducido.
+3. Escribe el guion **con el esqueleto de su encargo**: **subestimado**, los diez golpes de la biblia § 3.1 quater con
+   sus segundos (y lo que lo hace enganchar más: nunca 6 s sin golpe nuevo, el apodo, cada burla más cruel, los dos
+   números en el mismo formato, el final injusto que empalma con el principio); **duelo**, los siete tramos del § 3.1
+   ter. En el idioma del encargo y con sus reglas (§ 3.6): escrito de primeras en ese idioma, no traducido.
 4. `V/guion.txt`: **solo lo que dice la voz, una frase por línea**, sin acotaciones ni títulos. Las cifras, en letra («doce
    metros», «thirty-nine feet»), para que la voz no las lea a su manera.
-5. `V/guion.md`: los tres ganchos y por qué ganó uno, el guion con su tramo al lado de cada frase (gancho, apuesta, rivales,
-   burla, premio, algo raro, peor día) y la cuenta de palabras (`wc -w V/guion.txt`: se cuenta con la orden, no a ojo).
+5. `V/guion.md`: los tres ganchos y por qué ganó uno, el guion con su tramo al lado de cada frase (subestimado: los diez
+   golpes; duelo: gancho, apuesta, rivales, burla, premio, algo raro, peor día) y la cuenta de palabras (`wc -w
+   V/guion.txt`: se cuenta con la orden, no a ojo).
+5 bis. **Subestimado**: `V/golpes.json`, una etiqueta por cada línea de `guion.txt`, en el mismo orden (`paradoja`,
+   `numero`, `pregunta`, `burla`, `fracaso`, `siguen`, `pista`, `espera`, `explicacion`, `comparacion`, `prueba`,
+   `final`, o `""` si la frase sigue el golpe de la anterior), y **`python herramientas/guion.py V --sin-tiempos` tiene
+   que pasar** antes de locutar (no gasta nada). Lo que diga, se arregla en el guion: es el que mide los diez golpes,
+   el largo de las frases, los números y el arranque.
 6. Llama al **`verificador`** con el nombre del vídeo y aplica sus correcciones (`V/verificacion.md`).
 
-**No pasa si**: tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 200 a
+**No pasa si** (subestimado): `guion.py --sin-tiempos` no pasa; tiene menos o más palabras de las que dice tu carta;
+la explicación se sale del golpe 8 (la voz explica en otro sitio); falta el apodo; el final se arregla o tiene
+moraleja; se ve o se cuenta sangre o una herida; la voz dice un nombre propio, un año o un país; o el verificador dice
+«no se sostiene».
+
+**No pasa si** (duelo): tiene menos o más palabras de las que dice tu carta para la duración del encargo (para 58 s, de 200 a
 215); no es un duelo (biblia § 3.1 ter: el estrella lo hace perfecto, el más joven y raro hace lo tonto a propósito, una
 autoridad juzga y se burla); la primera frase no se entiende sola o no lleva un número; la apuesta («Verás,» + solo uno
 gana y el que pierde paga caro) no está dicha antes del segundo 6; falta la burla de 4 a 7 palabras con su apodo, el
@@ -188,8 +209,12 @@ Dice cuántas palabras, a qué ritmo y cuánto dura. `V/voz/palabras.json` es la
 - Volver a apretar (`--pps`, `--pausa-max`) no gasta crédito y **cambia todos los segundos, pero no los índices**; cambiar
   una letra de `guion.txt` vuelve a llamar a la voz. Por eso nada se ata a segundos escritos a mano.
 
+**Subestimado**: con la voz hecha, **`python herramientas/guion.py V`** (ahora con los tiempos): la voz desde el cuadro 0,
+la paradoja dicha antes de 4 s, el número antes de 9 s y **ningún hueco de más de 6 s sin golpe nuevo**. Si marca un
+hueco, parte o acorta esas frases (o mete una burla, una pregunta o un número) y locuta otra vez.
+
 **No pasa si**: el vídeo (la voz más 0,35 s) no queda entre `duracion_min` y `duracion_max` del encargo (sin ellos, entre 55 y
-67 s), o el ritmo queda por debajo de 3,5 palabras por segundo.
+67 s), el ritmo queda por debajo de 3,5 palabras por segundo, o (subestimado) `guion.py V` no pasa.
 
 ## Puerta 4 · El plan de planos (deja `V/planos.md`)
 
@@ -213,7 +238,13 @@ Reglas (biblia § 5):
   que **revela el mecanismo** y acaba en el desastre.
 - Cómo se pasa de un plano al siguiente (corte, seguir un objeto, barrido, fundido, destello, entrar por un hueco) y dónde
   va cada efecto de sonido (en qué palabra).
-- **El duelo se ve** (biblia § 5.1): lo feo y lo perfecto **en el mismo cuadro** en el gancho, en la burla y en el final;
+- **Subestimado, lo que se ve** (biblia § 3.1 quater): **el primer cuadro ya es la paradoja en movimiento** (la mujer
+  pariendo en la calle con el hospital detrás), nunca un plano general vacío; **los dos números en pantalla**, grandes,
+  en un letrero o una pizarra del plató (el golpe 2 y la prueba: «1 DE CADA 10» → «1 DE CADA 80»); la burla con el
+  subestimado y la autoridad en el mismo cuadro; la pista dolorosa contada sin sangre ni heridas (la silla vacía, el
+  sombrero en el suelo); y **el último plano empalma con el primero**: el mismo plató y el mismo encuadre que el
+  gancho, para que el vídeo dé la vuelta sin que se note el corte. Sin transición ni fundido al final.
+- **Duelo, lo que se ve** (biblia § 5.1): lo feo y lo perfecto **en el mismo cuadro** en el gancho, en la burla y en el final;
   **un letrero grande** en pantalla en el gancho o en la apuesta («¡UN SOLO PUENTE!»); y **el último plano, el premio
   cayendo o roto**. Nadie muerto ni herido en pantalla.
 - Deja libre la franja de los subtítulos (del 62 al 78 % de la altura): ninguna cara ni objeto clave ahí.
@@ -317,6 +348,9 @@ Lo hace el `sonidista` mientras se levantan los platós (5.2). Cuando vuelva, co
 efectos, cada uno en una palabra en la que pasa algo que se ve, y que `python herramientas/mezcla.py V --solo-audio` no
 avisa de nada. Si al montar los actos cambió dónde pasa algo, corrige su `palabra` en `V/sonido.json` y vuelve a mezclar.
 
+**Subestimado**: el vídeo corta en seco y da la vuelta, así que la música **no se apaga al final** (`"salida": 0.05` en
+la música de `sonido.json`) y el último efecto cae en la última palabra.
+
 **No pasa si**: no hay música, hay menos de 10 efectos, o la mezcla avisa de algo.
 
 ## Puerta 7 · La previa y la crítica (deja `V/renders/previa.mp4` y `V/critica-*.json`)
@@ -385,6 +419,10 @@ Facebook (200):
 Etiquetas (YouTube):
 …, …, … (hasta 15, separadas por comas)
 
+Comentario fijado:
+<subestimado: una pregunta corta que divida a la gente sobre el final injusto («¿Tú lo habrías echado o le habrías hecho
+caso?»); se publica como primer comentario y se fija. En un duelo, también vale: «¿Tú habrías apostado por el raro?»>
+
 <los créditos que puso la mezcla, sin tocar>
 ```
 
@@ -393,6 +431,8 @@ así, que aquí nadie contesta:
 - **Los moldes del modo duelo** (el dueño, 13-12-2026): en español, «Todos se rieron de su ___», «Le dijeron el ___ por
   ___» o «Le echó ___ a su ___ y todos se rieron»; en inglés, «Everyone laughed at his ___», «They called him ___ for
   ___» o «He put ___ in his ___ and everyone laughed». De 60 caracteres como mucho, sin contar el final.
+- **Con el subestimado**, además: la paradoja tal cual («Parir en la calle era más seguro»), «Lo echaron por tener
+  razón sobre ___», «Se rieron de él por preguntar por qué ___»; en inglés, «They fired him for being right about ___».
 - **Títulos** (`yt-package`): escribe diez en `V/tmp/titulos.txt` (uno por línea), pásalos por
   `python .claude/skills/yt-package/title.py V/tmp/titulos.txt` (con `python`, no `python3`) y quédate con los tres
   mejores para «Títulos posibles»: menos de 60 caracteres, y lo esencial (el sujeto y lo raro) dentro de los primeros

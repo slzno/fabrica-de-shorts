@@ -635,6 +635,35 @@
    "huella": "395394a89012",
    "fecha": "2026-12-09"
   },
+  "cerro-1a3f": {
+   "id": "cerro-1a3f",
+   "plato": "cerro",
+   "version": 1,
+   "de": "le-hizo-agujeros-su-propio-1a3f",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Le hizo agujeros a su propio muro, uno cada metro.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató `cerro`: las afueras de un pueblo de montaña al pie de un cerro. Dos muros de contención en fila (el liso del\nmaestro a la izquierda, el colador del joven a la derecha) sostienen un terraplén de lodo que sube hasta el cerro;\ndelante (+Z) el camino de tierra y las casas del pueblo. La franja x −8..0, z 0,5..10 queda libre (por ahí salen los\ntrozos del liso cuando truena), salvo el montón de lodo de la marca `lodo`.",
+   "objetos": [
+    {
+     "nombre": "cerro_muro",
+     "desc": ""
+    },
+    {
+     "nombre": "cerro_terraplen",
+     "desc": "Terraplén de lodo detrás de dos muros de contención (cara delantera en z = −0,27, a 2,42 m) que sube hasta un cerro de hierba de ~20 m en z ≈ −28. alturaTerraplen(x, z) da la y del terreno."
+    }
+   ],
+   "piezas": [
+    "cerro-muro.js",
+    "cerro-terraplen.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "734c96827e2c",
+   "huella": "e31d841b29c5",
+   "fecha": "2026-12-14"
+  },
   "cima-e836": {
    "id": "cima-e836",
    "plato": "cima",
@@ -1208,10 +1237,11 @@
   "feria-cd48": {
    "id": "feria-cd48",
    "plato": "plaza",
-   "version": 2,
+   "version": 3,
    "de": "actua-como-guionista-director-youtube-cd48",
    "mejorado_en": [
-    "dejo-hueco-entre-cada-riel-5f24"
+    "dejo-hueco-entre-cada-riel-5f24",
+    "le-hizo-agujeros-su-propio-1a3f"
    ],
    "usado_en": [
     "dejo-hueco-entre-cada-riel-5f24",
@@ -1219,13 +1249,13 @@
    ],
    "titulo_video": "Él dejó su heno tirado al sol tres días más, mientras el pueblo ya lo guardaba.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «plaza»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,\npúblico vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.",
+   "que_es": "v1 (python herramientas/libreria.py ver feria-cd48)\nPlató «plaza»: plaza de pueblo en fiesta de verano, de día. Tarima del alcalde a la derecha del fondo,\npúblico vitoreando a la izquierda y en medio; la marca del Tortuga delante, con el público detrás.",
    "objetos": [],
    "piezas": [],
-   "foto": "foto.jpg",
-   "motor": "3a894e72ccb1",
-   "huella": "ec7be281e820",
-   "fecha": "2026-12-13"
+   "foto": "",
+   "motor": "734c96827e2c",
+   "huella": "323e24297832",
+   "fecha": "2026-12-14"
   },
   "fuerte-3aea": {
    "id": "fuerte-3aea",
@@ -1732,24 +1762,32 @@
   },
   "longxi-ec44": {
    "id": "longxi-ec44",
-   "plato": "aldea",
-   "version": 2,
+   "plato": "longxi",
+   "version": 3,
    "de": "actua-como-guionista-director-youtube-ec44",
    "mejorado_en": [
-    "datos-este-video-duracion-58-daf9"
+    "datos-este-video-duracion-58-daf9",
+    "actua-como-guionista-director-youtube-ec44"
    ],
    "usado_en": [
     "datos-este-video-duracion-58-daf9"
    ],
    "titulo_video": "Él fundió una jarra de bronce de dos metros, con ocho dragones que escupen bolitas.",
    "idioma_video": "es-MX",
-   "que_es": "Aldea de chozas de adobe y paja en un valle, entre dos cerros: la choza de la abuela y, enfrente, la de la vecina,\ncon un patio entre las dos, el pozo, el camino de entrada con el carro y, a lo lejos en el valle, el pueblo de al lado.\nCerros: montana facetada de radio R y alto H; la ladera hacia el pueblo baja casi en línea recta.",
-   "objetos": [],
-   "piezas": [],
+   "que_es": "Longxi: pueblo de chozas de adobe en un valle de la frontera oeste (China Han, s. II), entre dos cerros que se derrumban.",
+   "objetos": [
+    {
+     "nombre": "longxi_grieta",
+     "desc": "Grieta oscura en zigzag pegada al suelo, a lo largo de X (`largo` 24 m, `ancho` 1,2). partes.raja: visible + scale.z (0→1) la abren."
+    }
+   ],
+   "piezas": [
+    "longxi-grieta.js"
+   ],
    "foto": "foto.jpg",
    "motor": "3a894e72ccb1",
-   "huella": "445b261b5c41",
-   "fecha": "2026-12-11"
+   "huella": "1aaacdf1e591",
+   "fecha": "2026-12-14"
   },
   "malecon-1f87": {
    "id": "malecon-1f87",
@@ -3029,6 +3067,40 @@
    "motor": "3a894e72ccb1",
    "huella": "b1f9d545983a",
    "fecha": "2026-12-10"
+  },
+  "tormenta-1a3f": {
+   "id": "tormenta-1a3f",
+   "plato": "tormenta",
+   "version": 1,
+   "de": "le-hizo-agujeros-su-propio-1a3f",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Le hizo agujeros a su propio muro, uno cada metro.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató `tormenta`: el mismo `cerro` de noche con aguacero. Mismas marcas y mismos id (liso, colador, terraplen, monton,\ncarretilla, farola, cubo); además `lluvia` (piezas.lluvia.visible = false la oculta en un plano).",
+   "objetos": [
+    {
+     "nombre": "cerro_muro",
+     "desc": ""
+    },
+    {
+     "nombre": "cerro_terraplen",
+     "desc": "Terraplén de lodo detrás de dos muros de contención (cara delantera en z = −0,27, a 2,42 m) que sube hasta un cerro de hierba de ~20 m en z ≈ −28. alturaTerraplen(x, z) da la y del terreno."
+    },
+    {
+     "nombre": "malecon_lluvia",
+     "desc": "Lluvia: `n` trazos inclinados que caen solos dentro de `zona` [x0, z0, x1, z1] (de y = 0 a `alto`). Sin tinta."
+    }
+   ],
+   "piezas": [
+    "cerro-muro.js",
+    "cerro-terraplen.js",
+    "malecon-lluvia.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "734c96827e2c",
+   "huella": "5f8854abafb9",
+   "fecha": "2026-12-14"
   },
   "torno-3e9a": {
    "id": "torno-3e9a",
