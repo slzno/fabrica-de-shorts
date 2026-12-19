@@ -1,116 +1,178 @@
-// campamento — el hospital de campaña de una guerra antigua (exterior). Planos 2, 6, 11 y 17.
-// Viejo a la izquierda (x −4,5), elegante a la derecha (x 4,6), camino de tierra entre las dos a lo largo de Z.
-import '../piezas/medicina.js';
+ v1 (python herramientas/libreria.py ver campamento-77b2)
+// campamento — campamento de refugiados INUNDADO (exterior). Planos 1, 2, 4-15, 17-19.
+// Agua marrón-azulada a y = 0,45 (rodillas) en todo el llano; la gente va a y = 0 y el agua la tapa hasta la rodilla.
+// Zona seca de la derecha: tarima (alto 0,8) con la tienda blanca y azul del jefe y su mesa. Zona seca de la izquierda:
+// islote (cima y = 0,7) con árboles y camillas. Detrás, a la izquierda: islote pequeño (cima y = 0,6) con hoguera y pizarra.
+//
+// MARCAS
+//   gancho        [-1.0, 0,    2.0]   centro del primer plano: niños en el agua, Cantimplora en medio
+//   cantimplora   [-0.7, 0,    2.3]
+//   ninos         [-1.4, 0,   -0.4]   centro de la multitud `ninos` (z −1,6..0,8; deja libre el gancho)
+//   camillas      [ 3.4, 0,    2.8]   las tres camillas del agua (la de delante, z 3,8, vacía con sombrerito)
+//   cartel3       [ 2.2, 0,    1.6]   delante del cartel «1 DE CADA 3»
+//   cartel30      [ 4.7, 0,    1.6]   delante del cartel «1 DE CADA 30»
+//   jefe          [ 8.2, 0.8,  1.0]   de pie en la tarima, a la derecha de la mesa
+//   mesa_jefe     [ 7.1, 0.8,  1.0]
+//   arboles       [-9.8, 0.7,  0.4]   Cantimplora a la sombra de los árboles (islote)
+//   camilla_arbol [-11.2, 0.7, -0.6]  camilla bajo el árbol (vacía en el plano 9)
+//   hermanita     [-11.9, 0.7,  2.9]  delante de su camilla
+//   nino1         [-9.6, 0.7,  2.9]   delante de la camilla de al lado
+//   abuela        [-8.4, 0.7,  3.3]
+//   hoguera       [-5.0, 0.6, -5.0]   junto al fuego (islote de atrás)
+//   pizarra       [-2.0, 0.6, -6.0]   a la derecha de la pizarra, señalándola
+// ID
+//   contrato (sobre la mesa del jefe), cartel3, cartel30, pizarra (partes.linea1 / linea2), sombrerito (partes.sombrero),
+//   tienda_jefe, luz_jefe (partes.hueco), mesa_jefe, camilla_vacia, camilla_arbol, camilla_hermanita, camilla_nino1,
+//   piloncillo (sal y piloncillo junto a la camilla de nino1), cubo1, cubo2, agua
 import '../piezas/campamento-piezas.js';
+import '../piezas/campamento-agua.js';
+import '../piezas/suero.js';
 
-const RV = 1.7, RE = 2.5;                  // radios de las dos tiendas
-const TV = [-4.5, 0, -2.2], TE = [4.6, 0, -3.2];
+const AGUA = 0.45, TAR = 0.8, IS1 = 0.7, IS2 = 0.6;
+const TE = [8.6, TAR, -2.0], RE = 2.4;     // tienda del jefe sobre la tarima
 
 export default {
   luz: 'dia',
   cielo: { nubes: 9 },
-  suelo: { textura: { tipo: 'tierra', color: '#c99a62' } },
+  suelo: { textura: { tipo: 'tierra', color: '#8a6a45' } },
   fondos: [
     { tipo: 'montanas', distancia: 480, alto: 140, base: -8, color: '#8e86c4', semilla: 3 },
     { tipo: 'colinas', distancia: 260, alto: 48, base: -3, color: '#7fae4a', semilla: 5 },
     { tipo: 'colinas', distancia: 130, alto: 20, base: -2, color: '#a7b14e', semilla: 8 },
   ],
   marcas: {
-    entrada_viejo: [TV[0], 0, TV[2] + RV + 0.9],          // [-4.5, 0, 0.4]
-    entrada_elegante: [TE[0], 0, TE[2] + RE + 0.9],       // [4.6, 0, 0.2]
-    camino: [0, 0, 1.2],
-    tiradores: [-1.0, 0, 2.8],
-    general: [0.3, 0, -13],
-    sentado: [-2.9, 0, 0.9],                               // tocón junto a la tienda del viejo (soldado con taza)
-    hoguera: [-1.6, 0, -4.2],
+    gancho: [-1.0, 0, 2.0],
+    cantimplora: [-0.7, 0, 2.3],
+    ninos: [-1.4, 0, -0.4],
+    camillas: [3.4, 0, 2.8],
+    cartel3: [2.2, 0, 1.6],
+    cartel30: [4.7, 0, 1.6],
+    jefe: [8.2, TAR, 1.0],
+    mesa_jefe: [7.1, TAR, 1.0],
+    arboles: [-9.8, IS1, 0.4],
+    camilla_arbol: [-11.2, IS1, -0.6],
+    hermanita: [-11.9, IS1, 2.9],
+    nino1: [-9.6, IS1, 2.9],
+    abuela: [-8.4, IS1, 3.3],
+    hoguera: [-5.0, IS2, -5.0],
+    pizarra: [-2.0, IS2, -6.0],
   },
   piezas: [
-    // el camino entre las dos tiendas
-    ['camino', { en: [0, 0.012, -7], largo: 34, ancho: 2.6, color: '#b07a48' }],
+    // el agua de la inundación
+    ['campamento_agua', { en: [0, AGUA, -60], ancho: 240, fondo: 200, color: '#5a8a98', id: 'agua' }],
 
-    // las dos tiendas protagonistas
-    ['tienda', { en: TV, radio: RV, alto: 3.3, color: '#d9a441', color2: '#6b7a2a', id: 'tienda_viejo' }],
-    ['tienda', { en: TE, radio: RE, alto: 4.6, color: '#f7f5ee', color2: '#2b5fd6', id: 'tienda_elegante' }],
-    ['campamento_puerta_luz', { en: [TE[0], 0, TE[2] + RE + 0.09], id: 'luz_elegante' }],
-    ['campamento_puerta_luz', { en: [TV[0], 0, TV[2] + RV + 0.09], color: '#ffb54d', fuerza: 1.2, potencia: 1.4, alcance: 5, id: 'luz_viejo' }],
+    // ── zona seca de la derecha: la tarima del jefe ──
+    ['tarima', { en: [8.6, 0, -1.4], ancho: 6.2, fondo: 6.6, alto: TAR, color: '#c99a62', faldon: '#2b5fd6' }],
+    ['tienda', { en: TE, radio: RE, alto: 4.4, color: '#f7f5ee', color2: '#2b5fd6', id: 'tienda_jefe' }],
+    ['campamento_puerta_luz', { en: [TE[0], TAR, TE[2] + RE + 0.09], id: 'luz_jefe' }],
+    ['mesa_simple', { en: [7.1, TAR + 0.01, 0.7], ancho: 1.3, mantel: '#ffffff', id: 'mesa_jefe' }],
+    ['contrato', { en: [7.0, TAR + 0.77, 0.45], ancho: 0.4, tumbado: true, id: 'contrato' }],
+    ['jarra', { en: [7.55, TAR + 0.77, 0.55] }],
+    ['antorcha', { en: [5.85, TAR, 1.5], pie: true, fuerza: 1.8 }],
+    ['antorcha', { en: [11.3, TAR, 0.6], pie: true, fuerza: 1.8, luz: false }],
+    ['barril', { en: [10.8, TAR, -0.6], alto: 0.9 }],
+    ['caja', { en: [10.9, TAR, -3.8], tam: 0.7, gira: 15 }],
+    ['estandarte', { en: [10.9, 4.9, -4.3], mastil: true, color: '#2b5fd6', color2: '#ffffff', emblema: 'estrella' }],
 
-    // junto al viejo: hoguera, tocón, cazo, leña
-    ['hoguera', { en: [-1.6, 0, -4.2], alcance: 11 }],
-    ['tocon', { en: [-2.9, 0, 0.5] }],
-    ['cubo', { en: [-6.4, 0, 0.3], agua: '#6a4a2a', color: '#8a8f9c' }],
-    ['tronco', { en: [-2.6, 0, -5.4], gira: 25, largo: 1.8 }],
-    ['saco', { en: [-6.6, 0, -1.0], color: '#b9935e' }],
-    ['antorcha', { en: [-6.4, 0, 0.9], pie: true, fuerza: 1.6, alcance: 6 }],
+    // ── en el agua, centro-delante: camillas y carteles ──
+    ['campamento_camilla', { en: [3.4, 0, 1.9], escala: [1, 1.8, 1], mancha: null, color: '#f3e3b5' }],
+    ['campamento_camilla', { en: [3.3, 0, 2.85], escala: [1, 1.8, 1], mancha: null, color: '#cfe3e8' }],
+    ['campamento_camilla', { en: [3.5, 0, 3.8], escala: [1, 1.8, 1], mancha: null, color: '#efe6cf', id: 'camilla_vacia' }],
+    ['campamento_sombrerito', { en: [3.9, AGUA + 0.02, 4.75], id: 'sombrerito' }],
+    ['cartel', { en: [2.2, 0, 0.8], tipo: 'poste', texto: '1 DE CADA 3', ancho: 2.0, altoCartel: 0.8, alto: 2.7, fondo: '#8e1b22', colorTexto: '#ffffff', id: 'cartel3' }],
+    ['cartel', { en: [4.7, 0, 0.8], tipo: 'poste', texto: '1 DE CADA 30', ancho: 2.0, altoCartel: 0.8, alto: 2.7, fondo: '#2e8b3e', colorTexto: '#ffffff', id: 'cartel30' }],
 
-    // junto al elegante: el barril del serrucho, mesa de instrumentos, camilla
-    ['barril', { en: [7.1, 0, 0.1], alto: 0.95, id: 'barril_serrucho' }],
-    ['med-serrucho', { en: [7.05, 1.0, 0.12], gira: [0, 0, -38], largo: 0.75, id: 'serrucho' }],
-    ['barril', { en: [7.9, 0, -0.9] }],
-    ['barril', { en: [8.6, 0, 0.2], alto: 0.8 }],
-    ['mesa_simple', { en: [8.3, 0, -2.6], gira: -15, ancho: 1.3, mantel: '#ffffff' }],
-    ['jarra', { en: [8.0, 0.76, -2.5] }],
-    ['cubo', { en: [8.6, 0.76, -2.7], agua: '#9b1f2a' }],
-    ['campamento_camilla', { en: [2.5, 0, 1.4], gira: 90 }],
-    ['antorcha', { en: [3.4, 0, 0.0], pie: true, fuerza: 1.8 }],
-    ['antorcha', { en: [5.9, 0, 0.0], pie: true, fuerza: 1.8 }],
-    ['estandarte', { en: [7.3, 4.2, -4.6], mastil: true, color: '#2b5fd6', color2: '#ffffff', emblema: 'cruz' }],
+    // cubetas y trapos flotando alrededor del gancho
+    ['cubo', { en: [-2.4, AGUA - 0.1, 3.3], agua: '#7fc4e6', color: '#3f8fd0', id: 'cubo1' }],
+    ['cubo', { en: [0.6, AGUA - 0.12, 3.6], agua: '#7fc4e6', color: '#d8543c', id: 'cubo2' }],
+    ['cubo', { en: [-4.6, AGUA - 0.15, 1.2], agua: null, color: '#e0b43c' }],
+    ['campamento_trapo', { en: [-3.3, AGUA + 0.01, 4.6], gira: 30, color: '#e04f8a' }],
+    ['campamento_trapo', { en: [1.4, AGUA + 0.01, 5.6], gira: -50, color: '#4fb0d8' }],
+    ['campamento_sombrerito', { en: [-5.4, AGUA + 0.02, -1.6], color: '#e8a04c' }],
 
-    // primer término
-    ['fardo', { en: [-7.6, 0, 2.6], n: 4, semilla: 2 }],
-    ['caja', { en: [5.6, 0, 3.6], gira: 20, tam: 0.7 }],
-    ['roca', { en: [-5.6, 0, 4.4], tam: 0.6, semilla: 3 }],
-    ['hierba', { en: [9.5, 0, 3.0], ancho: 1.2 }],
-    ['campamento_camilla', { en: [-6.8, 0, 5.6], gira: 15, mancha: '#8a1f2a' }],
-    ['barril', { en: [6.4, 0, 6.8], alto: 0.9 }],
-    ['saco', { en: [7.3, 0, 7.4], tumbado: true }],
-    ['caja', { en: [-9.5, 0, 7.5], gira: -15, tam: 0.8 }],
-    ['fardo', { en: [9.0, 0, 9.5], n: 3, semilla: 7 }],
-    ['roca', { en: [3.2, 0, 10.5], tam: 0.7, semilla: 9 }],
-    ['hierba', { en: [-9.0, 0, 4.0], ancho: 1.0, semilla: 4 }],
+    // ── zona seca de la izquierda: islote con árboles y camillas ──
+    ['campamento_islote', { en: [-11, 0, 0.5], radio: 4.8, alto: IS1 }],
+    ['arbol', { en: [-12.3, IS1, -1.9], alto: 5.2, semilla: 2, color: '#3f9a3a' }],
+    ['arbol', { en: [-9.6, IS1, -2.4], alto: 4.6, semilla: 5, color: '#57b040' }],
+    ['arbol', { en: [-13.8, IS1, 1.2], alto: 4.4, semilla: 7, color: '#4aa83c' }],
+    ['campamento_camilla', { en: [-11.2, IS1, -0.9], mancha: null, color: '#f0d9a8', id: 'camilla_arbol' }],
+    ['campamento_camilla', { en: [-11.9, IS1, 2.3], mancha: null, color: '#f4c6d6', id: 'camilla_hermanita' }],
+    ['campamento_camilla', { en: [-9.6, IS1, 2.3], mancha: null, color: '#f6e7a0', id: 'camilla_nino1' }],
+    ['suero_piloncillo', { en: [-9.0, IS1 + 0.47, 2.3], escala: 1.6, id: 'piloncillo' }],
+    ['cubo', { en: [-10.75, IS1, 2.0], agua: '#a9dcf2', color: '#8a8f9c' }],
+    ['fardo', { en: [-14.6, IS1, -0.8], n: 3, semilla: 5 }],
+    ['saco', { en: [-8.2, IS1, -1.5], color: '#b9935e' }],
+    ['antorcha', { en: [-14.0, IS1, 3.3], pie: true, fuerza: 1.6, alcance: 6 }],
+    ['hierba', { en: [-7.4, IS1, 3.6], ancho: 1.0, semilla: 4 }],
 
-    // medio y fondo del campamento
-    ['carro', { en: [-8.6, 0, -5.5], gira: 25, carga: 'sacos' }],
-    ['fardo', { en: [-6.8, 0, -6.6], n: 3, semilla: 5 }],
-    ['valla', { en: [-6.5, 0, -8.6], largo: 9 }],
-    ['valla', { en: [6.8, 0, -8.6], largo: 9.5 }],
-    ['tienda', { en: [-4.2, 0, -12], radio: 1.3, alto: 2.7, color: '#e8dcbc', color2: '#8a6a45' }],
-    ['tienda', { en: [3.6, 0, -13], radio: 1.4, alto: 2.8, color: '#d9cba7', color2: '#a33a2c' }],
-    ['tienda', { en: [-8.8, 0, -15], radio: 1.5, alto: 2.9, color: '#c8b48a', color2: '#5f6f2b' }],
-    ['tienda', { en: [8.8, 0, -16], radio: 1.3, alto: 2.7, color: '#eee2c4', color2: '#3a5aa8' }],
-    ['tienda', { en: [-2.4, 0, -20], radio: 1.2, alto: 2.5, color: '#d6c69e', color2: '#8a6a45' }],
-    ['tienda', { en: [5.5, 0, -22], radio: 1.2, alto: 2.5, color: '#e2d4b0', color2: '#a33a2c' }],
-    ['canon', { en: [-12, 0, -10], gira: 30 }],
-    ['barril', { fila: { desde: [11, 0, -6], hasta: [11, 0, -9], n: 3 } }],
-    ['hoguera', { en: [6.8, 0, -18], tam: 0.8, fuerza: 2, alcance: 7 }],
-    ['estandarte', { en: [-0.3, 5.5, -26], mastil: true, color: '#c0392b', color2: '#f2c230', emblema: 'estrella' }],
-    ['roca', { en: [12, 0, -4], tam: 1.3, semilla: 7, musgo: true }],
-    ['arbol', { dispersa: { n: 14, zona: [-45, -60, 45, -28], semilla: 4, escala: [0.8, 1.4], separa: 6 }, tipo: 'pino', color: '#3f8a3a' }],
-    ['arbusto', { dispersa: { n: 8, zona: [-22, -26, 22, -10], semilla: 6, libre: [[0, -18, 4]], separa: 4, escala: [0.7, 1.1] }, color: '#6f9a3e' }],
+    // ── islote de atrás: hoguera y pizarra ──
+    ['campamento_islote', { en: [-4.0, 0, -6.4], radio: 3.4, alto: IS2, tierra: '#8f6038', hierba: '#86b84a' }],
+    ['hoguera', { en: [-5.4, IS2, -6.0], alcance: 11 }],
+    ['campamento_pizarra', { en: [-3.6, IS2, -7.2], id: 'pizarra' }],
+    ['tronco', { en: [-5.6, IS2, -4.6], gira: 15, largo: 1.4 }],
+    ['roca', { en: [-6.6, IS2, -7.4], tam: 0.6, semilla: 3 }],
+
+    // tiendas pobres en el agua (lona desvaída)
+    ['tienda', { en: [0.8, 0, -5.6], radio: 1.6, alto: 3.0, color: '#e3c27a', color2: '#3f8f9c' }],
+    ['tienda', { en: [4.2, 0, -9.6], radio: 1.4, alto: 2.8, color: '#d99a7a', color2: '#5a4f9a' }],
+    ['tienda', { en: [-1.2, 0, -11.5], radio: 1.4, alto: 2.7, color: '#c9d48a', color2: '#a0503a' }],
+    ['tienda', { en: [-8.0, 0, -11.5], radio: 1.5, alto: 2.9, color: '#e0cf9a', color2: '#2f7f6a' }],
+    ['tienda', { en: [9.5, 0, -9.5], radio: 1.3, alto: 2.7, color: '#a9c7d6', color2: '#c0703a' }],
+    ['tienda', { en: [-12.5, 0, -7.6], radio: 1.3, alto: 2.6, color: '#e8b8a0', color2: '#5f6f2b' }],
+    ['tienda', { en: [-4.2, 0, -16], radio: 1.3, alto: 2.7, color: '#e8dcbc', color2: '#8a6a45' }],
+    ['tienda', { en: [3.6, 0, -16], radio: 1.4, alto: 2.8, color: '#d9cba7', color2: '#a33a2c' }],
+    ['tienda', { en: [-10, 0, -19], radio: 1.5, alto: 2.9, color: '#c8b48a', color2: '#5f6f2b' }],
+    ['tienda', { en: [10, 0, -18], radio: 1.3, alto: 2.7, color: '#eee2c4', color2: '#3a5aa8' }],
+    ['tienda', { en: [-0.4, 0, -23], radio: 1.2, alto: 2.5, color: '#d6c69e', color2: '#8a6a45' }],
+    ['campamento_tendedero', { en: [2.6, 0, -7.6], largo: 4.2 }],
+    ['campamento_tendedero', { en: [-9.5, 0, -14.5], largo: 3.4, ropa: ['#3fa0e0', '#f2c230', '#e8434b', '#ffffff'] }],
+
+    // primer término: juncos, cajas y barriles medio hundidos
+    ['juncos', { en: [-6.2, 0, 6.2], semilla: 2 }],
+    ['juncos', { en: [6.4, 0, 6.6], n: 9, semilla: 4 }],
+    ['juncos', { en: [-3.6, 0, 8.2], n: 6, semilla: 6 }],
+    ['juncos', { en: [-5.7, 0, 2.5], n: 5, semilla: 8 }],
+    ['caja', { en: [1.8, -0.1, 6.0], tam: 0.75, gira: 25 }],
+    ['barril', { en: [11.9, 0, 3.6], alto: 0.9 }],
+    ['barril', { en: [12.6, -0.2, 4.6], alto: 0.9, color: '#8a5a33' }],
+    ['fardo', { en: [-7.4, 0.1, 5.0], n: 2, semilla: 3 }],
+    ['campamento_trapo', { en: [-2.2, AGUA + 0.01, 6.6], gira: 70, color: '#f2c230' }],
+    ['campamento_trapo', { en: [0.4, AGUA + 0.01, 7.6], gira: -20, color: '#b55fd0' }],
+    ['cubo', { en: [-0.3, AGUA - 0.14, 5.9], agua: null, color: '#3fbf8f', gira: 40 }],
+    ['caja', { en: [-4.2, -0.15, 5.6], tam: 0.7, gira: 35, tipo: 'carton' }],
+    ['juncos', { en: [2.6, 0, 8.0], n: 6, semilla: 9 }],
+    ['saco', { en: [-6.6, IS2, -5.4], color: '#b9935e' }],
+    ['cubo', { en: [-6.0, IS2, -4.4], agua: '#a9dcf2', color: '#8a8f9c' }],
+    ['roca', { en: [-1.4, IS2, -5.1], tam: 0.45, semilla: 6 }],
+    ['caja', { en: [-1.6, -0.2, -3.6], tam: 0.8, gira: -15, tipo: 'carton' }],
+
+    // fondo: carro hundido, barriles, colinas y árboles lejanos
+    ['carro', { en: [-15.5, 0, -4.5], gira: 25, carga: 'sacos' }],
+    ['barril', { fila: { desde: [13, 0, -5], hasta: [13, 0, -8], n: 3 } }],
+    ['roca', { en: [13, 0, -2], tam: 1.3, semilla: 7, musgo: true }],
     ['colina', { en: [-26, 0, -40], radio: 16, alto: 5, color: '#8fae4e' }],
     ['colina', { en: [24, 0, -46], radio: 18, alto: 6, color: '#7fa046' }],
-
-    // las tres botas (las lanza la historia)
-    ['med-bota', { en: [-1.6, 0.01, 2.2], gira: 30, id: 'bota1' }],
-    ['med-bota', { en: [-0.7, 0.01, 2.6], gira: -70, id: 'bota2' }],
-    ['med-bota', { en: [-1.9, 0.01, 3.3], gira: 150, id: 'bota3' }],
+    ['arbol', { dispersa: { n: 14, zona: [-45, -60, 45, -30], semilla: 4, escala: [0.8, 1.4], separa: 6 }, tipo: 'pino', color: '#3f8a3a' }],
   ],
   multitudes: {
-    soldados: {
-      tipo: 'grupo', en: [0.4, 0, 3.6], n: 8, zona: [2.6, 1.8], mira: 'izq', semilla: 4, variantes: 4,
-      base: { cuerpo: 'tubo', ropa: { color: '#7d8fa6', patron: 'botones' }, sombrero: 'gorra',
-              variantes: { colores: ['#7d8fa6', '#8a9ab0', '#6f8199'], sombreros: ['gorra', 'boina'] } },
-      estado: { expresion: 'enfado' },
+    ninos: {
+      tipo: 'grupo', en: [-1.4, 0, -0.4], n: 12, zona: [6, 2.4], separa: 0.75, altura: 1.1, tallas: 0.09,
+      accion: 'quieto', mira: 'mezcla', semilla: 7, variantes: 6,
+      base: { ropa: { color: '#7a9cc0', patron: 'remiendos' },
+              variantes: { colores: ['#7a9cc0', '#9b7fb8', '#6fa58a', '#c08a8a', '#b8a46a', '#7fb0b0'], sombreros: ['gorro', 'cinta', 'boina'] } },
+      estado: { expresion: 'mareado' },
     },
   },
   banco: {
-    centro: [0, 0, -3], amplitud: 18,
-    figurantes: [[-4.5, 0, 0.4], [0.3, 0, -11]],
+    centro: [0, 0.5, -2], amplitud: 16,
+    figurantes: [[-0.7, 0, 2.3], [8.2, TAR, 1.0]],
     camaras: [
-      { pos: [2.5, 8.5, 15], mira: [2.5, 1.2, -3], focal: 22 },                    // p2: el campamento desde arriba
-      { a: 'serrucho', plano: 'detalle', lado: -10, altura: 8 },                     // p2: detalle del serrucho
-      { pos: [-3.6, 1.8, 7.8], mira: [-3.2, 1.1, 0], focal: 26 },                 // p6: tiradores → entrada del viejo
-      { pos: [0, 2.4, 10], mira: [0, 1.4, -2], focal: 22 },                         // p11: las dos tiendas
-      { pos: [1.6, 1.5, -3], mira: [0.3, 1.0, -12], focal: 32 },                    // p17: el general por el camino
+      { pos: [-1.0, 1.0, 8.5], mira: [-0.6, 0.7, 0], focal: 22 },        // p1/p19: general a ras de agua sobre gancho
+      { pos: [3.5, 1.9, 7.0], mira: [3.4, 1.6, 1.2], focal: 28 },          // p2/p18: los dos carteles y las camillas
+      { pos: [5.6, 0.9, 6.8], mira: [7.9, 1.9, 0.6], focal: 26 },          // p5/p7/p19: el jefe en su tarima, contrapicado
+      { pos: [-2.4, 1.7, -2.6], mira: [-3.5, 1.5, -7.0], focal: 28 },      // p13-15: la pizarra y la hoguera
+      { pos: [-6.2, 1.9, 8.5], mira: [-10.6, 1.2, 1.2], focal: 28 },       // p8-12: árboles y camillas del islote
+      { pos: [1.5, 7.5, 17], mira: [0, 0.5, -3], focal: 22 },              // vista de conjunto
     ],
   },
 };

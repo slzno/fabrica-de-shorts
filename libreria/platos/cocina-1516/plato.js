@@ -1,3 +1,4 @@
+ v1 (python herramientas/libreria.py ver cocina-1516)
 // Plató «cocina» (plano 15): mesa de cocina con tabla de cortar, pollo crudo, lechuga y cuchillo. Sin personajes.
 // Mira a +Z. Pared del fondo de azulejos azules en z = −1,8; la mesa en el centro (tablero a 0,75; tabla a 0,78).
 import { Pieza, tex } from '../motor/src/motor.js';
@@ -41,6 +42,20 @@ const sartenColgada = (radio, color) => () => {
   return p.fin();
 };
 
+const bistec = () => { // la carne con sal encima, sudando su jugo
+  const p = new Pieza('bistec');
+  p.esfera({ radio: 0.14, achata: 0.42, escala: [1.35, 1, 0.85], en: [0, 0.0, 0], color: '#8c2a1e', lados: 24 });
+  p.esfera({ radio: 0.05, achata: 0.3, en: [0.05, 0.05, 0.02], color: '#f3d6c8', funde: true });
+  p.esfera({ radio: 0.145, achata: 0.3, escala: [1.36, 1, 0.87], en: [0, -0.005, 0], color: '#f6e3d0', funde: true });
+  for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.02 + (i % 7) * 0.016; p.caja({ tam: [0.016, 0.014, 0.016], en: [Math.cos(a) * r * 1.2, 0.058, Math.sin(a) * r * 0.8], color: '#ffffff', tinta: false }); }
+  return p.fin();
+};
+const jugo = () => { // el charco de jugo que la sal saca de la carne
+  const p = new Pieza('jugo');
+  p.cilindro({ radio: 0.17, alto: 0.006, escala: [1.7, 1, 1.0], color: '#7a1f1a', lados: 24, tinta: false });
+  return p.fin();
+};
+
 export default {
   luz: { base: 'interior_calido', sol: { az: 150, el: 38, fuerza: 1.1 }, grado: { saturacion: 1.15, contraste: 1.08, vineta: 0.24 } },
   cielo: { nubes: 4 },
@@ -57,6 +72,7 @@ export default {
   fondos: [{ tipo: 'pueblo', distancia: 40, alto: 8, base: -1, bruma: 0.2 }],
   marcas: {
     pollo: [-0.3, Y, -0.07],
+    carne: [-0.3, Y, -0.07],
     lechuga: [0.32, Y, 0.0],
     cuchillo: [-0.16, Y, 0.27],
     tabla: [0, Y, 0.04],
@@ -66,11 +82,11 @@ export default {
     // la mesa y lo de la historia
     ['mesa_simple', { en: [0, 0, 0.2], ancho: 1.6, fondo: 1.25, color: '#a56c3a', id: 'mesa' }],
     [tablaCortar, { en: [0, 0.751, 0.04], id: 'tabla' }],
-    ['cocina_pollo', { en: [-0.3, Y, -0.07], gira: 8, id: 'pollo' }],
+    [jugo, { en: [-0.24, Y + 0.002, -0.04], id: 'jugo' }],
+    [bistec, { en: [-0.3, Y + 0.006, -0.07], gira: 8, id: 'carne' }],
     ['cocina_lechuga', { en: [0.32, Y, 0.0], id: 'lechuga' }],
     ['cocina_cuchillo', { en: [-0.16, Y, 0.27], escala: 1.15, id: 'cuchillo' }],
     // lo demás de la mesa
-    ['cocina_bandeja', { en: [-0.62, 0.752, -0.3], gira: 20 }],
     ['cocina_bodegon', { en: [0.5, 0.752, -0.3], gira: -10 }],
     ['jarra', { en: [-0.68, 0.752, 0.5], color: '#d2693a' }],
     ['candelabro', { en: [0.66, 0.752, 0.55], palmatoria: true, luz: true, fuerza: 0.7, alcance: 2 }],

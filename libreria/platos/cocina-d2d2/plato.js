@@ -1,6 +1,7 @@
-// Plató «cocina»: la cocina pequeña y cálida del Llorón. Planos 1, 5, 6 y 15.
-// El fregadero (id fregadero_lloron) con su gota es el objeto del chiste: en el fondo, centrado, caño a ~1,3 m.
-import '../piezas/tuberia.js';
+ v1 (python herramientas/libreria.py ver cocina-d2d2)
+// Plató «cocina»: la cocina pequeña y cálida con la estufa de leña al fondo, centrada, y el pan (id pan) saliendo
+// de su boca de fuego en su bandeja con pala. Plano 16 («como el pan olvidado en el horno»).
+import '../piezas/cocina-pan.js';
 import '../piezas/cocina-estufa.js';
 
 export default {
@@ -20,20 +21,20 @@ export default {
     huecos: [{ pared: 'izq', x: -0.6, y: 0.95, ancho: 1.3, alto: 1.2 }],
   },
   marcas: {
-    lloron: [-0.7, 0, -1.2],
-    inspector: [1.3, 0, -1.0],
-    fregadero: [0.3, 0, -2.2],
-    gota: [0.3, 1.25, -2.14],
-    medidor: [2.05, 1.5, -2.49],
+    pan: [0.3, 0.4, -1.55],
+    estufa: [0.3, 0, -2.05],
+    personaje: [-0.8, 0, -1.1],
   },
   piezas: [
-    // el objeto del chiste y lo que lo cuenta
-    ['tuberia', { tipo: 'fregadero', flujo: 'gota', cubeta: true, id: 'fregadero_lloron', en: [0.3, 0, -2.2] }],
-    ['tuberia', { tipo: 'medidor', texto: '000,8', id: 'medidor_lloron', en: [2.05, 1.5, -2.49] }],
-    ['cartel', { tipo: 'pared', texto: 'CONCURSO DE AHORRO DE AGUA', ancho: 1.9, altoCartel: 0.5, fondo: '#2456c8', colorTexto: '#ffffff', id: 'cartel_concurso', en: [-1.35, 2.12, -2.49] }],
+    // el objeto de la historia: la estufa al fondo y el pan saliendo de su boca
+    ['cocina_estufa', { en: [0.3, 0, -2.05], escala: 1.3, tubo: 2.28, luz: false, id: 'estufa' }],
+    ['cocina_pan', { en: [0.3, 0.3, -1.55], altura: 0.3, id: 'pan' }],
+    ['tronco', { largo: 0.5, radio: 0.08, en: [-0.62, 0.08, -2.2] }],
+    ['tronco', { largo: 0.5, radio: 0.08, en: [-0.62, 0.08, -2.03] }],
+    ['tronco', { largo: 0.5, radio: 0.08, en: [-0.62, 0.22, -2.115] }],
     // pared del fondo
-    ['estante', { ancho: 1.0, en: [0.3, 1.86, -2.5], semilla: 3 }],
-    ['vela', { en: [0.68, 1.875, -2.4], luz: false }],
+    ['estante', { ancho: 1.0, en: [-1.1, 1.7, -2.5], semilla: 3 }],
+    ['vela', { en: [-0.72, 1.715, -2.4], luz: false }],
     ['reloj_pared', { en: [2.45, 2.35, -2.49], radio: 0.24, hora: 3.05 }],
     ['estanteria', { ancho: 0.8, alto: 1.6, en: [-2.5, 0, -2.32], color: '#a0522d', semilla: 4 }],
     ['caja', { tipo: 'carton', tam: 0.5, en: [-1.75, 0, -2.15] }],
@@ -51,16 +52,12 @@ export default {
     ['silla', { en: [-2.55, 0, 1.15], gira: 60, color: '#c0392b' }],
     ['silla', { en: [-1.2, 0, 1.45], gira: -35, color: '#c0392b' }],
     ['cuadro', { tipo: 'paisaje', en: [-2.99, 1.75, 1.3], gira: 90, ancho: 0.7, alto: 0.55, semilla: 2 }],
-    // la estufa a la derecha
-    ['cocina_estufa', { en: [2.6, 0, 0.4], gira: -90 }],
-    ['tronco', { largo: 0.6, radio: 0.09, en: [2.65, 0.09, 1.15], gira: 90 }],
-    ['tronco', { largo: 0.6, radio: 0.09, en: [2.5, 0.09, 1.15], gira: 90 }],
-    ['tronco', { largo: 0.6, radio: 0.09, en: [2.58, 0.25, 1.15], gira: 90 }],
+    // a la derecha
+    ['barril', { en: [2.55, 0, 0.4] }],
     ['cuadro', { tipo: 'retrato', en: [2.99, 1.8, -1.2], gira: -90, ancho: 0.5, alto: 0.65, semilla: 3 }],
     ['estante', { ancho: 0.9, en: [2.99, 1.45, 1.4], gira: -90, semilla: 6 }],
     // suelo y primer término
     ['alfombra', { ancho: 1.8, largo: 1.3, en: [0.3, 0.015, -1.1], color: '#c0392b', borde: '#f6c32c', motivo: '#7b1a2c' }],
-    ['cubo', { en: [-0.35, 0, -2.0], agua: null, color: '#3d7fd9' }],
     ['taburete', { en: [-1.5, 0, -0.1] }],
     ['cubo', { en: [0.95, 0, 0.3], agua: null, color: '#e8e2d4' }],
     ['caja', { tipo: 'madera', tam: 0.55, en: [-2.4, 0, 2.0], gira: 15 }],
@@ -71,14 +68,11 @@ export default {
     ['arbol', { tipo: 'pino', alto: 6, color: '#dde9ff', en: [-11, 0, 1.5], semilla: 4 }],
   ],
   banco: {
-    centro: [0, 0, -1],
-    figurantes: [[-0.7, 0, -1.2], [1.3, 0, -1.0]],
+    centro: [0.3, 0, -1.6],
+    figurantes: [[-0.8, 0, -1.1], [1.3, 0, -1.0]],
     camaras: [
-      { pos: [0.6, 1.6, 4.2], mira: [0, 1.2, -1.3], focal: 24 },                                // general
-      { pos: [0.62, 1.48, -1.15], mira: [0.3, 1.2, -2.14], focal: 40 }      ,                          // detalle del caño (1, 5, 15)
-      { pos: [0.15, 1.3, 1.4], mira: [-0.1, 1.1, -1.6], focal: 35 }         ,                     // medio del Llorón con fregadero y cartel (1, 5)
-      { a: ['figurante1', 'figurante2'], plano: 'americano', lado: 0, focal: 35 },             // americano de los dos (6)
-      { a: 'figurante2', plano: 'primer', lado: 15, focal: 50 },                                // primer del inspector (6)
+      { pos: [0.3, 1.45, 1.7], mira: [0.3, 0.8, -2.0], focal: 28 },     // medio de la estufa con el pan (16)
+      { pos: [0.3, 0.85, -0.6], mira: [0.3, 0.45, -1.6], focal: 35 },     // detalle del pan (16)
     ],
   },
 };

@@ -326,11 +326,12 @@
   },
   "calle-1516": {
    "id": "calle-1516",
-   "plato": "patio",
-   "version": 2,
+   "plato": "hospital",
+   "version": 3,
    "de": "tema-medicina-antigua-tipo-opcional-1516",
    "mejorado_en": [
-    "ni-quejido-aun-asi-pierden-c53a"
+    "ni-quejido-aun-asi-pierden-c53a",
+    "ninos-campamento-se-mueren-sed-b11f"
    ],
    "usado_en": [
     "ni-quejido-aun-asi-pierden-c53a",
@@ -338,7 +339,7 @@
    ],
    "titulo_video": "En esa ciudad, las embarazadas preferían parir en la calle antes que con los mejores doctores.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,\nrótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).",
+   "que_es": "v1 (python herramientas/libreria.py ver calle-1516)\nPlató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,\nrótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).",
    "objetos": [
     {
      "nombre": "calle_hospital",
@@ -350,7 +351,7 @@
    ],
    "foto": "foto.jpg",
    "motor": "734c96827e2c",
-   "huella": "c33ccbb8fb1c",
+   "huella": "6875b7a53189",
    "fecha": "2026-12-16"
   },
   "calle-d2d2": {
@@ -390,16 +391,42 @@
   "campamento-77b2": {
    "id": "campamento-77b2",
    "plato": "campamento",
-   "version": 1,
+   "version": 2,
    "de": "tema-medicina-antigua-tipo-opcional-77b2",
-   "mejorado_en": [],
+   "mejorado_en": [
+    "ninos-campamento-se-mueren-sed-b11f"
+   ],
    "usado_en": [
     "ninos-campamento-se-mueren-sed-b11f"
    ],
    "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
    "idioma_video": "es-MX",
-   "que_es": "campamento — el hospital de campaña de una guerra antigua (exterior). Planos 2, 6, 11 y 17.\nViejo a la izquierda (x −4,5), elegante a la derecha (x 4,6), camino de tierra entre las dos a lo largo de Z.",
+   "que_es": "campamento — campamento de refugiados INUNDADO (exterior). Planos 1, 2, 4-15, 17-19.\nAgua marrón-azulada a y = 0,45 (rodillas) en todo el llano; la gente va a y = 0 y el agua la tapa hasta la rodilla.\nZona seca de la derecha: tarima (alto 0,8) con la tienda blanca y azul del jefe y su mesa. Zona seca de la izquierda:\nislote (cima y = 0,7) con árboles y camillas. Detrás, a la izquierda: islote pequeño (cima y = 0,6) con hoguera y pizarra.\n\nMARCAS\ngancho        [-1.0, 0,    2.0]   centro del primer plano: niños en el agua, Cantimplora en medio\ncantimplora   [-0.7, 0,    2.3]\nninos         [-1.4, 0,   -0.4]   centro de la multitud `ninos` (z −1,6..0,8; deja libre el gancho)\ncamillas      [ 3.4, 0,    2.8]   las tres camillas del agua (la de delante, z 3,8, vacía con sombrerito)\ncartel3       [ 2.2, 0,    1.6]   delante del cartel «1 DE CADA 3»\ncartel30      [ 4.7, 0,    1.6]   delante del cartel «1 DE CADA 30»\njefe          [ 8.2, 0.8,  1.0]   de pie en la tarima, a la derecha de la mesa\nmesa_jefe     [ 7.1, 0.8,  1.0]\narboles       [-9.8, 0.7,  0.4]   Cantimplora a la sombra de los árboles (islote)\ncamilla_arbol [-11.2, 0.7, -0.6]  camilla bajo el árbol (vacía en el plano 9)\nhermanita     [-11.9, 0.7,  2.9]  delante de su camilla\nnino1         [-9.6, 0.7,  2.9]   delante de la camilla de al lado\nabuela        [-8.4, 0.7,  3.3]\nhoguera       [-5.0, 0.6, -5.0]   junto al fuego (islote de atrás)\npizarra       [-2.0, 0.6, -6.0]   a la derecha de la pizarra, señalándola\nID\ncontrato (sobre la mesa del jefe), cartel3, cartel30, pizarra (partes.linea1 / linea2), sombrerito (partes.sombrero),\ntienda_jefe, luz_jefe (partes.hueco), mesa_jefe, camilla_vacia, camilla_arbol, camilla_hermanita, camilla_nino1,\npiloncillo (sal y piloncillo junto a la camilla de nino1), cubo1, cubo2, agua",
    "objetos": [
+    {
+     "nombre": "campamento_agua",
+     "desc": "Lámina de agua de inundación (plano de `ancho`×`fondo` m) a la altura de `en` (ponla a y ≈ 0,45: rodillas). Sin tinta."
+    },
+    {
+     "nombre": "campamento_islote",
+     "desc": "Montículo seco de tierra con la cima plana de hierba (`radio` m, `alto` m): la cima queda en y = alto. Para zonas secas que sobresalen del agua."
+    },
+    {
+     "nombre": "campamento_pizarra",
+     "desc": "Pizarra de tiza verde (2,2 × 1,4 m) en caballete de madera, con dos líneas de texto escritas en tiza. La tabla va de y = 0,9 a 2,3. Mira a +Z. partes.linea1 / partes.linea2 (visible = false para que la segunda aparezca después)."
+    },
+    {
+     "nombre": "campamento_sombrerito",
+     "desc": "Sombrerito de paja de niño (ala de 0,42 m) flotando: pon `en` a la altura del agua. partes.sombrero."
+    },
+    {
+     "nombre": "campamento_trapo",
+     "desc": "Trapo o camiseta flotando, plano y arrugado (0,6 m). Pon `en` 1 cm por encima del agua."
+    },
+    {
+     "nombre": "campamento_tendedero",
+     "desc": "Tendedero de cuerda entre dos palos (`largo` m a lo largo de X, 2,2 de alto) con ropa de colores colgada. Mira a +Z."
+    },
     {
      "nombre": "campamento_camilla",
      "desc": "Camilla de lona entre dos varas sobre caballetes bajos (2,1 m a lo largo de X; lona a 0,45 m). `mancha`: color de una mancha en la lona o null."
@@ -409,34 +436,23 @@
      "desc": "El hueco de entrada de una tienda (pieza `tienda`) iluminado por dentro: trapecio que emite y luz cálida. Ponlo en la entrada de la tienda (z = radio + 0,02). `alto` = alto del hueco (1,38 en una tienda normal). partes.hueco."
     },
     {
-     "nombre": "med-herida",
-     "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+     "nombre": "suero_sobrecito",
+     "desc": "Sobrecito de papel de sal y azúcar (0,22 × 0,3 m, grande para que se vea), blanco con franja naranja, una gota azul y letras «SAL + AZÚCAR». De pie e inclinado, mira a +Z."
     },
     {
-     "nombre": "med-frasco",
-     "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
-    },
-    {
-     "nombre": "med-venda",
-     "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
-    },
-    {
-     "nombre": "med-serrucho",
-     "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
-    },
-    {
-     "nombre": "med-bota",
-     "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+     "nombre": "suero_piloncillo",
+     "desc": "Lo de la abuela: cono de piloncillo marrón (0,16 m) y salero blanco de cerámica (0,14 m) juntos, para una mesa o el suelo. Origen en la base."
     }
    ],
    "piezas": [
+    "campamento-agua.js",
     "campamento-piezas.js",
-    "medicina.js"
+    "suero.js"
    ],
    "foto": "foto.jpg",
-   "motor": "3a894e72ccb1",
-   "huella": "08d85c1c3b7b",
-   "fecha": "2026-12-11"
+   "motor": "734c96827e2c",
+   "huella": "50e4f57e3d99",
+   "fecha": "2026-12-16"
   },
   "campamento-e836": {
    "id": "campamento-e836",
@@ -561,7 +577,9 @@
    "version": 1,
    "de": "datos-este-video-duracion-58-daf9",
    "mejorado_en": [],
-   "usado_en": [],
+   "usado_en": [
+    "bebes-isla-nacen-sanos-semana-9233"
+   ],
    "titulo_video": "Tu abuela te mete un tubito de plata en la nariz y te sopla polvo de costras de viruela.",
    "idioma_video": "es-MX",
    "que_es": "Plató «casa»: dentro de la choza de adobe de la abuela (aldea china antigua). Sala de 7 × 6 × 3 m.\nLa cámara mira desde +Z. Zona de actuación libre: x de −1 a 1,6, z de 0,3 a 2.\nEl cuarto de atrás: x de 1,6 a 3,5 y z de −3 a −1, cerrado por dos tabiques de tablones; su puerta mira a cámara.",
@@ -698,9 +716,11 @@
   "cocina-1516": {
    "id": "cocina-1516",
    "plato": "cocina",
-   "version": 1,
+   "version": 2,
    "de": "tema-medicina-antigua-tipo-opcional-1516",
-   "mejorado_en": [],
+   "mejorado_en": [
+    "ninos-campamento-se-mueren-sed-b11f"
+   ],
    "usado_en": [
     "ninos-campamento-se-mueren-sed-b11f"
    ],
@@ -740,38 +760,42 @@
     "cocina-pollo.js"
    ],
    "foto": "foto.jpg",
-   "motor": "3a894e72ccb1",
-   "huella": "a00a55bd6e80",
-   "fecha": "2026-12-11"
+   "motor": "734c96827e2c",
+   "huella": "e41a2a256808",
+   "fecha": "2026-12-16"
   },
   "cocina-d2d2": {
    "id": "cocina-d2d2",
    "plato": "cocina",
-   "version": 1,
+   "version": 2,
    "de": "actua-como-guionista-director-youtube-d2d2",
-   "mejorado_en": [],
-   "usado_en": [],
+   "mejorado_en": [
+    "bebes-mas-cuidados-hospital-son-67c2"
+   ],
+   "usado_en": [
+    "bebes-mas-cuidados-hospital-son-67c2"
+   ],
    "titulo_video": "Él dejó su llave goteando día y noche, en pleno concurso de ahorro de agua.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «cocina»: la cocina pequeña y cálida del Llorón. Planos 1, 5, 6 y 15.\nEl fregadero (id fregadero_lloron) con su gota es el objeto del chiste: en el fondo, centrado, caño a ~1,3 m.",
+   "que_es": "Plató «cocina»: la cocina pequeña y cálida con la estufa de leña al fondo, centrada, y el pan (id pan) saliendo\nde su boca de fuego en su bandeja con pala. Plano 16 («como el pan olvidado en el horno»).",
    "objetos": [
     {
      "nombre": "cocina_estufa",
      "desc": "Estufa de leña de hierro con tubo, fuego que asoma por la puerta y tetera roja encima (0,8 × 0,6 m). Mira a +Z."
     },
     {
-     "nombre": "tuberia",
-     "desc": "Lo del agua: fregadero con llave (gota/hilito/chorro), medidor, termómetro, tubos, radiador, estallido de hielo, copa (tipo)."
+     "nombre": "cocina_pan",
+     "desc": "Hogaza de pan (0,4 m) dorada con cortes, en bandeja con pala de madera que baja al suelo. partes.dorado / partes.quemado (oculta)."
     }
    ],
    "piezas": [
     "cocina-estufa.js",
-    "tuberia.js"
+    "cocina-pan.js"
    ],
    "foto": "foto.jpg",
-   "motor": "3a894e72ccb1",
-   "huella": "b97e744d3876",
-   "fecha": "2026-12-09"
+   "motor": "734c96827e2c",
+   "huella": "b829bee59731",
+   "fecha": "2026-12-17"
   },
   "congreso-7cf0": {
    "id": "congreso-7cf0",
@@ -1652,38 +1676,24 @@
   },
   "laboratorio-f0f6": {
    "id": "laboratorio-f0f6",
-   "plato": "hospital",
-   "version": 2,
+   "plato": "oxigeno",
+   "version": 3,
    "de": "datos-este-video-duracion-58-f0f6",
    "mejorado_en": [
-    "usa-este-guion-tal-cual-7cf0"
+    "usa-este-guion-tal-cual-7cf0",
+    "bebes-mas-cuidados-hospital-son-67c2"
    ],
    "usado_en": [
-    "usa-este-guion-tal-cual-7cf0"
+    "usa-este-guion-tal-cual-7cf0",
+    "bebes-mas-cuidados-hospital-son-67c2"
    ],
    "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
    "idioma_video": "es-MX",
-   "que_es": "Plató «hospital»: la sala de úlceras (planos 2, 3, 4, 10, 13, 16 y 17). Tres camas en fila con la cabecera al fondo,\nla TORRE de pastillas entre la cama 2 y la cama 1 con el contenedor delante, y a la derecha la camilla del endoscopio\nante el monitor de pared. Se mira desde +Z.",
+   "que_es": "Plató «oxigeno»: la sala de prematuros del hospital (años 50, de dibujos), mirada desde +Z. Sala de 11 × 8 m, pared del\nfondo en z = −4. Cinco incubadoras en fila (inc1, inc2, hija, vecino sin tanque, inc5), el letrero «1 DE CADA 6» (y el\n«1 DE CADA 20», oculto), la pila de tanques de guardia a la izquierda y el atril (oculto, plano 19).",
    "objetos": [
     {
-     "nombre": "bacteria",
-     "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
-    },
-    {
-     "nombre": "vaso_caldo",
-     "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
-    },
-    {
-     "nombre": "endoscopio",
-     "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
-    },
-    {
-     "nombre": "hospital_torre",
-     "desc": "Torre de cajitas de medicamentos (blancas con franja de color y cruz) apiladas un poco torcidas, ~3 m con 20 cajas. Cada caja es una parte suelta: partes.caja0 (abajo) .. cajaN-1 (arriba), con su pivote en el centro de la base de la caja (para derrumbarla caja a caja). La cara con la franja mira a +Z."
-    },
-    {
-     "nombre": "hospital_vaso",
-     "desc": "Vaso de leche (0,14 m): cristal con leche blanca hasta arriba. Apoya en y = 0."
+     "nombre": "incubadora",
+     "desc": "Incubadora de prematuro (1 × 0,6 m; colchón a 0,9 m) con un bebé acostado a lo largo de X (cabeza en −X, cara hacia +Z y arriba) bajo una campana de cristal, y a su derecha (+X) un TANQUE de oxígeno verde de 1,3 m con manómetro, válvula y tubo a la campana. `tanque: false` lo quita. `cuna: true` la cambia por una cuna de madera con barrotes, sin cristal ni tanque. `ojos`: \"nublados\" (blancos sin pupila: ciego), \"abiertos\" o \"cerrados\"; partes.ojosNublados / ojosAbiertos / ojosCerrados (visible) para cambiarlos. `sabana: true` echa una sábana blanca sobre la campana (partes.sabana). `gorro`: color del gorrito; `lazo`: color de un lazo (la hija). partes.valvula gira en Z; partes.bebe. Mira a +Z."
     },
     {
      "nombre": "laboratorio_ecg",
@@ -1696,17 +1706,21 @@
     {
      "nombre": "laboratorio_soporte",
      "desc": "Pie con ruedas y monitor pequeño de constantes (1,7 m), con cables que caen hacia +X. Pantalla a +Z."
+    },
+    {
+     "nombre": "oxigeno_tanque",
+     "desc": "Pila de tanques de oxígeno verdes (1,3 m, franja blanca, válvula roja) de pie en un corro de ~1,2 × 0,8 m, el último tumbado delante. `n`: cuántos de pie (5). partes.tanque0..N (pivote en su base), partes.valvula0..N giran en Y. Mira a +Z."
     }
    ],
    "piezas": [
-    "bacteria.js",
-    "hospital-torre.js",
-    "laboratorio-piezas.js"
+    "incubadora.js",
+    "laboratorio-piezas.js",
+    "oxigeno-tanque.js"
    ],
    "foto": "foto.jpg",
-   "motor": "3a894e72ccb1",
-   "huella": "cba2e9662d78",
-   "fecha": "2026-12-13"
+   "motor": "734c96827e2c",
+   "huella": "8268b1b4ff88",
+   "fecha": "2026-12-17"
   },
   "lago-3aea": {
    "id": "lago-3aea",
@@ -2169,6 +2183,42 @@
    "huella": "e96f258aa29f",
    "fecha": "2026-12-09"
   },
+  "ojo-67c2": {
+   "id": "ojo-67c2",
+   "plato": "ojo",
+   "version": 1,
+   "de": "bebes-mas-cuidados-hospital-son-67c2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Los bebés más cuidados del hospital son los que se quedan ciegos.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «ojo» (planos 14 y 15, la explicación): un ojo gigante de dibujos flotando en una noche azul-violeta con\ndestellos y burbujas de oxígeno; arriba a la izquierda, la boquilla de un tanque verde que apunta al ojo.\nSe mira desde +Z. Partes del ojo y el ayudante `venas(g, k, chuecas)`: ver piezas/ojo-gigante.js.",
+   "objetos": [
+    {
+     "nombre": "ojo-gigante",
+     "desc": "Ojo gigante de dibujos (3 m) con venitas que se encogen, venas chuecas, grieta, velo y nube de oxígeno (partes)."
+    },
+    {
+     "nombre": "ojo-boquilla",
+     "desc": "Tanque de oxígeno verde tumbado con su boquilla; la punta en el origen, apunta a +X."
+    },
+    {
+     "nombre": "ojo-brillo",
+     "desc": "Destello de cuatro puntas que brilla (0,4 m)."
+    },
+    {
+     "nombre": "ojo-burbuja",
+     "desc": "Burbuja translúcida azul con su brillo."
+    }
+   ],
+   "piezas": [
+    "ojo-gigante.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "734c96827e2c",
+   "huella": "e3e507a40e53",
+   "fecha": "2026-12-17"
+  },
   "orbita-d06b": {
    "id": "orbita-d06b",
    "plato": "orbita",
@@ -2494,7 +2544,9 @@
    "version": 1,
    "de": "datos-este-video-duracion-58-28e2",
    "mejorado_en": [],
-   "usado_en": [],
+   "usado_en": [
+    "bebes-isla-nacen-sanos-semana-9233"
+   ],
    "titulo_video": "Él amenazó a toda una isla con apagarles la luna, y les dio la fecha.",
    "idioma_video": "es-MX",
    "que_es": "Plató «playa»: playa de arena dorada en una isla tropical. El mar al fondo (−Z, la orilla en z = −10) y el pueblo de\nchozas a la derecha (+X). El barco del capitán, podrido y varado en la arena a la izquierda (−X).\nPlanos 1-8, 10, 11, 17, 18. Luz por plano (la pone el acto): dia (por defecto), atardecer, noche, noche roja, amanecer.\n\nMarcas: capitan [0,0,2] · jefe [2.4,0,1.6] · isla [4.5,0,-0.5] (centro de la multitud) · marineros [-3,0,1.2]\n· barco [-7,0,-3] · bote [-5,0,-18] (en el agua) · hoguera [2.5,0,4] · luna [0,10,-140] · comida [-0.9,0,2.2]\nPiezas con id:\nbarco    el barco varado (inclinado, hundido 0,55 m en la arena)\nbote     barco pequeño (escala 0,5) flotando en la marca bote; para que se aleje: piezas.bote.position.z -= ... en alFotograma\nhoguera  hoguera con luz (partes.llama)\ncomida   pila de sacos, fardo y cubos en la marca comida (visible en reposo; el acto la esconde con .visible = false)\nluna     luna_eclipse radio 12 en la marca luna (mira a +Z). Desde un acto:\nimport { faseLuna } from '../piezas/eclipse.js';\nfaseLuna(piezas.luna, mordida 0..1, roja true|false)\nMultitud: islenos (grupo de 14 en la marca isla, zona [7, 4], quieto; ropa ocre/verde/rojo, sombrero cinta).\n\nLuz noche: el cielo de la luz 'noche' pinta su propia luna en la dirección del sol. Para que no salga en el encuadre\nhacia el mar, en los planos de noche usad: luz: { base: 'noche', sol: { az: 20, el: 35 } }  (la luna del cielo queda\ndetrás de la cámara y la luz llega de frente). El banco se prueba así (ver `luzNoche` abajo).",
@@ -2655,6 +2707,30 @@
    "huella": "4759c9396da4",
    "fecha": "2026-12-09"
   },
+  "pobres-67c2": {
+   "id": "pobres-67c2",
+   "plato": "pobres",
+   "version": 1,
+   "de": "bebes-mas-cuidados-hospital-son-67c2",
+   "mejorado_en": [],
+   "usado_en": [],
+   "titulo_video": "Los bebés más cuidados del hospital son los que se quedan ciegos.",
+   "idioma_video": "es-MX",
+   "que_es": "Plató «pobres»: la sala de los pobres del hospital. Humilde (adobe y tablones), cálida y con color. Plano 3.\nLo que cuenta: las tres cunas de madera y el letrero «1 DE CADA 20» en la pared del fondo.",
+   "objetos": [
+    {
+     "nombre": "incubadora",
+     "desc": "Incubadora de prematuro (1 × 0,6 m; colchón a 0,9 m) con un bebé acostado a lo largo de X (cabeza en −X, cara hacia +Z y arriba) bajo una campana de cristal, y a su derecha (+X) un TANQUE de oxígeno verde de 1,3 m con manómetro, válvula y tubo a la campana. `tanque: false` lo quita. `cuna: true` la cambia por una cuna de madera con barrotes, sin cristal ni tanque. `ojos`: \"nublados\" (blancos sin pupila: ciego), \"abiertos\" o \"cerrados\"; partes.ojosNublados / ojosAbiertos / ojosCerrados (visible) para cambiarlos. `sabana: true` echa una sábana blanca sobre la campana (partes.sabana). `gorro`: color del gorrito; `lazo`: color de un lazo (la hija). partes.valvula gira en Z; partes.bebe. Mira a +Z."
+    }
+   ],
+   "piezas": [
+    "incubadora.js"
+   ],
+   "foto": "foto.jpg",
+   "motor": "734c96827e2c",
+   "huella": "af687a00cc28",
+   "fecha": "2026-12-17"
+  },
   "pueblo-507c": {
    "id": "pueblo-507c",
    "plato": "mercado",
@@ -2689,7 +2765,9 @@
    "version": 1,
    "de": "actua-como-guionista-director-youtube-27d4",
    "mejorado_en": [],
-   "usado_en": [],
+   "usado_en": [
+    "bebes-isla-nacen-sanos-semana-9233"
+   ],
    "titulo_video": "Él construyó un barco redondo como una sopera y lo metió al hielo a propósito.",
    "idioma_video": "es-MX",
    "que_es": "Plató «puerto»: el muelle del pueblo a pleno día. Muelle de tablones a lo largo de X (cubierta en y = 0, borde en\nz = 1,5); el agua del puerto 0,4 m más abajo, para que se vea el canto con sus pilotes. Amarrados al borde, el navío\nalto y afilado del maestro (derecha) y la sopera redonda del chico (izquierda). Enfrente, la otra orilla con el pueblo\nde casas de colores y el faro; al fondo, las montañas. Planos 4–7 y 10 (cámara en +Z mirando a −Z).",

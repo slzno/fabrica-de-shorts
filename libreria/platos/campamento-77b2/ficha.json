@@ -1,16 +1,42 @@
 {
  "id": "campamento-77b2",
  "plato": "campamento",
- "version": 1,
+ "version": 2,
  "de": "tema-medicina-antigua-tipo-opcional-77b2",
- "mejorado_en": [],
+ "mejorado_en": [
+  "ninos-campamento-se-mueren-sed-b11f"
+ ],
  "usado_en": [
   "ninos-campamento-se-mueren-sed-b11f"
  ],
  "titulo_video": "Él le puso gusanos vivos en la herida a un soldado, a propósito.",
  "idioma_video": "es-MX",
- "que_es": "campamento — el hospital de campaña de una guerra antigua (exterior). Planos 2, 6, 11 y 17.\nViejo a la izquierda (x −4,5), elegante a la derecha (x 4,6), camino de tierra entre las dos a lo largo de Z.",
+ "que_es": "campamento — campamento de refugiados INUNDADO (exterior). Planos 1, 2, 4-15, 17-19.\nAgua marrón-azulada a y = 0,45 (rodillas) en todo el llano; la gente va a y = 0 y el agua la tapa hasta la rodilla.\nZona seca de la derecha: tarima (alto 0,8) con la tienda blanca y azul del jefe y su mesa. Zona seca de la izquierda:\nislote (cima y = 0,7) con árboles y camillas. Detrás, a la izquierda: islote pequeño (cima y = 0,6) con hoguera y pizarra.\n\nMARCAS\ngancho        [-1.0, 0,    2.0]   centro del primer plano: niños en el agua, Cantimplora en medio\ncantimplora   [-0.7, 0,    2.3]\nninos         [-1.4, 0,   -0.4]   centro de la multitud `ninos` (z −1,6..0,8; deja libre el gancho)\ncamillas      [ 3.4, 0,    2.8]   las tres camillas del agua (la de delante, z 3,8, vacía con sombrerito)\ncartel3       [ 2.2, 0,    1.6]   delante del cartel «1 DE CADA 3»\ncartel30      [ 4.7, 0,    1.6]   delante del cartel «1 DE CADA 30»\njefe          [ 8.2, 0.8,  1.0]   de pie en la tarima, a la derecha de la mesa\nmesa_jefe     [ 7.1, 0.8,  1.0]\narboles       [-9.8, 0.7,  0.4]   Cantimplora a la sombra de los árboles (islote)\ncamilla_arbol [-11.2, 0.7, -0.6]  camilla bajo el árbol (vacía en el plano 9)\nhermanita     [-11.9, 0.7,  2.9]  delante de su camilla\nnino1         [-9.6, 0.7,  2.9]   delante de la camilla de al lado\nabuela        [-8.4, 0.7,  3.3]\nhoguera       [-5.0, 0.6, -5.0]   junto al fuego (islote de atrás)\npizarra       [-2.0, 0.6, -6.0]   a la derecha de la pizarra, señalándola\nID\ncontrato (sobre la mesa del jefe), cartel3, cartel30, pizarra (partes.linea1 / linea2), sombrerito (partes.sombrero),\ntienda_jefe, luz_jefe (partes.hueco), mesa_jefe, camilla_vacia, camilla_arbol, camilla_hermanita, camilla_nino1,\npiloncillo (sal y piloncillo junto a la camilla de nino1), cubo1, cubo2, agua",
  "objetos": [
+  {
+   "nombre": "campamento_agua",
+   "desc": "Lámina de agua de inundación (plano de `ancho`×`fondo` m) a la altura de `en` (ponla a y ≈ 0,45: rodillas). Sin tinta."
+  },
+  {
+   "nombre": "campamento_islote",
+   "desc": "Montículo seco de tierra con la cima plana de hierba (`radio` m, `alto` m): la cima queda en y = alto. Para zonas secas que sobresalen del agua."
+  },
+  {
+   "nombre": "campamento_pizarra",
+   "desc": "Pizarra de tiza verde (2,2 × 1,4 m) en caballete de madera, con dos líneas de texto escritas en tiza. La tabla va de y = 0,9 a 2,3. Mira a +Z. partes.linea1 / partes.linea2 (visible = false para que la segunda aparezca después)."
+  },
+  {
+   "nombre": "campamento_sombrerito",
+   "desc": "Sombrerito de paja de niño (ala de 0,42 m) flotando: pon `en` a la altura del agua. partes.sombrero."
+  },
+  {
+   "nombre": "campamento_trapo",
+   "desc": "Trapo o camiseta flotando, plano y arrugado (0,6 m). Pon `en` 1 cm por encima del agua."
+  },
+  {
+   "nombre": "campamento_tendedero",
+   "desc": "Tendedero de cuerda entre dos palos (`largo` m a lo largo de X, 2,2 de alto) con ropa de colores colgada. Mira a +Z."
+  },
   {
    "nombre": "campamento_camilla",
    "desc": "Camilla de lona entre dos varas sobre caballetes bajos (2,1 m a lo largo de X; lona a 0,45 m). `mancha`: color de una mancha en la lona o null."
@@ -20,32 +46,21 @@
    "desc": "El hueco de entrada de una tienda (pieza `tienda`) iluminado por dentro: trapecio que emite y luz cálida. Ponlo en la entrada de la tienda (z = radio + 0,02). `alto` = alto del hueco (1,38 en una tienda normal). partes.hueco."
   },
   {
-   "nombre": "med-herida",
-   "desc": "Herida abierta vista desde arriba, plana en el suelo (radio 0,12 m): borde rosado, carne roja y manchas oscuras de tejido podrido; `gusanos` larvas que se retuercen encima. `podrida` 0..1 = cuánto oscuro; `limpia: true` = rosada y limpia, sin manchas. partes.g0, g1... (los gusanos)."
+   "nombre": "suero_sobrecito",
+   "desc": "Sobrecito de papel de sal y azúcar (0,22 × 0,3 m, grande para que se vea), blanco con franja naranja, una gota azul y letras «SAL + AZÚCAR». De pie e inclinado, mira a +Z."
   },
   {
-   "nombre": "med-frasco",
-   "desc": "Frasco de cristal con tapón de corcho y un puñado de gusanos color crema dentro (0,2 m de alto)."
-  },
-  {
-   "nombre": "med-venda",
-   "desc": "Pierna vendada: rollo de venda blanca muy apretada, a lo largo de X (largo 0,45 m, radio 0,07), con sus vueltas. `mancha`: color de una mancha que se filtra (null = limpia)."
-  },
-  {
-   "nombre": "med-serrucho",
-   "desc": "Serrucho de cirujano: hoja de acero con dientes y mango de madera (0,6 m a lo largo de X, el mango a −X)."
-  },
-  {
-   "nombre": "med-bota",
-   "desc": "Bota militar de cuero (0,3 m de alto), la puntera hacia +X."
+   "nombre": "suero_piloncillo",
+   "desc": "Lo de la abuela: cono de piloncillo marrón (0,16 m) y salero blanco de cerámica (0,14 m) juntos, para una mesa o el suelo. Origen en la base."
   }
  ],
  "piezas": [
+  "campamento-agua.js",
   "campamento-piezas.js",
-  "medicina.js"
+  "suero.js"
  ],
  "foto": "foto.jpg",
- "motor": "3a894e72ccb1",
- "huella": "08d85c1c3b7b",
- "fecha": "2026-12-11"
+ "motor": "734c96827e2c",
+ "huella": "50e4f57e3d99",
+ "fecha": "2026-12-16"
 }

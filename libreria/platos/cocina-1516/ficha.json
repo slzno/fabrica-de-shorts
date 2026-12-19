@@ -1,9 +1,11 @@
 {
  "id": "cocina-1516",
  "plato": "cocina",
- "version": 1,
+ "version": 2,
  "de": "tema-medicina-antigua-tipo-opcional-1516",
- "mejorado_en": [],
+ "mejorado_en": [
+  "ninos-campamento-se-mueren-sed-b11f"
+ ],
  "usado_en": [
   "ninos-campamento-se-mueren-sed-b11f"
  ],
@@ -43,7 +45,7 @@
   "cocina-pollo.js"
  ],
  "foto": "foto.jpg",
- "motor": "3a894e72ccb1",
- "huella": "a00a55bd6e80",
- "fecha": "2026-12-11"
+ "motor": "734c96827e2c",
+ "huella": "e41a2a256808",
+ "fecha": "2026-12-16"
 }

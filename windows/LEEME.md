@@ -96,6 +96,26 @@ Lo que lo para de todos modos: **suspender** el equipo (también cerrar la tapa,
 
 Con el panel oculto corriendo, `windows\arrancar.cmd` (con ventana) no arranca otro: dice que el puerto está ocupado.
 
+### Reiniciar el panel (para que cargue el código nuevo)
+
+Después de traer cambios (`git pull`), el panel tiene que reiniciarse para usarlos. Los vídeos en marcha no se cortan:
+cada uno corre suelto. Desde `cmd`, en la carpeta de la fábrica:
+
+- **Con ventana** (`windows\arrancar.cmd`): cierra la ventana (o Ctrl+C) y vuelve a lanzar `windows\arrancar.cmd`.
+- **Oculto, con `instalar-inicio`**: páralo y vuelve a instalarlo, que lo arranca en el acto («y lo arranco ya»):
+
+  ```
+  windows\arrancar.cmd parar
+  windows\arrancar.cmd instalar-inicio
+  ```
+
+  Si lo instalaste con `--al-encender`, la segunda lleva `--al-encender` también (vuelve a pedir permisos de
+  administrador y tu contraseña de Windows, que escribes en la ventana de Windows). También vale lanzar la tarea sin
+  reinstalarla: `schtasks /run /tn "Fabrica de YouTube"`.
+
+Para comprobarlo, `windows\arrancar.cmd estado`. La página del panel (`http://127.0.0.1:8420`) se recarga sola con el
+código nuevo al volver a ella.
+
 ## Ajustes (variables de entorno, antes de lanzarlo)
 
 | Variable | Por defecto | Qué hace |

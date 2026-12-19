@@ -1,37 +1,23 @@
 {
  "id": "laboratorio-f0f6",
- "plato": "hospital",
- "version": 2,
+ "plato": "oxigeno",
+ "version": 3,
  "de": "datos-este-video-duracion-58-f0f6",
  "mejorado_en": [
-  "usa-este-guion-tal-cual-7cf0"
+  "usa-este-guion-tal-cual-7cf0",
+  "bebes-mas-cuidados-hospital-son-67c2"
  ],
  "usado_en": [
-  "usa-este-guion-tal-cual-7cf0"
+  "usa-este-guion-tal-cual-7cf0",
+  "bebes-mas-cuidados-hospital-son-67c2"
  ],
  "titulo_video": "Él se metió en una lata de bronce de más de veinte kilos para pelear once horas, como Aquiles.",
  "idioma_video": "es-MX",
- "que_es": "Plató «hospital»: la sala de úlceras (planos 2, 3, 4, 10, 13, 16 y 17). Tres camas en fila con la cabecera al fondo,\nla TORRE de pastillas entre la cama 2 y la cama 1 con el contenedor delante, y a la derecha la camilla del endoscopio\nante el monitor de pared. Se mira desde +Z.",
+ "que_es": "Plató «oxigeno»: la sala de prematuros del hospital (años 50, de dibujos), mirada desde +Z. Sala de 11 × 8 m, pared del\nfondo en z = −4. Cinco incubadoras en fila (inc1, inc2, hija, vecino sin tanque, inc5), el letrero «1 DE CADA 6» (y el\n«1 DE CADA 20», oculto), la pila de tanques de guardia a la izquierda y el atril (oculto, plano 19).",
  "objetos": [
   {
-   "nombre": "bacteria",
-   "desc": "Bacteria en espiral (sacacorchos, H. pylori) de dibujos, verde lima, con 4 flagelos en la cola que se mueven solos y una carita (ojos y sonrisa pícara) que mira a +Z. Largo 0,6 m por defecto (usa `escala`); el centro de la hélice queda a `altura`. `burbuja: true` la mete en una esfera azul translúcida (su nube de amoniaco). partes.cuerpo se retuerce solo."
-  },
-  {
-   "nombre": "vaso_caldo",
-   "desc": "El vaso de caldo con bacterias vivas (el objeto del chiste): vaso de cristal de 0,24 m lleno de caldo verde brillante con burbujas y 3 bacterias en espiral que se retuercen dentro. `medalla: true` le cuelga una medalla de oro con cinta roja delante (+Z). `lleno` (0..1) baja el nivel del caldo (0 = vacío). Mira a +Z; apoya en y = 0."
-  },
-  {
-   "nombre": "endoscopio",
-   "desc": "Endoscopio: tubo negro flexible que sigue `puntos` (por defecto cuelga 1,5 m en curva) con la punta (el último punto) que brilla blanca con un anillo plateado. Para metérselo por la boca a alguien o bajar por el estómago."
-  },
-  {
-   "nombre": "hospital_torre",
-   "desc": "Torre de cajitas de medicamentos (blancas con franja de color y cruz) apiladas un poco torcidas, ~3 m con 20 cajas. Cada caja es una parte suelta: partes.caja0 (abajo) .. cajaN-1 (arriba), con su pivote en el centro de la base de la caja (para derrumbarla caja a caja). La cara con la franja mira a +Z."
-  },
-  {
-   "nombre": "hospital_vaso",
-   "desc": "Vaso de leche (0,14 m): cristal con leche blanca hasta arriba. Apoya en y = 0."
+   "nombre": "incubadora",
+   "desc": "Incubadora de prematuro (1 × 0,6 m; colchón a 0,9 m) con un bebé acostado a lo largo de X (cabeza en −X, cara hacia +Z y arriba) bajo una campana de cristal, y a su derecha (+X) un TANQUE de oxígeno verde de 1,3 m con manómetro, válvula y tubo a la campana. `tanque: false` lo quita. `cuna: true` la cambia por una cuna de madera con barrotes, sin cristal ni tanque. `ojos`: \"nublados\" (blancos sin pupila: ciego), \"abiertos\" o \"cerrados\"; partes.ojosNublados / ojosAbiertos / ojosCerrados (visible) para cambiarlos. `sabana: true` echa una sábana blanca sobre la campana (partes.sabana). `gorro`: color del gorrito; `lazo`: color de un lazo (la hija). partes.valvula gira en Z; partes.bebe. Mira a +Z."
   },
   {
    "nombre": "laboratorio_ecg",
@@ -44,15 +30,19 @@
   {
    "nombre": "laboratorio_soporte",
    "desc": "Pie con ruedas y monitor pequeño de constantes (1,7 m), con cables que caen hacia +X. Pantalla a +Z."
+  },
+  {
+   "nombre": "oxigeno_tanque",
+   "desc": "Pila de tanques de oxígeno verdes (1,3 m, franja blanca, válvula roja) de pie en un corro de ~1,2 × 0,8 m, el último tumbado delante. `n`: cuántos de pie (5). partes.tanque0..N (pivote en su base), partes.valvula0..N giran en Y. Mira a +Z."
   }
  ],
  "piezas": [
-  "bacteria.js",
-  "hospital-torre.js",
-  "laboratorio-piezas.js"
+  "incubadora.js",
+  "laboratorio-piezas.js",
+  "oxigeno-tanque.js"
  ],
  "foto": "foto.jpg",
- "motor": "3a894e72ccb1",
- "huella": "cba2e9662d78",
- "fecha": "2026-12-13"
+ "motor": "734c96827e2c",
+ "huella": "8268b1b4ff88",
+ "fecha": "2026-12-17"
 }

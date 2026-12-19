@@ -1,0 +1,24 @@
+{
+ "id": "pobres-67c2",
+ "plato": "pobres",
+ "version": 1,
+ "de": "bebes-mas-cuidados-hospital-son-67c2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Los bebés más cuidados del hospital son los que se quedan ciegos.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «pobres»: la sala de los pobres del hospital. Humilde (adobe y tablones), cálida y con color. Plano 3.\nLo que cuenta: las tres cunas de madera y el letrero «1 DE CADA 20» en la pared del fondo.",
+ "objetos": [
+  {
+   "nombre": "incubadora",
+   "desc": "Incubadora de prematuro (1 × 0,6 m; colchón a 0,9 m) con un bebé acostado a lo largo de X (cabeza en −X, cara hacia +Z y arriba) bajo una campana de cristal, y a su derecha (+X) un TANQUE de oxígeno verde de 1,3 m con manómetro, válvula y tubo a la campana. `tanque: false` lo quita. `cuna: true` la cambia por una cuna de madera con barrotes, sin cristal ni tanque. `ojos`: \"nublados\" (blancos sin pupila: ciego), \"abiertos\" o \"cerrados\"; partes.ojosNublados / ojosAbiertos / ojosCerrados (visible) para cambiarlos. `sabana: true` echa una sábana blanca sobre la campana (partes.sabana). `gorro`: color del gorrito; `lazo`: color de un lazo (la hija). partes.valvula gira en Z; partes.bebe. Mira a +Z."
+  }
+ ],
+ "piezas": [
+  "incubadora.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "734c96827e2c",
+ "huella": "af687a00cc28",
+ "fecha": "2026-12-17"
+}

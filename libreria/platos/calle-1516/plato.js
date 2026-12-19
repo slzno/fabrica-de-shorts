@@ -1,4 +1,5 @@
- v1 (python herramientas/libreria.py ver calle-1516)
+ v2 (python herramientas/libreria.py ver calle-1516)
+// v1 (python herramientas/libreria.py ver calle-1516)
 // Plató «calle»: la calle empedrada de una ciudad antigua delante del hospital grande (fachada de piedra clara con pórtico,
 // rótulo HOSPITAL y escalinata). Planos 1 (día) y 18 (atardecer).
 import '../piezas/calle-hospital.js';
@@ -25,10 +26,12 @@ export default {
     puerta: [HX, 0.9, -4.25],
     jefe: [HX + 0.6, 0.9, -3.7],
     caida: [0.5, 0, 2.2],
+    cartel100: [-1.2, 0, 0.4],
+    sano: [0.4, 0, 1.6],
   },
   piezas: [
     // el hospital
-    ['calle_hospital', { en: [HX, 0, HZ], id: 'hospital', rotulo: 'PABELLÓN', fondoRotulo: '#2a8f6f' }],
+    ['calle_hospital', { en: [HX, 0, HZ], id: 'hospital', rotulo: 'HOSPITAL', fondoRotulo: '#2456c8' }],
     ['puerta', { en: [HX, 0.9, HZ - 0.3], ancho: 2.4, alto: 3.4, color: '#7a4a2a', id: 'puerta_hospital' }],
     ['escalera', { en: [HX, 0, -1.5], ancho: 5, peldanos: 5, huella: 0.3, contrahuella: 0.18, color: '#d8cbb0', id: 'escalinata' }],
     ['estandarte', { en: [HX - 5.0, 4.7, HZ + 0.02], color: '#ffffff', color2: '#d62f2f', emblema: 'cruz', ancho: 1.0, alto: 2.2 }],
@@ -41,6 +44,7 @@ export default {
     ['flores', { en: [HX + 6.5, 1.36, HZ + 0.32], ancho: 1.3, colores: ['#ff5d73', '#ffffff', '#ff9f43'], semilla: 2 }],
     ['banco_madera', { en: [HX + 8.0, 0, HZ + 0.6], largo: 1.8 }],
     ['tablon', { en: [HX - 8.0, 0, HZ + 0.5], texto: 'AVISO' }],
+    ['cartel', { en: [-1.2, 0, 0.4], texto: '1 DE CADA 100', ancho: 2.4, altoCartel: 0.8, alto: 2.4, fondo: '#2a8f6f', colorTexto: '#ffffff', id: 'cartel100' }],
     // casas a los lados
     ['casa', { en: [-9.7, 0, -6.4], pisos: 2, ancho: 5, color: '#e9b7a8', tejado: '#9c3d30', semilla: 2 }],
     ['casa', { en: [-15.0, 0, -6.0], pisos: 2, ancho: 5.4, color: '#bcd3e8', tejado: '#7a3b2e', semilla: 5 }],

@@ -1,17 +1,15 @@
- v1 (python herramientas/libreria.py ver laboratorio-f0f6)
-// Plató «hospital»: la sala de úlceras (planos 2, 3, 4, 10, 13, 16 y 17). Tres camas en fila con la cabecera al fondo,
-// la TORRE de pastillas entre la cama 2 y la cama 1 con el contenedor delante, y a la derecha la camilla del endoscopio
-// ante el monitor de pared. Se mira desde +Z.
+ v2 (python herramientas/libreria.py ver laboratorio-f0f6)
+// Plató «oxigeno»: la sala de prematuros del hospital (años 50, de dibujos), mirada desde +Z. Sala de 11 × 8 m, pared del
+// fondo en z = −4. Cinco incubadoras en fila (inc1, inc2, hija, vecino sin tanque, inc5), el letrero «1 DE CADA 6» (y el
+// «1 DE CADA 20», oculto), la pila de tanques de guardia a la izquierda y el atril (oculto, plano 19).
 import '../piezas/laboratorio-piezas.js';
-import '../piezas/bacteria.js';
-import '../piezas/hospital-torre.js';
+import '../piezas/incubadora.js';
+import '../piezas/oxigeno-tanque.js';
 
 const FRIO = '#dff1ff';
-const CAMA = { gira: -90, color: '#3f7fd0', madera: '#dfe6ee', sabana: '#ffffff', almohadas: 1 };
-const MESILLA = { ancho: 0.45, fondo: 0.4, alto: 0.6, color: '#f0f2f5' };
 
 export default {
-  luz: 'interior_frio',
+  luz: { base: 'interior_frio', grado: { exposicion: 1.08, saturacion: 1.12 } },
   sala: {
     ancho: 11, fondo: 8, alto: 3.8,
     pared: '#9cc9ee', techo: '#d9e6f2',
@@ -24,76 +22,73 @@ export default {
   },
   fondos: [{ tipo: 'ciudad', distancia: 60, alto: 22, base: -2, luces: true, encendidas: 0.4 }],
   marcas: {
-    cama1: [0.9, 0.5, -1.6],
-    cama2: [-2.2, 0.5, -1.6],
-    cama3: [-4.2, 0.5, -1.6],
-    gran: [0.3, 0, 0.1],
+    ojitos: [-0.4, 0, -0.4],
+    jefe: [1.6, 0, 0.4],
+    enfermera: [-2.6, 0, -1.0],
+    ojitos_hija: [0.9, 0, -0.7],
+    ojitos_guardia: [-4.2, 0, 0.4],
+    jefe_atril: [1.6, 0, 0.6],
+    hija: [0.9, 0, -1.6],
+    vecino: [2.9, 0, -1.6],
+    inc1: [-3.6, 0, -2.0],
+    inc2: [-1.5, 0, -2.0],
+    inc5: [4.4, 0, -2.6],
+    tanques: [-5.0, 0, -0.4],
+    atril: [1.6, 0, 1.2],
+    letrero: [-2.5, 2.9, -3.99],
     doctores: [-3.0, 0, -3.35],
-    torre: [-0.65, 0, -2.3],
-    basura: [-0.65, 0, -1.0],
-    camilla: [3.4, 0.5, -2.6],
-    tobias_camilla: [2.3, 0, -1.75],
-    monitor: [3.3, 1.65, -3.9],
-    endoscopio: [2.0, 0.9, -3.2],
   },
   piezas: [
-    // pared del fondo: rótulo, monitor (pantalla del endoscopio en el plano 13), reloj, estante
-    ['cartel', { tipo: 'pared', texto: 'HOSPITAL', en: [-2.6, 3.05, -3.99], ancho: 2.4, altoCartel: 0.45, fondo: '#e8553d', colorTexto: '#ffffff' }],
-    ['laboratorio_ecg', { id: 'monitor', en: [3.3, 1.0, -3.99], ancho: 2.3, alto: 1.3 }],
-    ['cartel', { tipo: 'pared', texto: 'GASTRO', en: [3.3, 2.75, -3.99], ancho: 1.4, altoCartel: 0.32, fondo: '#2f5f9e', colorTexto: '#ffffff' }],
-    ['reloj_pared', { en: [0.9, 2.75, -3.99] }],
-    ['cuadro', { tipo: 'abstracto', en: [-4.6, 2.2, -3.99], ancho: 0.8, alto: 0.6, semilla: 4 }],
-    ['estante', { en: [-1.0, 2.35, -3.99], ancho: 1.0, semilla: 6 }],
-    ['cartel', { tipo: 'pared', texto: 'SILENCIO', en: [-3.6, 2.25, -3.99], ancho: 1.0, altoCartel: 0.26, fondo: '#2f5f9e', colorTexto: '#ffffff' }],
+    // pared del fondo: los letreros, el reloj, cuadros y estantes
+    ['cartel', { id: 'letrero6', tipo: 'pared', texto: '1 DE CADA 6', en: [-2.5, 2.9, -3.99], ancho: 2.6, altoCartel: 0.7, fondo: '#e23b3b', colorTexto: '#ffffff' }],
+    ['cartel', { id: 'letrero20', tipo: 'pared', texto: '1 DE CADA 20', en: [-2.5, 2.9, -3.97], ancho: 2.6, altoCartel: 0.7, fondo: '#2fa866', colorTexto: '#ffffff' }],
+    ['cartel', { tipo: 'pared', texto: 'SALA DEL OXÍGENO', en: [2.6, 3.0, -3.99], ancho: 2.4, altoCartel: 0.42, fondo: '#2f5f9e', colorTexto: '#ffffff' }],
+    ['reloj_pared', { en: [0.6, 2.85, -3.99] }],
+    ['cuadro', { tipo: 'abstracto', en: [-4.85, 2.0, -3.99], ancho: 0.7, alto: 0.55, semilla: 4 }],
+    ['cartel', { tipo: 'pared', texto: 'SILENCIO', en: [0.6, 2.2, -3.99], ancho: 1.0, altoCartel: 0.26, fondo: '#2f5f9e', colorTexto: '#ffffff' }],
+    ['cuadro', { tipo: 'abstracto', en: [2.0, 1.75, -3.99], ancho: 0.6, alto: 0.75, semilla: 8 }],
+    ['estante', { en: [3.9, 2.1, -3.99], ancho: 1.0, semilla: 6 }],
     ['estante', { en: [5.49, 2.2, -2.6], gira: -90, ancho: 1.4, semilla: 9 }],
     ['archivador', { en: [5.15, 0, -3.65], color: '#e8553d' }],
-    ['camara_seguridad', { en: [5.49, 3.4, -3.8], gira: -60 }],
+    ['archivador', { en: [3.0, 0, -3.65], color: '#f2c14e' }],
 
-    // las tres camas (cabecera al fondo) con su mesilla y su vaso de leche
-    ['cama', { id: 'cama1', en: [0.9, 0, -1.7], ...CAMA }],
-    ['cama', { id: 'cama2', en: [-2.2, 0, -1.7], ...CAMA }],
-    ['cama', { id: 'cama3', en: [-4.2, 0, -1.7], ...CAMA }],
-    ['mesa_simple', { en: [1.85, 0, -2.45], ...MESILLA }],
-    ['mesa_simple', { en: [-1.2, 0, -2.45], ...MESILLA, ancho: 0.4 }],
-    ['mesa_simple', { en: [-3.2, 0, -2.45], ...MESILLA, ancho: 0.42 }],
-    ['hospital_vaso', { id: 'leche', en: [1.8, 0.6, -2.4] }],
-    ['hospital_vaso', { en: [-1.2, 0.6, -2.4] }],
-    ['hospital_vaso', { en: [-3.2, 0.6, -2.4] }],
-    ['jarra', { en: [1.95, 0.6, -2.55], tipo: 'jarra', color: '#4fc3ff' }],
+    // la fila de incubadoras (el objeto del chiste)
+    ['incubadora', { id: 'inc1', en: [-3.6, 0, -2.0], ojos: 'nublados', gorro: '#8fd3ff' }],
+    ['incubadora', { id: 'inc2', en: [-1.5, 0, -2.0], ojos: 'nublados', gorro: '#7fe0c0' }],
+    ['incubadora', { id: 'hija', en: [0.9, 0, -1.6], ojos: 'abiertos', lazo: '#ff5fa2', gorro: '#ffb3d1' }],
+    ['incubadora', { id: 'vecino', en: [2.9, 0, -1.6], tanque: false, ojos: 'abiertos', gorro: '#ffd23f' }],
+    ['incubadora', { id: 'inc5', en: [4.4, 0, -2.6], ojos: 'nublados', gorro: '#3d7fd9' }],
 
-    // la TORRE de pastillas (caja0..caja19) y el contenedor donde acabará
-    ['hospital_torre', { id: 'torre', en: [-0.65, 0, -2.3] }],
-    ['contenedor', { id: 'basura', en: [-0.65, 0, -1.0], gira: 90, color: '#2fa866' }],
+    // la pila de tanques de guardia y su taburete
+    ['oxigeno_tanque', { id: 'tanques', en: [-5.0, 0, -0.4], gira: 70 }],
+    ['taburete', { en: [-4.35, 0, -1.05], color: '#2f5f9e' }],
 
-    // goteros (pies de constantes) junto a las camas
-    ['laboratorio_soporte', { en: [-3.2, 0, -0.45], gira: -20 }],
-    ['laboratorio_soporte', { en: [-5.05, 0, -0.9], gira: 20 }],
+    // el atril del descubrimiento (oculto en reposo: lo saca el plano 19)
+    ['atril', { id: 'atril', en: [1.6, 0, 1.2], texto: 'DESCUBRIMIENTO', color: '#a56c3a' }],
 
-    // la camilla del endoscopio, ante el monitor, con su carrito
-    ['cama', { id: 'camilla', en: [3.4, 0, -2.6], ancho: 0.9, color: '#2fb3a0', madera: '#c9d2dc', sabana: '#d8fff4', almohadas: 1 }],
-    ['mesa_simple', { en: [2.0, 0, -3.25], ancho: 0.6, fondo: 0.45, alto: 0.9, color: '#c9d2dc' }],
-    ['endoscopio', { id: 'endoscopio', en: [2.0, 0, -3.25], puntos: [[0, 0.92, 0], [0.12, 1.08, 0.08], [0.3, 0.95, 0.25], [0.38, 0.72, 0.4]] }],
-    ['caja', { en: [1.85, 0.9, -3.35], tam: [0.22, 0.12, 0.18], tipo: 'carton' }],
+    // pie de constantes junto a la hija
+    ['laboratorio_soporte', { en: [1.95, 0, -2.55], gira: -15 }],
 
-    // pared derecha: planta y caja de suministros
+    // pared derecha: planta y cajas de suministros
     ['planta', { en: [5.0, 0, 0.6], alto: 1.2, maceta: '#2f5f9e', semilla: 5 }],
     ['caja', { en: [5.0, 0, -0.6], tam: [0.6, 0.45, 0.5], tipo: 'carton' }],
     ['caja', { en: [5.0, 0.45, -0.6], tam: [0.45, 0.3, 0.4], tipo: 'carton', gira: 12 }],
 
-    // pared izquierda: ventanas (día / noche) y cuadro
+    // pared izquierda: ventanas
     ['ventana', { en: [-5.625, 1.0, -2.0], gira: 90, ancho: 1.4, alto: 1.5, cortinas: '#7fd3c8' }],
     ['ventana', { en: [-5.625, 1.0, 1.2], gira: 90, ancho: 1.4, alto: 1.5, cortinas: '#7fd3c8' }],
 
-    // techo: tubos fríos (charcos de luz sobre las camas)
-    ['lampara', { tipo: 'techo', en: [-3.2, 3.8, -1.4], alto: 0.35, color: '#e9ecf2', colorLuz: FRIO, fuerza: 1.5, alcance: 6 }],
-    ['lampara', { tipo: 'techo', en: [0.2, 3.8, -1.4], alto: 0.35, color: '#e9ecf2', colorLuz: FRIO, fuerza: 1.5, alcance: 6 }],
-    ['lampara', { tipo: 'techo', en: [3.4, 3.8, -1.8], alto: 0.35, color: '#e9ecf2', colorLuz: FRIO, fuerza: 1.4, alcance: 6 }],
+    // techo: tubos fríos (charcos de luz sobre las incubadoras)
+    ['lampara', { tipo: 'techo', en: [-2.6, 3.8, -1.6], alto: 0.35, color: '#e9ecf2', colorLuz: FRIO, fuerza: 1.6, alcance: 6 }],
+    ['lampara', { tipo: 'techo', en: [0.9, 3.8, -1.4], alto: 0.35, color: '#e9ecf2', colorLuz: '#fff1d6', fuerza: 1.6, alcance: 6 }],
+    ['lampara', { tipo: 'techo', en: [3.8, 3.8, -1.8], alto: 0.35, color: '#e9ecf2', colorLuz: FRIO, fuerza: 1.4, alcance: 6 }],
 
     // primer término
-    ['silla', { en: [-1.3, 0, 0.9], gira: 25, color: '#e8553d' }],
-    ['papelera', { en: [1.9, 0, 0.3] }],
+    ['silla', { en: [-1.6, 0, 1.0], gira: 25, color: '#e8553d' }],
+    ['papelera', { en: [2.9, 0, 0.9] }],
     ['planta', { en: [-5.0, 0, 2.6], alto: 1.3, maceta: '#e8553d', semilla: 2 }],
-    ['silla', { en: [3.2, 0, 0.4], gira: -30, color: '#2f5f9e' }],
+    ['silla', { en: [3.9, 0, 0.5], gira: -30, color: '#2f5f9e' }],
+    ['cubo', { en: [-3.1, 0, 0.6], color: '#f2c14e' }],
   ],
   multitudes: {
     doctores: {
@@ -102,21 +97,23 @@ export default {
               variantes: { colores: ['#f6f8fb', '#eef3f8'] } },
     },
   },
+  montar(plato) {
+    // se ocultan también a mano: el motor vuelve a apuntar el reposo de las piezas con id después de `montar`
+    for (const id of ['letrero20', 'atril']) { plato.piezas[id].visible = false; plato.reposo(plato.piezas[id], { visible: false }); }
+  },
   banco: {
     centro: [-0.5, 0, -1.8],
     amplitud: 12,
-    figurantes: [[0.3, 0, 0.1], [2.3, 0, -1.75]],
+    figurantes: [[-0.4, 0, -0.4], [1.6, 0, 0.4]],
     camaras: [
-      // plano 2 / 16: general de la sala, la fila de camas en diagonal
-      { a: [-1.6, 1.0, -1.8], alto: 6.5, lado: 35, altura: 12, focal: 28 },
-      // plano 3: lateral por la fila de doctores, camas delante
-      { a: [-3.0, 1.2, -3.1], alto: 3.6, lado: 30, altura: 5, focal: 35 },
-      // plano 4 / 17: contrapicado de la torre con el Gran Doctor y el contenedor
-      { a: [-0.4, 1.5, -1.5], alto: 4.2, lado: 25, altura: -8, focal: 24 },
-      // plano 10: cama 2 junto a la torre
-      { a: [-1.6, 0.9, -1.8], alto: 3.4, lado: -20, altura: 15, focal: 35 },
-      // plano 13: la camilla, el endoscopio y el monitor
-      { a: [2.9, 0.9, -2.4], alto: 3.4, lado: -20, altura: 8, focal: 35 },
+      // planos 2 / 18: general de la fila de incubadoras con los letreros
+      { pos: [0.4, 1.6, 5.6], mira: [-0.6, 1.45, -2.4], focal: 26 },
+      // planos 1 / 9 / 20: detalle de la cara del bebé de inc1 (la cabeza en x − 0,25)
+      { pos: [-3.8, 1.3, -0.85], mira: [-3.8, 1.07, -1.97], focal: 30 },
+      // planos 11 / 12: tres cuartos de la hija y el vecino
+      { pos: [3.6, 1.6, 0.9], mira: [1.8, 1.1, -1.6], focal: 26 },
+      // plano 20: la pila de tanques de guardia
+      { pos: [-2.6, 1.4, 2.6], mira: [-4.6, 0.9, -0.3], focal: 28 },
     ],
   },
 };

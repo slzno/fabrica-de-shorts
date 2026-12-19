@@ -1,0 +1,36 @@
+{
+ "id": "ojo-67c2",
+ "plato": "ojo",
+ "version": 1,
+ "de": "bebes-mas-cuidados-hospital-son-67c2",
+ "mejorado_en": [],
+ "usado_en": [],
+ "titulo_video": "Los bebés más cuidados del hospital son los que se quedan ciegos.",
+ "idioma_video": "es-MX",
+ "que_es": "Plató «ojo» (planos 14 y 15, la explicación): un ojo gigante de dibujos flotando en una noche azul-violeta con\ndestellos y burbujas de oxígeno; arriba a la izquierda, la boquilla de un tanque verde que apunta al ojo.\nSe mira desde +Z. Partes del ojo y el ayudante `venas(g, k, chuecas)`: ver piezas/ojo-gigante.js.",
+ "objetos": [
+  {
+   "nombre": "ojo-gigante",
+   "desc": "Ojo gigante de dibujos (3 m) con venitas que se encogen, venas chuecas, grieta, velo y nube de oxígeno (partes)."
+  },
+  {
+   "nombre": "ojo-boquilla",
+   "desc": "Tanque de oxígeno verde tumbado con su boquilla; la punta en el origen, apunta a +X."
+  },
+  {
+   "nombre": "ojo-brillo",
+   "desc": "Destello de cuatro puntas que brilla (0,4 m)."
+  },
+  {
+   "nombre": "ojo-burbuja",
+   "desc": "Burbuja translúcida azul con su brillo."
+  }
+ ],
+ "piezas": [
+  "ojo-gigante.js"
+ ],
+ "foto": "foto.jpg",
+ "motor": "734c96827e2c",
+ "huella": "e3e507a40e53",
+ "fecha": "2026-12-17"
+}
